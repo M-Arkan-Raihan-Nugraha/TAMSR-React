@@ -40,8 +40,8 @@
       "description": "Jelajahi daftar surah"
     },
     {
-      "name": "Bookmark",
-      "short_name": "Bookmark",
+      "name": "Ayat tersimpan",
+      "short_name": "Tersimpan",
       "url": "./#/bookmark",
       "description": "Buka ayat yang disimpan"
     },

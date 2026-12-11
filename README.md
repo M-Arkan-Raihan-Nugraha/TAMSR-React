@@ -47,12 +47,25 @@ npm run build     # typecheck + build produksi + pemeriksaan bundle
 npm run preview   # uji hasil build
 ```
 
-Build produksi berupa satu `dist/index.html` (single file) untuk shell
-aplikasi, ditambah aset publik. Data korpus beta berada di
-`public/data/corpus/` sebagai JSON per surah yang dimuat saat surah dibuka
-(bukan dibundel ke shell), beserta indeks pencarian dan catatan kaki yang
-dimuat saat dibutuhkan. Surah yang pernah dibuka disimpan service worker
-untuk bacaan tanpa internet berikutnya.
+Build produksi berupa folder `dist/` statis: `index.html` kecil plus aset
+JS/CSS/font ber-hash di `dist/assets/` (Fase 5 melepas bundel satu berkas
+agar halaman dapat dimuat malas, aset ter-cache jangka panjang, dan
+pembaruan hanya mengunduh berkas yang berubah). Unggah seluruh folder
+`dist/` ke hosting statis mana pun, termasuk dari sub-path. Data korpus
+beta berada di `public/data/corpus/` sebagai JSON per surah yang dimuat
+saat surah dibuka (bukan dibundel ke shell), beserta indeks pencarian dan
+catatan kaki yang dimuat saat dibutuhkan.
+
+Setelah kunjungan pertama yang berhasil, shell aplikasi, font lokal, dan
+halaman tersedia tanpa internet; surah, pencarian, dan catatan kaki yang
+pernah dimuat serta murottal yang sudah diunduh juga tetap tersedia.
+Membuka surah/pencarian pertama kali dan streaming murottal butuh
+internet. Versi baru tidak memaksa muat ulang: pemberitahuan "Versi baru
+tersedia" memberi tombol perbarui yang dapat ditunda. Anggaran ukuran
+awal, chunk, aset, dan precache diperiksa otomatis pada setiap build
+(`scripts/check-bundle.mjs`). Font Amiri, Scheherazade New, Lora, dan
+Plus Jakarta Sans di-host lokal dari paket Fontsource (SIL Open Font
+License 1.1), tidak lagi dari Google Fonts.
 
 Untuk membangkitkan ulang data korpus dari APK legacy:
 
@@ -93,7 +106,7 @@ Project ini tidak memakai CI; quality gate dijalankan lokal sebelum commit atau 
   terjemahannya belum lengkap atau ditahan.
 - Tiga tema baca: Terang, Sepia, dan Gelap.
 - Ukuran huruf Arab dan terjemahan yang dapat diatur terpisah.
-- Bookmark, catatan pribadi, progres, posisi terakhir baca, target harian, dan
+- Ayat tersimpan, catatan pribadi, progres, posisi terakhir baca, target harian, dan
   pencarian lokal.
 - Ekspor/impor cadangan JSON dengan validasi ketat dan batas ukuran 1 MB.
 - Data korpus per surah yang dimuat saat dibutuhkan dan disimpan untuk
@@ -102,14 +115,16 @@ Project ini tidak memakai CI; quality gate dijalankan lokal sebelum commit atau 
   `tamsr-quran-state-v1`; kunci lama hanya dihapus setelah penulisan baru
   berhasil.
 
-- Murottal per surah (putar/jeda/berhenti, posisi terakhir, unduhan offline
+- Murottal per surah (putar/jeda/berhenti, posisi terakhir, unduhan tanpa internet
   per surah) dan TTS terjemahan per ayat dengan sorotan ayat aktif.
 
 Fitur tersebut belum berarti korpus atau pengalaman MVP sudah lengkap.
-Korpus beta belum terverifikasi dan belum lengkap 114 surah. Performa/PWA
-lanjutan dan pencarian skala penuh dikerjakan pada fase berikutnya sesuai
-roadmap. Pengujian audio pada browser/perangkat nyata (termasuk unduhan
-offline dan suara TTS Bahasa Indonesia) masih perlu dilakukan.
+Korpus beta belum terverifikasi dan belum lengkap 114 surah. Pencarian
+skala penuh dikerjakan pada fase berikutnya sesuai roadmap. Pengujian
+audio dan PWA pada browser/perangkat nyata (pasang aplikasi, mode
+pesawat, pembaruan versi, unduhan tanpa internet, dan suara TTS Bahasa
+Indonesia) masih perlu dilakukan; klaim tanpa internet di atas berdasarkan
+uji lokal hasil build.
 
 ## Struktur folder
 

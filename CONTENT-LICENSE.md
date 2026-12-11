@@ -45,7 +45,9 @@ Indonesia.
 Lisensi MIT dan CC BY 4.0 di atas tidak mengubah hak atas aset pihak ketiga.
 Antara lain:
 
-- font yang dimuat dari Google Fonts mengikuti lisensi font masing-masing;
+- font Amiri, Scheherazade New, Lora, dan Plus Jakarta Sans di-host lokal
+  dari paket Fontsource dan berlisensi SIL Open Font License 1.1; teks
+  lisensi lengkap ada di berkas `LICENSE` tiap paket `@fontsource/*`;
 - ikon, gambar, dan aset visual mengikuti lisensi/provenance masing-masing;
 - audio murottal Mishary Rashid Alafasy dari AlQuran Cloud / Islamic Network
   tetap menjadi hak qari dan mengikuti syarat penyedia; audio di-streaming

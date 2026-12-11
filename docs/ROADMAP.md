@@ -282,23 +282,36 @@ rilis publik berskala besar.
 
 ### Tugas performa
 
-- [ ] Hentikan pemuatan seluruh korpus dalam bundle awal.
-- [ ] Muat data per surah atau per kelompok surah sesuai kebutuhan.
-- [ ] Lazy-load halaman yang tidak dibutuhkan di awal.
-- [ ] Evaluasi kembali `vite-plugin-singlefile`; gunakan hanya bila manfaatnya lebih besar daripada biaya bundle besar.
-- [ ] Tetapkan anggaran performa, misalnya JavaScript awal dan data surah pertama.
-- [ ] Optimalkan gambar pola dan ikon; pertimbangkan format yang lebih ringan.
-- [ ] Self-host font Arab dan antarmuka agar tidak bergantung pada Google Fonts.
+- [x] Hentikan pemuatan seluruh korpus dalam bundle awal.
+- [x] Muat data per surah atau per kelompok surah sesuai kebutuhan.
+- [x] Lazy-load halaman yang tidak dibutuhkan di awal.
+- [x] Evaluasi kembali `vite-plugin-singlefile`; gunakan hanya bila manfaatnya lebih besar daripada biaya bundle besar. Keputusan Fase 5: dilepas, aset terpisah ber-hash.
+- [x] Tetapkan anggaran performa, misalnya JavaScript awal dan data surah pertama. Anggaran awal/chunk/aset/precache diperiksa `scripts/check-bundle.mjs` pada setiap build.
+- [x] Optimalkan gambar pola dan ikon; pertimbangkan format yang lebih ringan. Pola arabesque PNG 198 KB diganti SVG geometris sebaris; ikon 512px tidak di-precache.
+- [x] Self-host font Arab dan antarmuka agar tidak bergantung pada Google Fonts. Fontsource (SIL OFL 1.1), subset dan ketebalan yang dipakai saja.
 
 ### Tugas PWA/offline
 
-- [ ] Beri versi cache yang berubah mengikuti versi aplikasi/korpus.
-- [ ] Jangan aktifkan service worker di mode development.
-- [ ] Jangan menelan kegagalan precache tanpa status yang dapat didiagnosis.
-- [ ] Pastikan shell, manifest, ikon, font, dan data surah yang dijanjikan offline benar-benar masuk cache.
-- [ ] Tambahkan pemberitahuan **Versi baru tersedia** dan tombol perbarui.
+- [x] Beri versi cache yang berubah mengikuti versi aplikasi/korpus. Versi cache = versi aplikasi + versi korpus + hash isi shell, ditulis plugin build ke `dist/sw.js`.
+- [x] Jangan aktifkan service worker di mode development.
+- [x] Jangan menelan kegagalan precache tanpa status yang dapat didiagnosis. Install gagal terbuka, status tampil di Pengaturan.
+- [x] Pastikan shell, manifest, ikon, font, dan data surah yang dijanjikan tanpa internet benar-benar masuk cache. Shell/font di-precache; data surah yang pernah dibuka disimpan di cache data terpisah.
+- [x] Tambahkan pemberitahuan **Versi baru tersedia** dan tombol perbarui. Tidak memaksa muat ulang; dapat ditunda.
 - [ ] Uji install, buka ulang, mode pesawat, pembaruan versi, dan penghapusan cache.
-- [ ] Jelaskan kepada pengguna data apa yang tersedia offline dan data apa yang membutuhkan jaringan.
+- [x] Jelaskan kepada pengguna data apa yang tersedia tanpa internet dan data apa yang membutuhkan jaringan. Di Pengaturan, banner tanpa internet, dan halaman Tentang.
+
+### Status pengerjaan
+
+Fase 5 selesai lokal pada 11 Desember 2026: bundel satu berkas dilepas
+menjadi aset terpisah ber-hash dengan halaman lazy-load (awal
+115,2 KiB gzip dari sebelumnya shell 482,3 KiB mentah/131,2 KiB gzip
+belum termasuk font Google), font lokal Fontsource, pola SVG, anggaran
+performa otomatis, service worker berversi dengan pemberitahuan
+pembaruan, dan penjelasan tanpa internet di UI. Simulasi service worker
+dan sajian HTTP hasil build lulus lokal. Yang belum diuji: pasang
+aplikasi nyata, mode pesawat perangkat, pembaruan versi nyata di
+browser, dan penghapusan cache oleh browser — checklist uji perangkat
+di atas sengaja belum ditandai selesai.
 
 ### Kriteria selesai
 

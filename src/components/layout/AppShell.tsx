@@ -5,6 +5,7 @@ import { Topbar } from "@/components/layout/Topbar";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { SearchDialog } from "@/components/ui/SearchDialog";
 import { AudioBar } from "@/components/audio/AudioBar";
+import { UpdateBanner } from "@/components/layout/UpdateBanner";
 import { useAudioState } from "@/store/audio-store";
 import { useHotkey, useOnlineStatus, useScrolled } from "@/hooks/use-pwa";
 import { useQuran } from "@/store/quran-store";
@@ -66,12 +67,15 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
           </div>
         ) : null}
 
+        <UpdateBanner />
+
         {!online ? (
           <div className="border-b border-gold/25 bg-gold-soft/70 px-4 py-2 sm:px-6 lg:px-9">
             <div className="mx-auto flex max-w-[1260px] items-center gap-2 text-[14.5px] font-medium leading-relaxed text-ink">
               <WifiOff size={13} className="text-gold" />
-              Kamu sedang tanpa internet. Surah yang tersimpan, ayat tersimpan, dan catatan tetap dapat
-              dibaca.
+              Kamu sedang tanpa internet. Surah yang pernah dibuka, ayat tersimpan, catatan, dan murottal yang
+              sudah diunduh tetap dapat dipakai. Surah yang belum pernah dibuka dan streaming murottal butuh
+              internet.
             </div>
           </div>
         ) : null}

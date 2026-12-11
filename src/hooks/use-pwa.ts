@@ -1,5 +1,14 @@
 import { useEffect, useState } from "react";
-import { isStandalone, promptInstall, subscribeInstallability } from "@/services/pwa";
+import {
+  applyPwaUpdate,
+  dismissPwaUpdate,
+  getPwaUpdateState,
+  isStandalone,
+  promptInstall,
+  subscribeInstallability,
+  subscribePwaUpdate,
+} from "@/services/pwa";
+import type { PwaUpdateState } from "@/services/pwa-update";
 
 export function useOnlineStatus(): boolean {
   const [online, setOnline] = useState(() => (typeof navigator === "undefined" ? true : navigator.onLine));
@@ -61,4 +70,10 @@ export function useScrolled(threshold = 12): boolean {
     return () => window.removeEventListener("scroll", onScroll);
   }, [threshold]);
   return scrolled;
+}
+
+export function usePwaUpdate() {
+  const [state, setState] = useState<PwaUpdateState>(() => getPwaUpdateState());
+  useEffect(() => subscribePwaUpdate(setState) as unknown as () => void, []);
+  return { ...state, apply: applyPwaUpdate, dismiss: dismissPwaUpdate };
 }

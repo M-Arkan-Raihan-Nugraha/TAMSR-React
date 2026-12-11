@@ -1,43 +1,72 @@
-/* TAMSR — service worker.
- * Shell aplikasi di-precache; data korpus beta per surah (data/corpus/*.json)
- * disimpan saat pertama dimuat agar surah yang pernah dibuka, indeks
- * pencarian, dan catatan kaki tetap tersedia tanpa internet.
- * Murottal yang diunduh pengguna per surah disimpan di cache audio terpisah
- * dan dilayani dari perangkat; streaming tidak di-cache otomatis.
+/* TAMSR — service worker (Fase 5).
+ *
+ * Berkas ini adalah template: saat `vite build`, plugin di vite.config.ts
+ * mengganti __TAMSR_CACHE_VERSION__ (versi aplikasi + versi korpus + hash
+ * isi shell) dan __TAMSR_PRECACHE__ (daftar aset shell ber-hash, font
+ * lokal, manifest, ikon kecil). Jangan mengedit hasil build di dist/.
+ *
+ * Kebijakan:
+ * - Precache shell saat install. Kegagalan precache TIDAK ditelan:
+ *   install gagal, service worker lama (bila ada) tetap melayani, dan
+ *   kesalahan tercatat di console untuk diagnosis.
+ * - Versi baru TIDAK langsung mengambil alih. Ia menunggu sampai pengguna
+ *   menekan tombol "Perbarui sekarang" (pesan SKIP_WAITING), agar bacaan
+ *   atau audio yang sedang berjalan tidak terputus paksa.
+ * - Data korpus per surah (data/corpus/*.json) disimpan saat pertama
+ *   dimuat, sehingga surah yang pernah dibuka, indeks pencarian, dan
+ *   catatan kaki tetap tersedia tanpa internet.
+ * - Murottal yang diunduh pengguna disimpan di cache audio terpisah yang
+ *   tidak ikut terhapus saat shell diperbarui; streaming tidak di-cache.
  */
-const CACHE = "tamsr-shell-v4";
-const FONT_CACHE = "tamsr-fonts-v3";
+const CACHE_VERSION = "__TAMSR_CACHE_VERSION__";
+const SHELL_CACHE = `tamsr-shell-${CACHE_VERSION}`;
+const DATA_CACHE = "tamsr-data-v1";
 const AUDIO_CACHE = "tamsr-audio-v1";
-const SHELL = [
-  "./",
-  "./index.html",
-  "./manifest.webmanifest",
-  "./icons/icon-512.png",
-  "./images/arabesque.png",
-];
+// eslint-disable-next-line no-undef -- placeholder diganti plugin build
+const PRECACHE = __TAMSR_PRECACHE__;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
-      .open(CACHE)
-      .then((cache) => cache.addAll(SHELL))
-      .catch(() => undefined)
-      .then(() => self.skipWaiting())
+      .open(SHELL_CACHE)
+      .then((cache) => cache.addAll(PRECACHE))
+      .catch((error) => {
+        console.error("[tamsr] Precache shell gagal; versi ini tidak diaktifkan:", error);
+        // Hapus cache setengah jadi agar tidak menumpuk, lalu gagalkan
+        // install secara terbuka (bukan ditelan diam-diam).
+        return caches.delete(SHELL_CACHE).then(() => {
+          throw error;
+        });
+      })
   );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((key) => ![CACHE, FONT_CACHE, AUDIO_CACHE].includes(key))
-            .map((key) => caches.delete(key))
-        )
-      )
-      .then(() => self.clients.claim())
+    (async () => {
+      // Selamatkan data korpus dari cache shell versi lama (sebelum Fase 5
+      // data surah tinggal di cache shell) agar surah yang pernah dibuka
+      // tidak hilang dari perangkat hanya karena aplikasi diperbarui.
+      const dataCache = await caches.open(DATA_CACHE);
+      for (const key of await caches.keys()) {
+        if ([SHELL_CACHE, DATA_CACHE, AUDIO_CACHE].includes(key)) continue;
+        const oldCache = await caches.open(key);
+        for (const request of await oldCache.keys()) {
+          if (new URL(request.url).pathname.includes("/data/corpus/")) {
+            const response = await oldCache.match(request);
+            if (response) await dataCache.put(request, response);
+          }
+        }
+        await caches.delete(key);
+      }
+      await self.clients.claim();
+    })()
   );
 });
 
@@ -46,23 +75,6 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-
-  // Runtime cache for webfonts so Arabic and UI text stay available offline.
-  if (url.origin === "https://fonts.googleapis.com" || url.origin === "https://fonts.gstatic.com") {
-    event.respondWith(
-      caches.open(FONT_CACHE).then(async (cache) => {
-        const cached = await cache.match(request);
-        const network = fetch(request)
-          .then((response) => {
-            if (response.ok || response.type === "opaque") cache.put(request, response.clone());
-            return response;
-          })
-          .catch(() => cached);
-        return cached || network;
-      })
-    );
-    return;
-  }
 
   // Murottal AlQuran Cloud: layani dari unduhan pengguna bila ada, selain
   // itu streaming langsung dari CDN tanpa menyimpan salinan otomatis.
@@ -81,12 +93,16 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin !== self.location.origin) return;
 
+  // Navigasi: jaringan dulu agar versi baru cepat terlihat, salinan
+  // tersimpan sebagai cadangan tanpa internet.
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put("./index.html", copy));
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(SHELL_CACHE).then((cache) => cache.put("./index.html", copy));
+          }
           return response;
         })
         .catch(
@@ -96,6 +112,22 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Data korpus: salinan tersimpan dulu (cepat dan tanpa internet),
+  // jaringan mengisi yang belum pernah dibuka.
+  if (url.pathname.includes("/data/corpus/")) {
+    event.respondWith(
+      caches.open(DATA_CACHE).then(async (cache) => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        const response = await fetch(request);
+        if (response.ok) cache.put(request, response.clone());
+        return response;
+      })
+    );
+    return;
+  }
+
+  // Aset shell ber-hash, ikon, manifest: cache dulu, jaringan mengisi.
   event.respondWith(
     caches.match(request).then(
       (cached) =>
@@ -104,7 +136,7 @@ self.addEventListener("fetch", (event) => {
           .then((response) => {
             if (response.ok) {
               const copy = response.clone();
-              caches.open(CACHE).then((cache) => cache.put(request, copy));
+              caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy));
             }
             return response;
           })

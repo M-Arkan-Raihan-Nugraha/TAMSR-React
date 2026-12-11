@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { AppShell } from "@/components/layout/AppShell";
 import { ToastProvider } from "@/components/ui/Toast";
 import { useHashRoute } from "@/hooks/use-hash-route";
@@ -6,14 +6,22 @@ import { registerServiceWorker } from "@/services/pwa";
 import { QuranProvider } from "@/store/quran-store";
 import { AudioProvider, useAudioController } from "@/store/audio-store";
 import { HomePage } from "@/pages/HomePage";
-import { QuranIndexPage } from "@/pages/QuranIndexPage";
-import { ReaderPage } from "@/pages/ReaderPage";
-import { BookmarksPage } from "@/pages/BookmarksPage";
-import { NotesPage } from "@/pages/NotesPage";
-import { TranslationPage } from "@/pages/TranslationPage";
-import { SettingsPage } from "@/pages/SettingsPage";
-import { AboutPage } from "@/pages/AboutPage";
-import { NotFoundPage } from "@/pages/NotFoundPage";
+
+// Fase 5: halaman selain beranda dimuat malas agar kunjungan pertama
+// ringan. Chunk halaman ikut di-precache service worker, jadi navigasi
+// berikutnya tetap bekerja tanpa internet.
+const QuranIndexPage = lazy(() =>
+  import("@/pages/QuranIndexPage").then((m) => ({ default: m.QuranIndexPage }))
+);
+const ReaderPage = lazy(() => import("@/pages/ReaderPage").then((m) => ({ default: m.ReaderPage })));
+const BookmarksPage = lazy(() => import("@/pages/BookmarksPage").then((m) => ({ default: m.BookmarksPage })));
+const NotesPage = lazy(() => import("@/pages/NotesPage").then((m) => ({ default: m.NotesPage })));
+const TranslationPage = lazy(() =>
+  import("@/pages/TranslationPage").then((m) => ({ default: m.TranslationPage }))
+);
+const SettingsPage = lazy(() => import("@/pages/SettingsPage").then((m) => ({ default: m.SettingsPage })));
+const AboutPage = lazy(() => import("@/pages/AboutPage").then((m) => ({ default: m.AboutPage })));
+const NotFoundPage = lazy(() => import("@/pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage })));
 import type { Route } from "@/types/quran";
 
 const TITLES: Record<Route["page"], string> = {
@@ -76,7 +84,15 @@ function RoutedApp() {
   return (
     <AppShell route={route}>
       <div key={route.page === "reader" ? `reader-${route.surah}` : route.hash} className="animate-fade-up">
-        {page}
+        <Suspense
+          fallback={
+            <p role="status" className="py-16 text-center text-[16px] font-medium text-muted">
+              Memuat halaman…
+            </p>
+          }
+        >
+          {page}
+        </Suspense>
       </div>
     </AppShell>
   );

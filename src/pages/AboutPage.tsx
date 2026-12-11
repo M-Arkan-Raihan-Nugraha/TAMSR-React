@@ -46,7 +46,7 @@ const FEATURES = [
   {
     icon: CloudOff,
     title: "Dibaca tanpa internet setelah dibuka",
-    body: "Data surah beta dimuat per surah agar aplikasi ringan, lalu disimpan di perangkat untuk bacaan berikutnya tanpa internet.",
+    body: "Setelah kunjungan pertama, aplikasi dan hurufnya tersedia tanpa internet. Surah, pencarian, dan catatan kaki yang pernah dibuka serta murottal yang sudah diunduh juga tetap tersedia; membuka surah pertama kali dan streaming murottal butuh internet.",
   },
   {
     icon: ShieldCheck,

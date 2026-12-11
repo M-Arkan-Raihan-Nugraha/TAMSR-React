@@ -20,7 +20,7 @@ import { Badge, FontSizeStepper, SectionHeading, Toggle } from "@/components/ui/
 import { Modal } from "@/components/ui/overlays";
 import { useToast } from "@/components/ui/Toast";
 import { MAX_BACKUP_BYTES, parseBackupResult } from "@/services/storage";
-import { useInstallPrompt, useOnlineStatus } from "@/hooks/use-pwa";
+import { useInstallPrompt, useOnlineStatus, usePwaUpdate } from "@/hooks/use-pwa";
 import { navigate } from "@/hooks/use-hash-route";
 import { useQuran } from "@/store/quran-store";
 import { TRANSLATION_EDITION } from "@/data/translation";
@@ -34,6 +34,7 @@ export function SettingsPage() {
   const { showToast } = useToast();
   const online = useOnlineStatus();
   const { canInstall, standalone, install } = useInstallPrompt();
+  const pwaUpdate = usePwaUpdate();
   const fileRef = useRef<HTMLInputElement>(null);
   const [resetOpen, setResetOpen] = useState(false);
 
@@ -81,7 +82,8 @@ export function SettingsPage() {
         </div>
         <div className="flex gap-2">
           <Badge tone={online ? "success" : "gold"}>
-            {online ? <Wifi size={10} /> : <WifiOff size={10} />} {online ? "Online" : "Offline"}
+            {online ? <Wifi size={10} /> : <WifiOff size={10} />}{" "}
+            {online ? "Terhubung internet" : "Tanpa internet"}
           </Badge>
           <Badge tone="outline">{formatHijri()} H</Badge>
         </div>
@@ -286,6 +288,36 @@ export function SettingsPage() {
               <Smartphone size={11} />{" "}
               {standalone ? "Sudah terpasang" : canInstall ? "Pasang TAMSR" : "Panduan pasang"}
             </button>
+          </div>
+
+          <div className="rounded-xl border border-line bg-surface p-4">
+            <div className="flex items-start justify-between">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-soft text-brand">
+                <WifiOff size={16} />
+              </div>
+              <Badge tone={online ? "success" : "gold"}>{online ? "Terhubung" : "Tanpa internet"}</Badge>
+            </div>
+            <h3 className="mt-2.5 text-[14.5px] font-semibold text-ink">Dibaca tanpa internet</h3>
+            <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[13.5px] leading-relaxed text-muted">
+              <li>
+                <strong className="text-ink">Tersedia tanpa internet:</strong> aplikasi dan hurufnya setelah
+                kunjungan pertama, surah yang pernah dibuka, pencarian dan catatan kaki yang pernah dimuat,
+                ayat tersimpan, catatan pribadi, serta murottal yang sudah diunduh.
+              </li>
+              <li>
+                <strong className="text-ink">Butuh internet:</strong> membuka surah untuk pertama kali,
+                pencarian pertama kali, dan streaming murottal yang belum diunduh.
+              </li>
+            </ul>
+            {pwaUpdate.status === "error" ? (
+              <p
+                role="alert"
+                className="mt-2 text-[13.5px] font-medium leading-relaxed text-red-700 dark:text-red-400"
+              >
+                Persiapan tanpa internet bermasalah: {pwaUpdate.errorMessage} Coba muat ulang halaman saat
+                terhubung internet.
+              </p>
+            ) : null}
           </div>
 
           <div className="rounded-xl border border-line bg-surface p-4">
