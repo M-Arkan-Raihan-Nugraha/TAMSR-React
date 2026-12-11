@@ -1,0 +1,55 @@
+{
+  "name": "Bayan — Al-Qur'an & Terjemahan Khusus",
+  "short_name": "Bayan",
+  "description": "Ruang baca Al-Qur'an dengan Terjemahan Khusus edisi Bayan: tiga tema, tipografi yang nyaman, bookmark, catatan, dan akses offline.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F5F2EA",
+  "theme_color": "#0C3B33",
+  "categories": ["books", "education", "lifestyle"],
+  "id": "./",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Baca Al-Qur'an",
+      "short_name": "Baca",
+      "url": "./#/surah",
+      "description": "Jelajahi daftar surah"
+    },
+    {
+      "name": "Bookmark",
+      "short_name": "Bookmark",
+      "url": "./#/bookmark",
+      "description": "Buka ayat yang disimpan"
+    },
+    {
+      "name": "Catatan",
+      "short_name": "Catatan",
+      "url": "./#/catatan",
+      "description": "Buka catatan pribadi"
+    }
+  ]
+}

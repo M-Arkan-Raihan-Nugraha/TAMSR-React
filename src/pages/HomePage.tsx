@@ -1,0 +1,361 @@
+import { useMemo } from "react";
+import {
+  ArrowRight,
+  BookMarked,
+  BookOpen,
+  ChevronRight,
+  Flame,
+  Languages,
+  NotebookPen,
+  Play,
+  Sparkles,
+  Target,
+} from "lucide-react";
+import { Badge, ProgressRing, SectionHeading, SurahStar } from "@/components/ui/primitives";
+import { SurahCard } from "@/components/quran/SurahCard";
+import { useToast } from "@/components/ui/Toast";
+import { FEATURED_SURAH_NUMBERS, getSurahMeta, OFFLINE_SURAH_COUNT } from "@/data/surahs";
+import { getDailyVerse, getVerses, plainTranslation, TOTAL_AVAILABLE_VERSES } from "@/data/verses";
+import { getSurahContent } from "@/data/verses";
+import { navigate } from "@/hooks/use-hash-route";
+import { useQuran } from "@/store/quran-store";
+import { formatGregorian, formatHijri, greeting, relativeTime } from "@/utils/date";
+
+export function HomePage() {
+  const { state, preferences, bookmarks, notes, dailyCount, streak, isBookmarked, toggleBookmark } = useQuran();
+  const { showToast } = useToast();
+  const dailyVerse = useMemo(() => getDailyVerse(), []);
+
+  const continueSurah = state.lastRead?.surah ?? 1;
+  const continueVerse = state.lastRead?.verse ?? 1;
+  const meta = getSurahMeta(continueSurah) ?? getSurahMeta(1)!;
+  const content = getSurahContent(continueSurah);
+  const progress = content
+    ? Math.round(
+        (state.readVerses.filter((key) => key.startsWith(`${continueSurah}:`)).length / content.verses.length) *
+          100
+      )
+    : 0;
+  const targetPercent = Math.min(100, Math.round((dailyCount / preferences.dailyTarget) * 100));
+  const savedDaily = isBookmarked(dailyVerse.surah, dailyVerse.number);
+  const dailyMeta = getSurahMeta(dailyVerse.surah);
+
+  return (
+    <div className="space-y-6 lg:space-y-8">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
+            <span className="h-px w-6 bg-gold/50" />
+            {greeting()}, sahabat
+          </div>
+          <h1 className="max-w-2xl font-serif text-[27px] font-semibold leading-[1.2] tracking-tight text-ink sm:text-[32px]">
+            Tenangkan hati, mulai dari satu ayat.
+          </h1>
+          <p className="mt-2 max-w-xl text-[12.5px] leading-relaxed text-muted">
+            Qur'an dan Terjemahan Khusus edisi Bayan — ruang baca yang pelan, nyaman, dan tetap bersamamu
+            tanpa jaringan.
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 rounded-xl border border-line bg-surface/70 px-3 py-2">
+            <Flame size={14} className="text-gold" />
+            <div>
+              <div className="text-[11px] font-semibold leading-none text-ink">
+                {streak > 0 ? `${streak} hari` : "Mulai hari ini"}
+              </div>
+              <div className="mt-0.5 text-[9.5px] leading-none text-muted">rentetan baca</div>
+            </div>
+          </div>
+          <div className="hidden rounded-xl border border-line bg-surface/70 px-3.5 py-2 sm:block">
+            <div className="text-[10.5px] font-semibold leading-none text-ink">{formatHijri()} H</div>
+            <div className="mt-1 text-[9.5px] leading-none text-muted">{formatGregorian()}</div>
+          </div>
+        </div>
+      </header>
+
+      <section className="grid gap-4 lg:grid-cols-12">
+        <div className="relative overflow-hidden rounded-2xl bg-sidebar text-sidebar-ink shadow-[0_24px_50px_-32px_rgba(8,34,28,0.8)] lg:col-span-7">
+          <div
+            className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full border border-white/[0.06]"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute -bottom-16 right-10 h-56 w-56 opacity-[0.12]"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 200 200" fill="none" stroke="#D9B77F" strokeWidth="1">
+              <path d="M100 12c44 30 66 58 66 92 0 36-30 68-66 84-36-16-66-48-66-84 0-34 22-62 66-92Z" />
+              <path d="M100 34c30 22 46 44 46 70 0 28-22 52-46 64-24-12-46-36-46-64 0-26 16-48 46-70Z" />
+              <circle cx="100" cy="104" r="22" />
+            </svg>
+          </div>
+          <div className="pattern-dots absolute inset-0 text-white/[0.045]" aria-hidden="true" />
+
+          <div className="relative flex h-full flex-col p-5 sm:p-6">
+            <div className="flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-sidebar-muted">
+                <BookOpen size={10} className="text-[#E5C795]" />
+                {state.lastRead ? "Terakhir dibaca" : "Mulai bacaan"}
+              </span>
+              <span className="text-[9.5px] text-sidebar-muted/80">
+                {state.lastRead ? relativeTime(state.lastRead.updatedAt) : "Bismillah"}
+              </span>
+            </div>
+
+            <div className="mt-5 flex flex-1 items-center justify-between gap-4">
+              <div className="min-w-0">
+                <div className="flex items-center gap-3">
+                  <SurahStar number={meta.number} size={38} tone="light" />
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#E5C795]">
+                      Surah {meta.number} · {meta.revelation}
+                    </div>
+                    <h2 className="mt-0.5 truncate font-serif text-[23px] font-semibold text-white">{meta.name}</h2>
+                  </div>
+                </div>
+                <p className="mt-2 max-w-[280px] text-[11.5px] leading-relaxed text-sidebar-muted">
+                  {state.lastRead
+                    ? `Lanjutkan dari ayat ${continueVerse} dari ${content?.verses.length ?? meta.verseCount} ayat yang tersedia.`
+                    : `${meta.meaning} · ${content?.verses.length ?? meta.verseCount} ayat. Mulai perjalananmu dari sini.`}
+                </p>
+              </div>
+              <div className="arabic hidden shrink-0 text-right text-[34px] leading-tight text-[#E9CB99] sm:block">
+                {meta.arabicName}
+              </div>
+            </div>
+
+            <div className="mt-5">
+              <div className="mb-1.5 flex items-center justify-between text-[9.5px] text-sidebar-muted">
+                <span>Progres surah</span>
+                <span className="font-mono text-[#E5C795]">{progress}%</span>
+              </div>
+              <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-[#D9B77F] transition-[width] duration-700"
+                  style={{ width: `${Math.max(progress, 2)}%` }}
+                />
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => navigate(`/baca/${continueSurah}/${continueVerse}`)}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#F6F1E4] px-3.5 text-[11.5px] font-semibold text-sidebar transition-opacity hover:opacity-90"
+                >
+                  <Play size={12} className="fill-sidebar" />
+                  {state.lastRead ? "Lanjutkan membaca" : "Buka Al-Fatihah"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate("/surah")}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/15 px-3.5 text-[11.5px] font-medium text-white transition-colors hover:bg-white/[0.06]"
+                >
+                  Jelajahi surah
+                  <ArrowRight size={12} />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+          <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-[0.16em] text-gold">
+                  <Target size={11} /> Target hari ini
+                </div>
+                <h3 className="mt-1.5 font-serif text-[17px] font-semibold text-ink">
+                  {dailyCount >= preferences.dailyTarget ? "Target tercapai!" : "Sedikit demi sedikit"}
+                </h3>
+                <p className="mt-1 text-[11px] leading-relaxed text-muted">
+                  {dailyCount >= preferences.dailyTarget
+                    ? "Alhamdulillah. Lanjutkan jika hatimu masih lapang."
+                    : `${Math.max(0, preferences.dailyTarget - dailyCount)} ayat lagi menuju target harianmu.`}
+                </p>
+              </div>
+              <ProgressRing value={targetPercent} size={78} stroke={6}>
+                <span className="font-mono text-[15px] font-bold leading-none text-ink">{dailyCount}</span>
+                <span className="mt-0.5 text-[8.5px] text-faint">/ {preferences.dailyTarget}</span>
+              </ProgressRing>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate(`/baca/${continueSurah}/${continueVerse}`)}
+              className="mt-3.5 flex w-full items-center justify-between rounded-lg border border-line bg-canvas/60 px-3 py-2 text-[11px] font-semibold text-ink transition-colors hover:border-gold/50"
+            >
+              <span>Lanjutkan ayat</span>
+              <ChevronRight size={13} className="text-gold" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => navigate("/bookmark")}
+              className="group rounded-xl border border-line bg-surface p-3.5 text-left transition-colors hover:border-gold/40"
+            >
+              <BookMarked size={16} className="text-gold" />
+              <div className="mt-2.5 font-serif text-[19px] font-semibold leading-none text-ink">{bookmarks.length}</div>
+              <div className="mt-1 text-[10px] text-muted">Bookmark ayat</div>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate("/catatan")}
+              className="group rounded-xl border border-line bg-surface p-3.5 text-left transition-colors hover:border-gold/40"
+            >
+              <NotebookPen size={16} className="text-brand" />
+              <div className="mt-2.5 font-serif text-[19px] font-semibold leading-none text-ink">{notes.length}</div>
+              <div className="mt-1 text-[10px] text-muted">Catatan pribadi</div>
+            </button>
+            <div className="col-span-2 flex items-center gap-2.5 rounded-xl border border-line/70 bg-sunken/50 px-3.5 py-2.5">
+              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-surface text-brand">
+                <Languages size={12} />
+              </span>
+              <p className="text-[10px] leading-snug text-muted">
+                <span className="font-semibold text-ink">{OFFLINE_SURAH_COUNT} surah</span> · {TOTAL_AVAILABLE_VERSES} ayat
+                & terjemahan khusus tersedia offline
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="grid gap-4 lg:grid-cols-3">
+        <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-5 lg:col-span-2 sm:p-6">
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <Sparkles size={14} className="text-gold" />
+              <span className="text-[9.5px] font-bold uppercase tracking-[0.16em] text-gold">Ayat hari ini</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                toggleBookmark(dailyVerse.surah, dailyVerse.number);
+                showToast(savedDaily ? "Bookmark dihapus." : "Ayat hari ini disimpan.", savedDaily ? "info" : "success");
+              }}
+              aria-pressed={savedDaily}
+              aria-label={savedDaily ? "Hapus bookmark ayat hari ini" : "Simpan ayat hari ini"}
+              className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
+                savedDaily
+                  ? "border-gold/40 bg-gold-soft text-gold"
+                  : "border-line text-faint hover:border-gold/40 hover:text-gold"
+              }`}
+            >
+              <BookMarked size={14} />
+            </button>
+          </div>
+
+          <p dir="rtl" lang="ar" className="arabic mt-4 text-[clamp(24px,4vw,32px)] leading-[2] text-ink">
+            {dailyVerse.arabic}
+          </p>
+          <div className="mt-4 flex gap-3">
+            <span className="mt-1 h-8 w-[2px] shrink-0 rounded-full bg-gold/50" />
+            <div>
+              <p className="font-serif text-[13.5px] leading-[1.85] text-ink/90">
+                {plainTranslation(dailyVerse.translation)}
+              </p>
+              <button
+                type="button"
+                onClick={() => navigate(`/baca/${dailyVerse.surah}/${dailyVerse.number}`)}
+                className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand transition-opacity hover:opacity-75"
+              >
+                {dailyMeta?.name} · Ayat {dailyVerse.number}
+                <ArrowRight size={12} />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative overflow-hidden rounded-2xl border border-gold/25 bg-gold-soft/35 p-5 sm:p-6">
+          <div
+            className="pointer-events-none absolute -bottom-10 -right-8 text-gold/10"
+            aria-hidden="true"
+          >
+            <svg width="160" height="160" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+              <rect x="12" y="12" width="76" height="76" />
+              <rect x="12" y="12" width="76" height="76" transform="rotate(45 50 50)" />
+            </svg>
+          </div>
+          <Badge tone="gold">Edisi khusus</Badge>
+          <h3 className="mt-3 font-serif text-[19px] font-semibold leading-snug text-ink">
+            Terjemahan yang ingin kamu pahami, bukan sekadar baca.
+          </h3>
+          <p className="mt-2 text-[11.5px] leading-relaxed text-muted">
+            Bahasa Indonesia yang luwes, catatan pilihan kata, dan glosarium istilah kunci — diwarisi dari
+            edisi khusus APK lama lalu dirapikan.
+          </p>
+          <ul className="mt-4 space-y-2">
+            {["Makna kontekstual di [kurung siku]", "Catatan kaki bernomor", "Glosarium istilah konsisten"].map(
+              (item) => (
+                <li key={item} className="flex items-center gap-2 text-[11px] text-ink/80">
+                  <span className="h-1 w-1 rounded-full bg-gold" />
+                  {item}
+                </li>
+              )
+            )}
+          </ul>
+          <button
+            type="button"
+            onClick={() => navigate("/terjemahan")}
+            className="mt-4 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-gold hover:opacity-80"
+          >
+            Kenali edisi Bayan <ArrowRight size={12} />
+          </button>
+        </div>
+      </section>
+
+      <section>
+        <SectionHeading
+          eyebrow="Pilihan redaksi"
+          title="Surah untuk menemani harimu"
+          description="Pilihan redaksi dari surah-surah penuh makna — semuanya dapat dibaca tanpa jaringan."
+          action={
+            <button
+              type="button"
+              onClick={() => navigate("/surah")}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 text-[11.5px] font-semibold text-ink transition-colors hover:border-gold/50"
+            >
+              Semua 114 surah <ChevronRight size={13} />
+            </button>
+          }
+        />
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+          {FEATURED_SURAH_NUMBERS.map((number) => {
+            const surah = getSurahMeta(number);
+            if (!surah) return null;
+            const verseCount = getVerses(number).length;
+            const read = state.readVerses.filter((key) => key.startsWith(`${number}:`)).length;
+            return (
+              <SurahCard
+                key={number}
+                surah={surah}
+                progress={verseCount ? Math.round((read / verseCount) * 100) : 0}
+              />
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-surface px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+        <div className="flex items-start gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
+            <BookMarked size={16} />
+          </div>
+          <div>
+            <div className="text-[12px] font-semibold text-ink">Datamu tetap milikmu.</div>
+            <p className="mt-0.5 text-[11px] leading-relaxed text-muted">
+              Bookmark, catatan, dan terakhir dibaca disimpan lokal — tidak ada akun, tidak ada pelacakan.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => navigate("/pengaturan")}
+          className="shrink-0 text-[11.5px] font-semibold text-brand transition-opacity hover:opacity-75"
+        >
+          Kelola data →
+        </button>
+      </section>
+    </div>
+  );
+}

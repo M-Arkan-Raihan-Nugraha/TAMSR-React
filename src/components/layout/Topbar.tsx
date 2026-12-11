@@ -1,0 +1,143 @@
+import { useCallback, useState } from "react";
+import { Coffee, Moon, Search, Settings2, SlidersHorizontal, Sun } from "lucide-react";
+import { LogoMark } from "@/components/ui/Logo";
+import { Drawer } from "@/components/ui/overlays";
+import { ReadingSettings } from "@/components/quran/ReadingSettings";
+import { IconButton } from "@/components/ui/primitives";
+import { navigate, titleForRoute } from "@/hooks/use-hash-route";
+import { useQuran } from "@/store/quran-store";
+import type { Route, ThemeMode } from "@/types/quran";
+import { formatHijri } from "@/utils/date";
+import { cn } from "@/utils/cn";
+
+const THEME_ICONS: Array<{ id: ThemeMode; label: string; icon: typeof Sun }> = [
+  { id: "light", label: "Tema terang", icon: Sun },
+  { id: "sepia", label: "Tema sepia", icon: Coffee },
+  { id: "dark", label: "Tema gelap", icon: Moon },
+];
+
+const dateFormatter = new Intl.DateTimeFormat("id-ID", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+
+
+export function Topbar({ route, onOpenSearch }: { route: Route; onOpenSearch: () => void }) {
+  const { preferences, setTheme } = useQuran();
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const closeSettings = useCallback(() => setSettingsOpen(false), []);
+  const now = new Date();
+  const title =
+    route.page === "reader" && route.surah
+      ? `Surah ${route.surah}`
+      : route.page === "home"
+        ? "Ruang baca"
+        : titleForRoute(route);
+
+  return (
+    <>
+      <header className="glass sticky top-0 z-30 border-b border-line/80 no-print">
+        <div className="mx-auto flex h-[64px] w-full max-w-[1260px] items-center gap-3 px-4 sm:px-6 lg:h-[72px] lg:px-9">
+          <button
+            type="button"
+            onClick={() => navigate("/")}
+            className="flex items-center gap-2.5 lg:hidden"
+            aria-label="Bayan, ke beranda"
+          >
+            <LogoMark size={34} className="text-sidebar" />
+            <span className="font-serif text-[18px] font-semibold tracking-tight text-ink">Bayan</span>
+          </button>
+
+          <div className="hidden min-w-0 lg:block">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-faint">
+              Bayan&nbsp;&nbsp;/&nbsp;&nbsp;{title}
+            </div>
+            <div className="mt-0.5 flex items-baseline gap-2.5">
+              <h1 className="truncate font-serif text-[17px] font-semibold leading-tight text-ink">{title}</h1>
+              <span className="hidden truncate text-[11px] text-muted xl:inline">
+                {dateFormatter.format(now)}
+              </span>
+            </div>
+          </div>
+
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+            <div className="hidden items-center gap-1 rounded-lg border border-line bg-surface/70 px-1 py-1 md:flex">
+              {THEME_ICONS.map(({ id, label, icon: Icon }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setTheme(id)}
+                  aria-label={label}
+                  title={label}
+                  aria-pressed={preferences.theme === id}
+                  className={cn(
+                    "flex h-7 w-7 items-center justify-center rounded-md transition-colors",
+                    preferences.theme === id
+                      ? "bg-brand-soft text-brand shadow-sm"
+                      : "text-faint hover:text-ink"
+                  )}
+                >
+                  <Icon size={13.5} />
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              className="flex h-9 items-center gap-2 rounded-lg border border-line bg-surface/80 pl-2.5 pr-2 text-muted transition-colors hover:border-gold/50 hover:text-ink sm:w-[220px] sm:pr-2"
+              aria-label="Cari surah atau ayat"
+            >
+              <Search size={14.5} className="shrink-0" />
+              <span className="hidden flex-1 text-left text-[11.5px] sm:block">Cari surah atau ayat…</span>
+              <kbd className="hidden rounded border border-line bg-canvas px-1.5 py-0.5 font-mono text-[9px] text-faint lg:block">
+                ⌘K
+              </kbd>
+            </button>
+
+            <IconButton
+              label="Pengaturan tampilan baca"
+              onClick={() => setSettingsOpen(true)}
+              className="border border-line bg-surface/80"
+            >
+              <SlidersHorizontal size={15} />
+            </IconButton>
+
+            <span className="hidden h-5 w-px bg-line md:block" aria-hidden="true" />
+            <div className="hidden text-right md:block">
+              <div className="text-[9px] font-semibold uppercase tracking-[0.12em] text-gold">
+                {formatHijri(now)} H
+              </div>
+              <div className="text-[9.5px] text-muted">{dateFormatter.format(now).replace(/^\w+, /, "")}</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <Drawer
+        open={settingsOpen}
+        onClose={closeSettings}
+        title="Kenyamanan membaca"
+        eyebrow="Preferensi baca"
+        description="Semua perubahan tersimpan otomatis di perangkat ini."
+        footer={
+          <button
+            type="button"
+            onClick={() => {
+              closeSettings();
+              navigate("/pengaturan");
+            }}
+            className="flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-line text-[12px] font-semibold text-ink transition-colors hover:border-gold/50"
+          >
+            <Settings2 size={14} /> Buka pengaturan lengkap
+          </button>
+        }
+      >
+        <ReadingSettings />
+      </Drawer>
+    </>
+  );
+}

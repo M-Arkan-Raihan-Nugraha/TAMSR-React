@@ -1,0 +1,78 @@
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { ArrowUp, WifiOff } from "lucide-react";
+import { Sidebar } from "@/components/layout/Sidebar";
+import { Topbar } from "@/components/layout/Topbar";
+import { BottomNav } from "@/components/layout/BottomNav";
+import { SearchDialog } from "@/components/ui/SearchDialog";
+import { useHotkey, useOnlineStatus, useScrolled } from "@/hooks/use-pwa";
+import type { Route } from "@/types/quran";
+import { cn } from "@/utils/cn";
+
+export function AppShell({ route, children }: { route: Route; children: ReactNode }) {
+  const [searchOpen, setSearchOpen] = useState(false);
+  const online = useOnlineStatus();
+  const scrolled = useScrolled(700);
+  const openSearch = useCallback(() => setSearchOpen(true), []);
+  const closeSearch = useCallback(() => setSearchOpen(false), []);
+
+  useHotkey("k", openSearch, { meta: true });
+  useHotkey("/", openSearch);
+
+  useEffect(() => {
+    if (route.page === "reader" && route.verse) return;
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [route.hash, route.page, route.verse]);
+
+  return (
+    <div className="min-h-dvh bg-canvas text-ink">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-[12px] focus:font-semibold focus:text-brand-ink"
+      >
+        Lompat ke konten utama
+      </a>
+
+      <Sidebar route={route} />
+
+      <div className="flex min-h-dvh flex-col lg:pl-[266px]">
+        <Topbar route={route} onOpenSearch={openSearch} />
+
+        {!online ? (
+          <div className="border-b border-gold/25 bg-gold-soft/70 px-4 py-2 sm:px-6 lg:px-9">
+            <div className="mx-auto flex max-w-[1260px] items-center gap-2 text-[11px] font-medium text-ink">
+              <WifiOff size={13} className="text-gold" />
+              Kamu sedang offline. Surah yang tersimpan, bookmark, dan catatan tetap dapat dibaca.
+            </div>
+          </div>
+        ) : null}
+
+        <main
+          id="main-content"
+          className="mx-auto w-full max-w-[1260px] flex-1 px-4 pb-28 pt-6 sm:px-6 lg:px-9 lg:pb-16 lg:pt-8"
+        >
+          {children}
+        </main>
+
+        <footer className="mx-auto hidden w-full max-w-[1260px] items-center justify-between px-9 pb-8 text-[10.5px] text-faint lg:flex no-print">
+          <span>Bayan · Fondasi remake aplikasi Qur'an & Terjemahan Khusus</span>
+          <span>Data tersimpan lokal di perangkatmu · 1447 H</span>
+        </footer>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        aria-label="Kembali ke atas"
+        className={cn(
+          "no-print fixed bottom-24 right-4 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface/95 text-ink shadow-lg backdrop-blur transition-all duration-300 hover:border-gold/60 lg:bottom-8 lg:right-8",
+          scrolled ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
+        )}
+      >
+        <ArrowUp size={16} />
+      </button>
+
+      <BottomNav route={route} />
+      <SearchDialog open={searchOpen} onClose={closeSearch} />
+    </div>
+  );
+}
