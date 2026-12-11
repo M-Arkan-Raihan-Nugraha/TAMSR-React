@@ -37,7 +37,13 @@ const GROUPS: Array<{ title: string; items: NavItem[] }> = [
   {
     title: "Koleksi",
     items: [
-      { label: "Bookmark", path: "/bookmark", icon: BookMarked, match: ["bookmark"], badge: "bookmarks" },
+      {
+        label: "Ayat tersimpan",
+        path: "/bookmark",
+        icon: BookMarked,
+        match: ["bookmark"],
+        badge: "bookmarks",
+      },
       { label: "Catatan", path: "/catatan", icon: NotebookPen, match: ["notes"], badge: "notes" },
     ],
   },
@@ -78,10 +84,10 @@ export function Sidebar({ route }: { route: Route }) {
         </button>
         <div className="mt-5 h-px w-full bg-white/[0.08]" />
         <div className="mt-4 flex items-center justify-between">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-sidebar-muted">
-            Edisi Khusus
+          <span className="text-[13px] font-semibold uppercase tracking-[0.16em] text-sidebar-muted">
+            Terjemahan khusus
           </span>
-          <span className="rounded-full border border-gold/30 bg-gold/10 px-2 py-0.5 font-mono text-[9.5px] font-semibold text-[#E5C795]">
+          <span className="rounded-full border border-gold/30 bg-gold/10 px-2 py-0.5 font-mono text-[13px] font-semibold text-[#E5C795]">
             v1.0
           </span>
         </div>
@@ -90,7 +96,7 @@ export function Sidebar({ route }: { route: Route }) {
       <nav className="no-scrollbar flex-1 overflow-y-auto px-4 pb-4" aria-label="Navigasi utama">
         {GROUPS.map((group) => (
           <div key={group.title} className="mb-5">
-            <div className="mb-2 px-3 text-[9.5px] font-bold uppercase tracking-[0.18em] text-sidebar-muted/70">
+            <div className="mb-2 px-3 text-[13px] font-bold uppercase tracking-[0.18em] text-sidebar-muted">
               {group.title}
             </div>
             <div className="space-y-0.5">
@@ -105,7 +111,7 @@ export function Sidebar({ route }: { route: Route }) {
                     onClick={() => navigate(item.path)}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "group relative flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[12.5px] font-medium transition-all duration-200",
+                      "group relative flex min-h-[52px] w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-[15px] font-medium transition-all duration-200",
                       active
                         ? "bg-white/[0.09] text-white"
                         : "text-sidebar-muted hover:bg-white/[0.05] hover:text-white"
@@ -129,7 +135,7 @@ export function Sidebar({ route }: { route: Route }) {
                     {badge > 0 ? (
                       <span
                         className={cn(
-                          "rounded-full px-1.5 py-0.5 font-mono text-[9.5px] font-semibold",
+                          "rounded-full px-1.5 py-0.5 font-mono text-[13px] font-semibold",
                           active ? "bg-gold/20 text-[#F0D6A9]" : "bg-white/[0.08] text-sidebar-muted"
                         )}
                       >
@@ -164,12 +170,12 @@ export function Sidebar({ route }: { route: Route }) {
               {online ? <BookOpen size={12} /> : <WifiOff size={12} />}
             </span>
             <div className="min-w-0">
-              <div className="text-[11.5px] font-semibold text-white">
-                {online ? "Siap dibaca offline" : "Mode offline"}
+              <div className="text-[14px] font-semibold text-white">
+                {online ? "Siap dibaca tanpa internet" : "Tanpa internet"}
               </div>
-              <p className="mt-0.5 text-[10px] leading-relaxed text-sidebar-muted">
+              <p className="mt-0.5 text-[13px] leading-relaxed text-sidebar-muted">
                 {online
-                  ? "18 surah tersimpan di perangkat. Bookmark & catatan tetap lokal."
+                  ? "18 surah tersimpan di perangkat. Ayat tersimpan & catatan tetap lokal."
                   : "Bacaan dari perangkat tetap tersedia. Data tidak dikirim ke mana pun."}
               </p>
             </div>
@@ -178,7 +184,7 @@ export function Sidebar({ route }: { route: Route }) {
             <button
               type="button"
               onClick={() => navigate(`/baca/${state.lastRead?.surah}/${state.lastRead?.verse}`)}
-              className="mt-3 flex w-full items-center justify-between rounded-lg bg-black/20 px-2.5 py-2 text-[10.5px] font-medium text-sidebar-ink transition-colors hover:bg-black/30"
+              className="touch-target-lg mt-3 flex w-full items-center justify-between gap-2 rounded-lg bg-black/20 px-3 py-2 text-[14.5px] font-semibold text-sidebar-ink transition-colors hover:bg-black/30"
             >
               <span className="truncate">
                 Lanjut: {getSurahMeta(state.lastRead.surah)?.name ?? `Surah ${state.lastRead.surah}`} ·{" "}
@@ -188,7 +194,7 @@ export function Sidebar({ route }: { route: Route }) {
             </button>
           ) : null}
         </div>
-        <div className="mt-4 flex items-center justify-between px-1 text-[9.5px] text-sidebar-muted/70">
+        <div className="mt-4 flex items-center justify-between px-1 text-[13px] text-sidebar-muted">
           <span>Korpus contoh · belum final</span>
           <span className="font-mono">1447 H</span>
         </div>

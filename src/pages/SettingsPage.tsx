@@ -68,15 +68,15 @@ export function SettingsPage() {
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
+          <div className="mb-2 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.2em] text-gold">
             <span className="h-px w-6 bg-gold/50" /> Personalisasi
           </div>
           <h1 className="font-serif text-[28px] font-semibold tracking-tight text-ink sm:text-[32px]">
             Pengaturan
           </h1>
-          <p className="mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-muted">
-            Sesuaikan kenyamanan membaca, target harian, dan data lokalmu. Semua perubahan tersimpan otomatis
-            di perangkat.
+          <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-muted">
+            Sesuaikan kenyamanan membaca, target harian, dan data di perangkat ini. Semua perubahan tersimpan
+            otomatis di perangkat.
           </p>
         </div>
         <div className="flex gap-2">
@@ -97,8 +97,8 @@ export function SettingsPage() {
           <div className="mt-4">
             <ThemePicker />
           </div>
-          <div className="mt-4 rounded-xl border border-line/70 bg-canvas/60 p-3.5 text-[11px] leading-relaxed text-muted">
-            Tema juga dapat diganti dari bilah atas. Pilihan tersimpan bersama preferensi baca lainnya.
+          <div className="mt-4 rounded-xl border border-line/70 bg-canvas/60 p-3.5 text-[13.5px] leading-relaxed text-muted">
+            Tema juga dapat diganti dari bilah atas. Pilihan tersimpan bersama pengaturan baca lainnya.
           </div>
         </section>
 
@@ -126,9 +126,7 @@ export function SettingsPage() {
             <div>
               <div className="mb-2 flex items-center justify-between">
                 <span className="text-[13px] font-semibold text-ink">Jarak antarbaris</span>
-                <span className="font-mono text-[10.5px] text-muted">
-                  {preferences.lineHeight.toFixed(1)}×
-                </span>
+                <span className="font-mono text-[13px] text-muted">{preferences.lineHeight.toFixed(1)}×</span>
               </div>
               <input
                 type="range"
@@ -159,7 +157,7 @@ export function SettingsPage() {
                   )}
                 >
                   <div className={cn(font.className, "text-[19px] leading-tight text-ink")}>بِسْمِ اللّٰه</div>
-                  <div className="mt-0.5 text-[9.5px] font-medium text-muted">{font.label}</div>
+                  <div className="mt-0.5 text-[13px] font-medium text-muted">{font.label}</div>
                 </button>
               ))}
             </div>
@@ -175,7 +173,7 @@ export function SettingsPage() {
           <div className="mt-4 space-y-4">
             <Toggle
               label="Tampilkan terjemahan"
-              description="Matikan untuk mode fokus teks Arab."
+              description="Matikan untuk hanya melihat teks Arab."
               checked={preferences.showTranslation}
               onChange={(value) => setPreference("showTranslation", value)}
             />
@@ -186,26 +184,24 @@ export function SettingsPage() {
               onChange={(value) => setPreference("showFootnotes", value)}
             />
             <Toggle
-              label="Mode fokus"
-              description="Sembunyikan panel progres dan pintasan saat membaca."
+              label="Tampilan sederhana"
+              description="Sembunyikan panel kemajuan bacaan dan pintasan saat membaca."
               checked={preferences.focusMode}
               onChange={(value) => setPreference("focusMode", value)}
             />
           </div>
           <div className="mt-4 rounded-xl border border-gold/25 bg-gold-soft/35 p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold text-ink">
+              <span className="text-[13.5px] font-semibold text-ink">
                 {TRANSLATION_EDITION.name} · Edisi {TRANSLATION_EDITION.edition}
               </span>
               <Badge tone="gold">v{TRANSLATION_EDITION.version}</Badge>
             </div>
-            <p className="mt-1.5 text-[10.5px] leading-relaxed text-muted">
-              {TRANSLATION_EDITION.provenance}.
-            </p>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{TRANSLATION_EDITION.provenance}.</p>
             <button
               type="button"
               onClick={() => navigate("/terjemahan")}
-              className="mt-2 text-[10.5px] font-semibold text-gold hover:opacity-75"
+              className="mt-2 text-[13px] font-semibold text-gold hover:opacity-75"
             >
               Lihat prinsip & glosarium →
             </button>
@@ -224,8 +220,8 @@ export function SettingsPage() {
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline justify-between">
-                <span className="text-[12px] font-semibold text-ink">Hari ini</span>
-                <span className="font-mono text-[11px] text-muted">
+                <span className="text-[14px] font-semibold text-ink">Hari ini</span>
+                <span className="font-mono text-[13.5px] text-muted">
                   {dailyCount} / {preferences.dailyTarget} ayat
                 </span>
               </div>
@@ -245,7 +241,7 @@ export function SettingsPage() {
                 onClick={() => setPreference("dailyTarget", value)}
                 aria-pressed={preferences.dailyTarget === value}
                 className={cn(
-                  "h-8 min-w-[48px] rounded-lg border px-2 text-[11px] font-semibold transition-colors",
+                  "h-8 min-w-[48px] rounded-lg border px-2 text-[13.5px] font-semibold transition-colors",
                   preferences.dailyTarget === value
                     ? "border-brand bg-brand text-brand-ink"
                     : "border-line text-muted hover:border-gold/50 hover:text-ink"
@@ -255,7 +251,7 @@ export function SettingsPage() {
               </button>
             ))}
           </div>
-          <div className="mt-3 text-[10.5px] text-muted">
+          <div className="mt-3 text-[13px] text-muted">
             Target dihitung dari ayat unik yang dibuka hari ini ({formatGregorian()}).
           </div>
         </section>
@@ -263,7 +259,7 @@ export function SettingsPage() {
 
       <section>
         <SectionHeading
-          eyebrow="Lokal & offline"
+          eyebrow="Di perangkat ini"
           title="Data dan aplikasi"
           description="Tidak ada server, tidak ada akun. Cadangkan datamu sebelum mengganti perangkat."
         />
@@ -273,17 +269,19 @@ export function SettingsPage() {
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-soft text-brand">
                 {standalone ? <Check size={16} /> : <MonitorSmartphone size={16} />}
               </div>
-              <Badge tone={standalone ? "success" : "outline"}>{standalone ? "Terpasang" : "PWA"}</Badge>
+              <Badge tone={standalone ? "success" : "outline"}>
+                {standalone ? "Terpasang" : "Belum dipasang"}
+              </Badge>
             </div>
-            <h3 className="mt-2.5 text-[12.5px] font-semibold text-ink">Pasang sebagai aplikasi</h3>
-            <p className="mt-1 text-[10.5px] leading-relaxed text-muted">
+            <h3 className="mt-2.5 text-[14.5px] font-semibold text-ink">Pasang sebagai aplikasi</h3>
+            <p className="mt-1 text-[13px] leading-relaxed text-muted">
               Akses cepat dari layar utama dan baca tetap tersedia tanpa jaringan.
             </p>
             <button
               type="button"
               onClick={handleInstall}
               disabled={standalone}
-              className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-[10.5px] font-semibold text-brand-ink disabled:opacity-50"
+              className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-[13px] font-semibold text-brand-ink disabled:opacity-50"
             >
               <Smartphone size={11} />{" "}
               {standalone ? "Sudah terpasang" : canInstall ? "Pasang TAMSR" : "Panduan pasang"}
@@ -297,9 +295,9 @@ export function SettingsPage() {
               </div>
               <Badge tone="outline">{bookmarks.length + notes.length} item</Badge>
             </div>
-            <h3 className="mt-2.5 text-[12.5px] font-semibold text-ink">Cadangkan koleksi</h3>
-            <p className="mt-1 text-[10.5px] leading-relaxed text-muted">
-              Ekspor bookmark, catatan, progres, dan preferensi ke satu berkas JSON.
+            <h3 className="mt-2.5 text-[14.5px] font-semibold text-ink">Cadangkan koleksi</h3>
+            <p className="mt-1 text-[13px] leading-relaxed text-muted">
+              Simpan ayat tersimpan, catatan, kemajuan bacaan, dan pengaturan ke satu berkas cadangan.
             </p>
             <div className="mt-3 flex flex-wrap gap-1.5">
               <button
@@ -308,14 +306,14 @@ export function SettingsPage() {
                   exportBackup();
                   showToast("Cadangan diunduh.");
                 }}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-2.5 text-[10.5px] font-semibold text-ink hover:border-gold/50"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-2.5 text-[13px] font-semibold text-ink hover:border-gold/50"
               >
                 <Download size={11} /> Ekspor
               </button>
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-2.5 text-[10.5px] font-semibold text-ink hover:border-gold/50"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-2.5 text-[13px] font-semibold text-ink hover:border-gold/50"
               >
                 <Upload size={11} /> Impor
               </button>
@@ -338,17 +336,19 @@ export function SettingsPage() {
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-sunken text-muted">
                 <HardDrive size={16} />
               </div>
-              <Badge tone={online ? "success" : "gold"}>{online ? "Tersinkron lokal" : "Mode pesawat"}</Badge>
+              <Badge tone={online ? "success" : "gold"}>
+                {online ? "Tersimpan di perangkat" : "Tanpa internet"}
+              </Badge>
             </div>
-            <h3 className="mt-2.5 text-[12.5px] font-semibold text-ink">Penyimpanan lokal</h3>
-            <p className="mt-1 text-[10.5px] leading-relaxed text-muted">
-              {OFFLINE_SURAH_COUNT} surah dibundel, plus koleksi pribadi di <code>localStorage</code> dengan
-              kunci berversi.
+            <h3 className="mt-2.5 text-[14.5px] font-semibold text-ink">Penyimpanan di perangkat</h3>
+            <p className="mt-1 text-[13px] leading-relaxed text-muted">
+              {OFFLINE_SURAH_COUNT} surah contoh tersedia di aplikasi, beserta ayat tersimpan dan catatan
+              pribadi di perangkat ini.
             </p>
             <button
               type="button"
               onClick={() => setResetOpen(true)}
-              className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg border border-red-500/25 px-2.5 text-[10.5px] font-semibold text-red-500 hover:bg-red-500/10"
+              className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg border border-red-500/25 px-2.5 text-[13px] font-semibold text-red-700 dark:text-red-400 hover:bg-red-500/10"
             >
               <RotateCcw size={11} /> Reset semua data
             </button>
@@ -373,8 +373,8 @@ export function SettingsPage() {
                 key={item.keys}
                 className="flex items-center justify-between gap-3 border-b border-line/60 pb-2 last:border-0 last:pb-0"
               >
-                <span className="text-[11px] text-muted">{item.action}</span>
-                <kbd className="rounded border border-line bg-canvas px-1.5 py-0.5 font-mono text-[9.5px] text-ink">
+                <span className="text-[13.5px] text-muted">{item.action}</span>
+                <kbd className="rounded border border-line bg-canvas px-1.5 py-0.5 font-mono text-[13px] text-ink">
                   {item.keys}
                 </kbd>
               </div>
@@ -388,7 +388,7 @@ export function SettingsPage() {
               <Info size={15} className="text-gold" />
               <h2 className="font-serif text-[18px] font-semibold text-ink">Tentang aplikasi</h2>
             </div>
-            <p className="mt-2 text-[11.5px] leading-relaxed text-muted">
+            <p className="mt-2 text-[14px] leading-relaxed text-muted">
               TAMSR adalah remake web Terjemahan Alquran Menurut Sunnah Rasul. Korpus saat ini masih contoh
               pengembangan; sumber finalnya database APK legacy setelah pembersihan dan verifikasi.
             </p>
@@ -397,14 +397,14 @@ export function SettingsPage() {
             <button
               type="button"
               onClick={() => navigate("/tentang")}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-[10.5px] font-semibold text-brand-ink"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-[13px] font-semibold text-brand-ink"
             >
               <BookOpen size={11} /> Baca selengkapnya
             </button>
             <button
               type="button"
               onClick={() => navigate("/terjemahan")}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-3 text-[10.5px] font-semibold text-ink hover:border-gold/50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-3 text-[13px] font-semibold text-ink hover:border-gold/50"
             >
               Terjemahan TAMSR
             </button>
@@ -415,14 +415,14 @@ export function SettingsPage() {
       <Modal
         open={resetOpen}
         onClose={() => setResetOpen(false)}
-        title="Reset semua data lokal?"
-        description="Bookmark, catatan pribadi, progres bacaan, dan preferensi akan dihapus dari perangkat ini."
+        title="Reset semua data di perangkat ini?"
+        description="Ayat tersimpan, catatan pribadi, kemajuan bacaan, dan pengaturan akan dihapus dari perangkat ini."
         footer={
           <>
             <button
               type="button"
               onClick={() => setResetOpen(false)}
-              className="h-9 rounded-lg px-3 text-[12px] font-medium text-muted hover:bg-sunken"
+              className="h-9 rounded-lg px-3 text-[14px] font-medium text-muted hover:bg-sunken"
             >
               Batal
             </button>
@@ -431,9 +431,9 @@ export function SettingsPage() {
               onClick={() => {
                 resetAll();
                 setResetOpen(false);
-                showToast("Semua data lokal direset.", "info");
+                showToast("Semua data di perangkat ini direset.", "info");
               }}
-              className="h-9 rounded-lg bg-red-500 px-4 text-[12px] font-semibold text-white hover:bg-red-600"
+              className="h-9 rounded-lg bg-red-700 px-4 text-[15px] font-semibold text-white hover:bg-red-800"
             >
               Ya, reset
             </button>

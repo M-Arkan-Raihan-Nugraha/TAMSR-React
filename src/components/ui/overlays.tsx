@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { useOverlayBehaviour } from "@/components/ui/use-overlay";
 import { cn } from "@/utils/cn";
@@ -20,7 +20,9 @@ export function Drawer({
   footer?: ReactNode;
   eyebrow?: string;
 }) {
-  useOverlayBehaviour(open, onClose);
+  const dialogRef = useOverlayBehaviour(open, onClose);
+  const titleId = useId();
+  const descriptionId = useId();
   if (!open) return null;
 
   return (
@@ -31,9 +33,12 @@ export function Drawer({
         aria-hidden="true"
       />
       <aside
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-label={title}
+        aria-labelledby={titleId}
+        aria-describedby={description ? descriptionId : undefined}
         className={cn(
           "animate-sheet-in absolute inset-x-0 bottom-0 flex max-h-[90dvh] flex-col overflow-hidden rounded-t-3xl border border-line bg-surface shadow-2xl",
           "sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-full sm:max-w-[400px] sm:rounded-none sm:rounded-l-3xl sm:border-y-0 sm:border-r-0"
@@ -42,20 +47,24 @@ export function Drawer({
         <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-5 sm:px-6">
           <div>
             {eyebrow ? (
-              <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">{eyebrow}</div>
+              <div className="mb-1 text-[13px] font-bold uppercase tracking-[0.2em] text-gold">{eyebrow}</div>
             ) : null}
-            <h2 className="font-serif text-xl font-semibold text-ink">{title}</h2>
+            <h2 id={titleId} className="font-serif text-[22px] font-semibold text-ink">
+              {title}
+            </h2>
             {description ? (
-              <p className="mt-1 text-[11.5px] leading-relaxed text-muted">{description}</p>
+              <p id={descriptionId} className="mt-1 text-[14.5px] leading-relaxed text-muted">
+                {description}
+              </p>
             ) : null}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup panel"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-sunken hover:text-ink"
+            className="touch-target flex shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-sunken hover:text-ink"
           >
-            <X size={17} />
+            <X size={22} aria-hidden="true" />
           </button>
         </div>
         <div className="no-scrollbar flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
@@ -84,7 +93,9 @@ export function Modal({
   footer?: ReactNode;
   className?: string;
 }) {
-  useOverlayBehaviour(open, onClose);
+  const dialogRef = useOverlayBehaviour(open, onClose);
+  const titleId = useId();
+  const descriptionId = useId();
   if (!open) return null;
 
   return (
@@ -95,28 +106,35 @@ export function Modal({
         aria-hidden="true"
       />
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-label={title}
+        aria-labelledby={titleId}
+        aria-describedby={description ? descriptionId : undefined}
         className={cn(
-          "animate-sheet-in relative w-full rounded-t-3xl border border-line bg-surface p-6 shadow-2xl sm:max-w-md sm:rounded-2xl",
+          "animate-sheet-in relative max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-line bg-surface p-6 shadow-2xl sm:max-w-md sm:rounded-2xl",
           className
         )}
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="font-serif text-xl font-semibold text-ink">{title}</h2>
+            <h2 id={titleId} className="font-serif text-[22px] font-semibold text-ink">
+              {title}
+            </h2>
             {description ? (
-              <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">{description}</p>
+              <p id={descriptionId} className="mt-1.5 text-[14.5px] leading-relaxed text-muted">
+                {description}
+              </p>
             ) : null}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup dialog"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-sunken hover:text-ink"
+            className="touch-target flex shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-sunken hover:text-ink"
           >
-            <X size={16} />
+            <X size={22} aria-hidden="true" />
           </button>
         </div>
         {children ? <div className="mt-5">{children}</div> : null}

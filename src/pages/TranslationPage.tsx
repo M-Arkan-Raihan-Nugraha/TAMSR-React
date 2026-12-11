@@ -53,14 +53,14 @@ export function TranslationPage() {
                 <button
                   type="button"
                   onClick={() => navigate("/baca/1")}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-4 text-[12px] font-semibold text-brand-ink transition-opacity hover:opacity-90"
+                  className="touch-target-lg inline-flex items-center gap-2 rounded-lg bg-brand px-4 text-[14px] font-semibold text-brand-ink transition-opacity hover:opacity-90"
                 >
                   <BookOpen size={13} /> Baca contoh: Al-Fatihah
                   <ArrowRight size={13} />
                 </button>
                 <a
                   href="#prinsip"
-                  className="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-surface/70 px-4 text-[12px] font-semibold text-ink transition-colors hover:border-gold/50"
+                  className="touch-target-lg inline-flex items-center gap-2 rounded-lg border border-line bg-surface/70 px-4 text-[14px] font-semibold text-ink transition-colors hover:border-gold/50"
                 >
                   Tujuh prinsip
                 </a>
@@ -74,7 +74,7 @@ export function TranslationPage() {
               >
                 القرآن
               </div>
-              <p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-faint">Al-Qur'an</p>
+              <p className="mt-2 text-[13px] uppercase tracking-[0.2em] text-faint">Al-Qur'an</p>
             </div>
           </div>
 
@@ -87,7 +87,7 @@ export function TranslationPage() {
             ].map((stat) => (
               <div key={stat.label}>
                 <div className="font-serif text-[24px] font-semibold leading-none text-ink">{stat.value}</div>
-                <div className="mt-1 text-[10px] uppercase tracking-[0.1em] text-muted">{stat.label}</div>
+                <div className="mt-1 text-[13px] uppercase tracking-[0.1em] text-muted">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -100,29 +100,29 @@ export function TranslationPage() {
             <Fingerprint size={15} className="text-gold" />
             <h2 className="font-serif text-[19px] font-semibold text-ink">Karakteristik dan status korpus</h2>
           </div>
-          <p className="mt-2 text-[12px] leading-relaxed text-muted">{TRANSLATION_EDITION.notes}</p>
+          <p className="mt-2 text-[14px] leading-relaxed text-muted">{TRANSLATION_EDITION.notes}</p>
           <OrnamentDivider className="my-5" />
           <ul className="space-y-3">
             {TRANSLATION_EDITION.characteristics.map((item) => (
-              <li key={item} className="flex gap-2.5 text-[12px] leading-relaxed text-ink/85">
+              <li key={item} className="flex gap-2.5 text-[14px] leading-relaxed text-ink/85">
                 <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-brand" />
                 {item}
               </li>
             ))}
           </ul>
           <div className="mt-5 rounded-xl border border-line/80 bg-canvas/60 p-3.5">
-            <div className="text-[9.5px] font-bold uppercase tracking-[0.16em] text-gold">
+            <div className="text-[13px] font-bold uppercase tracking-[0.16em] text-gold">
               Catatan editorial korpus contoh
             </div>
             <dl className="mt-2 grid gap-1.5 sm:grid-cols-2">
               {TRANSLATION_EDITION.editorialNotes.map((note) => (
-                <div key={note.label} className="text-[10.5px] leading-relaxed">
+                <div key={note.label} className="text-[13px] leading-relaxed">
                   <dt className="inline font-semibold text-ink">{note.label}: </dt>
                   <dd className="inline text-muted">{note.value}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-2.5 text-[9.5px] leading-relaxed text-faint">
+            <p className="mt-2.5 text-[13px] leading-relaxed text-faint">
               Ubah daftar ini di{" "}
               <code className="rounded bg-sunken px-1 font-mono">src/data/translation.ts</code> — halaman akan
               mengikuti otomatis.
@@ -135,25 +135,25 @@ export function TranslationPage() {
           <h2 className="mt-3 font-serif text-[19px] font-semibold leading-snug text-ink">
             Sumber finalnya database legacy, bukan teks contoh ini.
           </h2>
-          <p className="mt-2 text-[12px] leading-relaxed text-muted">
+          <p className="mt-2 text-[14px] leading-relaxed text-muted">
             {TRANSLATION_EDITION.provenance}. Kekosongan terjemahan tidak diisi teks umum atau buatan AI; beta
             hanya memakai surah yang lengkap dan terverifikasi.
           </p>
           <div className="mt-4 space-y-2 rounded-xl border border-gold/20 bg-surface/60 p-3.5">
-            <div className="flex items-center justify-between text-[10.5px]">
+            <div className="flex items-center justify-between text-[13px]">
               <span className="text-muted">Terakhir ditinjau</span>
               <span className="font-medium text-ink">{TRANSLATION_EDITION.updated}</span>
             </div>
-            <div className="flex items-center justify-between text-[10.5px]">
+            <div className="flex items-center justify-between text-[13px]">
               <span className="text-muted">Penyimpanan</span>
-              <span className="font-medium text-ink">Lokal · offline ready</span>
+              <span className="font-medium text-ink">Tersimpan di perangkat</span>
             </div>
-            <div className="flex items-center justify-between text-[10.5px]">
+            <div className="flex items-center justify-between text-[13px]">
               <span className="text-muted">Gaya sapaan</span>
               <span className="font-medium text-ink">“kamu” untuk pembaca</span>
             </div>
           </div>
-          <p className="mt-3 text-[10.5px] leading-relaxed text-muted">
+          <p className="mt-3 text-[13px] leading-relaxed text-muted">
             Catatan: teks Arab dan terjemahan pada fondasi ini adalah korpus contoh pengembangan. Jangan
             mengutipnya sebagai terjemahan TAMSR final.
           </p>
@@ -173,12 +173,12 @@ export function TranslationPage() {
               className="group rounded-xl border border-line bg-surface p-4 transition-colors hover:border-gold/40"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[10.5px] font-bold text-gold">{principle.number}</span>
+                <span className="font-mono text-[13px] font-bold text-gold">{principle.number}</span>
                 <Fingerprint size={13} className="text-faint/60 transition-colors group-hover:text-gold/70" />
               </div>
-              <h3 className="mt-2 text-[12.5px] font-semibold leading-snug text-ink">{principle.title}</h3>
-              <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted">{principle.summary}</p>
-              <div className="mt-3 rounded-lg bg-canvas/80 px-2.5 py-2 font-serif text-[11px] italic leading-relaxed text-ink/75">
+              <h3 className="mt-2 text-[14.5px] font-semibold leading-snug text-ink">{principle.title}</h3>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{principle.summary}</p>
+              <div className="mt-3 rounded-lg bg-canvas/80 px-2.5 py-2 font-serif text-[13.5px] italic leading-relaxed text-ink/75">
                 {principle.example}
               </div>
             </article>
@@ -201,34 +201,34 @@ export function TranslationPage() {
                 className="overflow-hidden rounded-xl border border-line bg-surface"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-canvas/50 px-4 py-2.5">
-                  <span className="text-[11px] font-semibold text-ink">{comparison.reference}</span>
+                  <span className="text-[13.5px] font-semibold text-ink">{comparison.reference}</span>
                   <button
                     type="button"
                     onClick={() => navigate(`/baca/${comparison.surah}/${comparison.verse}`)}
-                    className="text-[10.5px] font-semibold text-brand hover:opacity-75"
+                    className="text-[13px] font-semibold text-brand hover:opacity-75"
                   >
                     Buka ayat →
                   </button>
                 </div>
                 <div className="grid gap-0 sm:grid-cols-2">
                   <div className="border-b border-line px-4 py-3.5 sm:border-b-0 sm:border-r">
-                    <div className="text-[9px] font-bold uppercase tracking-[0.14em] text-faint">
+                    <div className="text-[13px] font-bold uppercase tracking-[0.14em] text-faint">
                       Terjemahan umum
                     </div>
-                    <p className="mt-1.5 font-serif text-[12px] leading-relaxed text-muted">
+                    <p className="mt-1.5 font-serif text-[14px] leading-relaxed text-muted">
                       {comparison.generic}
                     </p>
                   </div>
                   <div className="bg-gold-soft/20 px-4 py-3.5">
-                    <div className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-gold">
+                    <div className="flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.14em] text-gold">
                       <Sparkles size={9} /> Korpus contoh
                     </div>
-                    <p className="mt-1.5 font-serif text-[12px] font-medium leading-relaxed text-ink">
+                    <p className="mt-1.5 font-serif text-[14px] font-medium leading-relaxed text-ink">
                       {comparison.khusus}
                     </p>
                   </div>
                 </div>
-                <div className="flex gap-2 border-t border-line px-4 py-2.5 text-[10.5px] leading-relaxed text-muted">
+                <div className="flex gap-2 border-t border-line px-4 py-2.5 text-[13px] leading-relaxed text-muted">
                   <Languages size={12} className="mt-0.5 shrink-0 text-gold" />
                   <span>
                     <span className="font-semibold text-ink">Alasan: </span>
@@ -255,8 +255,8 @@ export function TranslationPage() {
             <article key={entry.term} className="rounded-xl border border-line bg-surface p-4">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h3 className="text-[12.5px] font-semibold text-ink">{entry.term}</h3>
-                  <p className="mt-0.5 text-[9.5px] uppercase tracking-[0.1em] text-gold">
+                  <h3 className="text-[14.5px] font-semibold text-ink">{entry.term}</h3>
+                  <p className="mt-0.5 text-[13px] uppercase tracking-[0.1em] text-gold">
                     “{entry.translation}”
                   </p>
                 </div>
@@ -264,7 +264,7 @@ export function TranslationPage() {
                   {entry.arabic}
                 </span>
               </div>
-              <p className="mt-2 text-[11px] leading-relaxed text-muted">{entry.body}</p>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{entry.body}</p>
             </article>
           ))}
         </div>
@@ -277,7 +277,7 @@ export function TranslationPage() {
             <button
               type="button"
               onClick={() => navigate("/catatan")}
-              className="text-[10.5px] font-semibold text-brand hover:opacity-75"
+              className="text-[13px] font-semibold text-brand hover:opacity-75"
             >
               Semua catatan →
             </button>
@@ -292,18 +292,18 @@ export function TranslationPage() {
                   onClick={() => navigate(`/baca/${note.surah}/${note.verse}`)}
                   className="group flex w-full gap-3 py-2.5 text-left"
                 >
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft font-mono text-[9px] font-bold text-gold">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft font-mono text-[13px] font-bold text-gold">
                     {note.marker}
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[11px] font-semibold text-ink group-hover:text-brand">
+                    <span className="block text-[13.5px] font-semibold text-ink group-hover:text-brand">
                       {note.title}
                     </span>
-                    <span className="mt-0.5 line-clamp-2 block text-[10.5px] leading-relaxed text-muted">
+                    <span className="mt-0.5 line-clamp-2 block text-[13px] leading-relaxed text-muted">
                       {note.body}
                     </span>
                   </span>
-                  <span className="ml-auto shrink-0 text-[9px] text-faint">
+                  <span className="ml-auto shrink-0 text-[13px] text-faint">
                     {meta?.name} {note.verse}
                   </span>
                 </button>
@@ -320,8 +320,8 @@ export function TranslationPage() {
           <div className="mt-3 space-y-3">
             {MIGRATION_NOTES.map((note) => (
               <div key={note.title}>
-                <div className="text-[11.5px] font-semibold text-ink">{note.title}</div>
-                <p className="mt-0.5 text-[10.5px] leading-relaxed text-muted">{note.body}</p>
+                <div className="text-[14px] font-semibold text-ink">{note.title}</div>
+                <p className="mt-0.5 text-[13px] leading-relaxed text-muted">{note.body}</p>
               </div>
             ))}
           </div>
@@ -334,7 +334,7 @@ export function TranslationPage() {
             <Library size={15} className="text-gold" />
             <h2 className="font-serif text-[19px] font-semibold text-ink">Struktur folder modular</h2>
           </div>
-          <Badge tone="outline">React · TypeScript · Tailwind · PWA</Badge>
+          <Badge tone="outline">Dibuat dengan React dan TypeScript</Badge>
         </div>
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
           {PROJECT_STRUCTURE.map((item) => (
@@ -342,20 +342,20 @@ export function TranslationPage() {
               key={item.folder}
               className="flex items-start gap-2.5 rounded-lg border border-line/70 bg-surface px-3 py-2"
             >
-              <code className="shrink-0 rounded bg-sunken px-1.5 py-0.5 font-mono text-[9.5px] font-semibold text-brand">
+              <code className="shrink-0 rounded bg-sunken px-1.5 py-0.5 font-mono text-[13px] font-semibold text-brand">
                 {item.folder}
               </code>
-              <span className="text-[10.5px] leading-relaxed text-muted">{item.role}</span>
+              <span className="text-[13px] leading-relaxed text-muted">{item.role}</span>
             </div>
           ))}
         </div>
         <div className="mt-4 rounded-xl border border-dashed border-gold/40 bg-surface/60 p-3.5">
-          <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-gold">Titik kustomisasi</div>
-          <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
+          <div className="text-[13px] font-bold uppercase tracking-[0.14em] text-gold">Titik kustomisasi</div>
+          <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">
             Karakteristik terjemahan yang belum ditetapkan dapat ditambahkan di{" "}
-            <code className="rounded bg-sunken px-1 font-mono text-[10px]">src/data/translation.ts</code> dan
+            <code className="rounded bg-sunken px-1 font-mono text-[13px]">src/data/translation.ts</code> dan
             pada badan terjemahan di{" "}
-            <code className="rounded bg-sunken px-1 font-mono text-[10px]">src/data/verses*.ts</code>.
+            <code className="rounded bg-sunken px-1 font-mono text-[13px]">src/data/verses*.ts</code>.
             Prinsip, glosarium, dan contoh perbandingan pada halaman ini akan otomatis mengikuti.
           </p>
         </div>

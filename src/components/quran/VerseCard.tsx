@@ -18,7 +18,7 @@ import type { Verse } from "@/types/quran";
 import { cn } from "@/utils/cn";
 
 const ACTION =
-  "flex h-10 w-10 items-center justify-center rounded-lg transition-colors hover:bg-sunken sm:h-8 sm:w-8";
+  "touch-target-lg flex min-w-0 items-center justify-center gap-2 rounded-xl border border-line bg-canvas/60 px-2 text-[15px] font-semibold text-ink transition-colors hover:border-gold/50 hover:bg-sunken";
 
 /**
  * Translation body. Footnote markers remain in the data for provenance, but the
@@ -84,7 +84,7 @@ export function VerseCard({
 
   const handleBookmark = () => {
     toggleBookmark(verse.surah, verse.number);
-    showToast(saved ? "Bookmark dihapus." : "Ayat disimpan ke bookmark.", saved ? "info" : "success");
+    showToast(saved ? "Ayat dihapus dari simpanan." : "Ayat disimpan.", saved ? "info" : "success");
   };
 
   const handleCopy = async () => {
@@ -119,56 +119,12 @@ export function VerseCard({
       )}
     >
       <div className="mb-3 flex items-start justify-between gap-2">
-        <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line bg-canvas font-mono text-[11px] font-semibold text-muted">
+        <span
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-line bg-canvas font-mono text-[15px] font-bold text-muted"
+          aria-label={`Ayat ${verse.number}`}
+        >
           {verse.number}
         </span>
-
-        <div className="flex items-center gap-0 opacity-95 transition-opacity sm:gap-0.5 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
-          <button
-            type="button"
-            onClick={handleBookmark}
-            aria-pressed={saved}
-            aria-label={saved ? "Hapus bookmark ayat" : "Simpan ayat ke bookmark"}
-            title={saved ? "Hapus bookmark" : "Bookmark ayat"}
-            className={cn(ACTION, saved ? "text-gold" : "text-faint hover:text-ink")}
-          >
-            {saved ? <BookmarkCheck size={17} /> : <Bookmark size={17} />}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setDraft(personal?.text ?? "");
-              setEditingNote(true);
-            }}
-            aria-label="Tulis catatan pribadi"
-            title="Catatan pribadi"
-            className={cn(ACTION, personal ? "text-brand" : "text-faint hover:text-ink")}
-          >
-            <NotebookPen size={17} />
-          </button>
-          <button
-            type="button"
-            onClick={handleCopy}
-            aria-label="Salin ayat dan terjemahan"
-            title="Salin"
-            className={cn(ACTION, "text-faint hover:text-ink")}
-          >
-            {copied ? <Check size={17} className="text-emerald-600" /> : <Copy size={17} />}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setLastRead(verse.surah, verse.number);
-              markRead(verse.surah, verse.number);
-              showToast(`Ditandai: ${surahName} ayat ${verse.number}.`, "info");
-            }}
-            aria-label="Tandai sebagai terakhir dibaca"
-            title="Tandai terakhir dibaca"
-            className={cn(ACTION, "text-faint hover:text-ink")}
-          >
-            <Quote size={16} />
-          </button>
-        </div>
       </div>
 
       <div
@@ -184,7 +140,7 @@ export function VerseCard({
         {verse.arabic}{" "}
         <span
           aria-hidden="true"
-          className="mx-1 inline-flex h-7 w-7 -translate-y-0.5 items-center justify-center rounded-full border border-gold/35 bg-gold-soft/60 align-middle font-sans text-[10.5px] font-semibold text-gold"
+          className="mx-1 inline-flex h-7 w-7 -translate-y-0.5 items-center justify-center rounded-full border border-gold/35 bg-gold-soft/60 align-middle font-sans text-[13px] font-semibold text-gold"
         >
           {verse.number}
         </span>
@@ -193,12 +149,12 @@ export function VerseCard({
       {showTranslation ? (
         <div className="mt-4 border-t border-dashed border-line pt-4">
           <div className="mb-2 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-[0.14em] text-gold">
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.14em] text-gold">
               <span className="h-1 w-1 rounded-full bg-gold" />
               Terjemahan (korpus contoh)
             </span>
             {personal ? (
-              <span className="ml-auto inline-flex items-center gap-1 text-[9.5px] text-brand">
+              <span className="ml-auto inline-flex items-center gap-1 text-[13px] text-brand">
                 <NotebookPen size={10} /> catatan pribadi
               </span>
             ) : null}
@@ -214,15 +170,16 @@ export function VerseCard({
                 type="button"
                 onClick={() => setNotesOpen((open) => !open)}
                 aria-expanded={notesOpen}
-                className="flex w-full items-center gap-2 rounded-lg border border-gold/25 bg-gold-soft/25 px-2.5 py-2 text-left transition-colors hover:border-gold/45 hover:bg-gold-soft/40"
+                className="flex min-h-14 w-full items-center gap-2 rounded-xl border border-gold/25 bg-gold-soft/25 px-3 py-2 text-left transition-colors hover:border-gold/45 hover:bg-gold-soft/40"
               >
-                <Sparkles size={12} className="shrink-0 text-gold" />
-                <span className="min-w-0 flex-1 truncate text-[10.5px] font-medium text-ink">
+                <Sparkles size={18} aria-hidden="true" className="shrink-0 text-gold" />
+                <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-ink">
                   <span className="font-semibold text-gold">{notes.length} catatan edisi:</span>{" "}
                   {notes.map((note) => note.title).join(" · ")}
                 </span>
                 <ChevronDown
-                  size={13}
+                  size={20}
+                  aria-hidden="true"
                   className={cn("shrink-0 text-gold transition-transform", notesOpen && "rotate-180")}
                 />
               </button>
@@ -231,12 +188,12 @@ export function VerseCard({
                 <div className="mt-2 space-y-2 rounded-xl border border-gold/25 bg-gold-soft/30 p-3.5">
                   {notes.map((note, index) => (
                     <div key={note.marker} className="flex gap-2.5">
-                      <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-gold/15 font-mono text-[9px] font-bold text-gold">
+                      <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-gold/15 font-mono text-[13px] font-bold text-gold">
                         {index + 1}
                       </span>
                       <div>
-                        <div className="text-[11px] font-semibold text-ink">{note.title}</div>
-                        <p className="mt-0.5 text-[11px] leading-relaxed text-muted">{note.body}</p>
+                        <div className="text-[13.5px] font-semibold text-ink">{note.title}</div>
+                        <p className="mt-0.5 text-[13.5px] leading-relaxed text-muted">{note.body}</p>
                       </div>
                     </div>
                   ))}
@@ -248,7 +205,7 @@ export function VerseCard({
           {personal && !editingNote ? (
             <div className="mt-3.5 rounded-xl border border-brand/20 bg-brand-soft/30 p-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-brand">
+                <span className="flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-brand">
                   <NotebookPen size={11} /> Catatan pribadiku
                 </span>
                 <button
@@ -257,13 +214,13 @@ export function VerseCard({
                     setDraft(personal.text);
                     setEditingNote(true);
                   }}
-                  className="text-faint transition-colors hover:text-ink"
-                  aria-label="Ubah catatan"
+                  className="touch-target inline-flex items-center gap-1.5 rounded-lg px-3 text-[14px] font-semibold text-brand transition-colors hover:bg-brand-soft/60"
+                  aria-label={`Ubah catatan ayat ${verse.number}`}
                 >
-                  <Pencil size={12} />
+                  <Pencil size={16} aria-hidden="true" /> Ubah
                 </button>
               </div>
-              <p className="mt-1.5 whitespace-pre-line text-[12px] leading-relaxed text-ink/85">
+              <p className="mt-1.5 whitespace-pre-line text-[14px] leading-relaxed text-ink/85">
                 {personal.text}
               </p>
             </div>
@@ -273,7 +230,7 @@ export function VerseCard({
             <div className="mt-3.5 rounded-xl border border-line bg-canvas/70 p-3">
               <label
                 htmlFor={`note-${verse.surah}-${verse.number}`}
-                className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted"
+                className="mb-1.5 flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-[0.1em] text-muted"
               >
                 <NotebookPen size={11} className="text-gold" />
                 Catatan untuk {surahName} {verse.number}
@@ -284,10 +241,12 @@ export function VerseCard({
                 onChange={(event) => setDraft(event.target.value.slice(0, 1000))}
                 rows={3}
                 placeholder="Tulis renungan, doa, atau hal yang ingin kamu ingat…"
-                className="w-full resize-none rounded-lg border border-line bg-surface px-3 py-2 text-[12px] leading-relaxed text-ink placeholder:text-faint focus:border-gold focus:outline-none"
+                className="w-full resize-none rounded-lg border border-line bg-surface px-3 py-3 text-base leading-relaxed text-ink placeholder:text-faint focus:border-gold focus:outline-none"
               />
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[10px] text-faint">{draft.length}/1000 · tersimpan lokal</span>
+                <span className="text-[13px] text-faint">
+                  {draft.length}/1000 · tersimpan di perangkat ini
+                </span>
                 <div className="flex items-center gap-1.5">
                   {personal ? (
                     <button
@@ -298,7 +257,7 @@ export function VerseCard({
                         setEditingNote(false);
                         showToast("Catatan dihapus.", "info");
                       }}
-                      className="flex h-8 items-center gap-1 rounded-lg px-2 text-[11px] font-medium text-red-500 transition-colors hover:bg-red-500/10"
+                      className="touch-target inline-flex items-center gap-1.5 rounded-lg px-3 text-[14.5px] font-semibold text-red-700 dark:text-red-400 transition-colors hover:bg-red-500/10"
                     >
                       <Trash2 size={12} /> Hapus
                     </button>
@@ -306,14 +265,14 @@ export function VerseCard({
                   <button
                     type="button"
                     onClick={() => setEditingNote(false)}
-                    className="h-8 rounded-lg px-2.5 text-[11px] font-medium text-muted transition-colors hover:bg-sunken"
+                    className="touch-target rounded-lg px-4 text-[14.5px] font-semibold text-muted transition-colors hover:bg-sunken"
                   >
                     Batal
                   </button>
                   <button
                     type="button"
                     onClick={handleSaveNote}
-                    className="h-8 rounded-lg bg-brand px-3 text-[11px] font-semibold text-brand-ink transition-opacity hover:opacity-90"
+                    className="touch-target-lg rounded-lg bg-brand px-5 text-[15px] font-semibold text-brand-ink transition-opacity hover:opacity-90"
                   >
                     Simpan
                   </button>
@@ -324,8 +283,63 @@ export function VerseCard({
         </div>
       ) : null}
 
+      <div
+        className="mt-5 grid grid-cols-2 gap-2 border-t border-line pt-4 sm:grid-cols-4"
+        role="group"
+        aria-label={`Aksi untuk ayat ${verse.number}`}
+      >
+        <button
+          type="button"
+          onClick={handleBookmark}
+          aria-pressed={saved}
+          aria-label={saved ? `Hapus ayat ${verse.number} dari simpanan` : `Simpan ayat ${verse.number}`}
+          className={cn(ACTION, saved && "border-gold/50 bg-gold-soft/50 text-gold")}
+        >
+          {saved ? <BookmarkCheck size={20} aria-hidden="true" /> : <Bookmark size={20} aria-hidden="true" />}
+          {saved ? "Tersimpan" : "Simpan"}
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setDraft(personal?.text ?? "");
+            setEditingNote(true);
+          }}
+          aria-label={`Tulis catatan untuk ayat ${verse.number}`}
+          className={cn(ACTION, personal && "border-brand/40 bg-brand-soft/50 text-brand")}
+        >
+          <NotebookPen size={20} aria-hidden="true" />
+          Catatan
+        </button>
+        <button
+          type="button"
+          onClick={handleCopy}
+          aria-label={`Salin ayat ${verse.number} dan terjemahannya`}
+          className={ACTION}
+        >
+          {copied ? (
+            <Check size={20} aria-hidden="true" className="text-emerald-700 dark:text-emerald-400" />
+          ) : (
+            <Copy size={20} aria-hidden="true" />
+          )}
+          {copied ? "Tersalin" : "Salin"}
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setLastRead(verse.surah, verse.number);
+            markRead(verse.surah, verse.number);
+            showToast(`Ditandai: ${surahName} ayat ${verse.number}.`, "info");
+          }}
+          aria-label={`Tandai ayat ${verse.number} sebagai terakhir dibaca`}
+          className={ACTION}
+        >
+          <Quote size={20} aria-hidden="true" />
+          Tandai
+        </button>
+      </div>
+
       {focusMode ? null : (
-        <div className="mt-4 flex items-center justify-between text-[9.5px] uppercase tracking-[0.1em] text-faint/70">
+        <div className="mt-4 flex items-center justify-between text-[13px] uppercase tracking-[0.1em] text-faint">
           <span>
             {surahName} · {verse.number}
           </span>

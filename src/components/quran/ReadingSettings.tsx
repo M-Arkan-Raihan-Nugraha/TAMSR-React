@@ -39,8 +39,8 @@ export function ThemePicker({ columns = 3 }: { columns?: number }) {
               <Icon size={15} />
             </span>
             <span>
-              <span className="block text-[12px] font-semibold text-ink">{label}</span>
-              <span className="text-[10px] text-faint">{hint}</span>
+              <span className="block text-[14px] font-semibold text-ink">{label}</span>
+              <span className="text-[13px] text-faint">{hint}</span>
             </span>
           </button>
         );
@@ -55,17 +55,17 @@ export function ReadingSettings({ compact = false }: { compact?: boolean }) {
   return (
     <div className="space-y-6">
       <section>
-        <h3 className="mb-2.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-faint">Tema baca</h3>
+        <h3 className="mb-2.5 text-[13px] font-bold uppercase tracking-[0.16em] text-faint">Tema baca</h3>
         <ThemePicker />
       </section>
 
       <section className="space-y-5 rounded-xl border border-line bg-canvas/50 p-4">
         <div className="flex items-center justify-between">
-          <h3 className="flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.16em] text-faint">
+          <h3 className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.16em] text-faint">
             <Type size={13} className="text-gold" />
             Tipografi
           </h3>
-          <span className="font-mono text-[10px] text-faint">
+          <span className="font-mono text-[13px] text-faint">
             {preferences.arabicFont === "amiri" ? "Amiri" : "Scheherazade"}
           </span>
         </div>
@@ -87,7 +87,7 @@ export function ReadingSettings({ compact = false }: { compact?: boolean }) {
 
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <span className="text-[13px] font-semibold text-ink">Jenis huruf Arab</span>
+            <span className="text-[15px] font-semibold text-ink">Jenis huruf Arab</span>
           </div>
           <div className="grid grid-cols-2 gap-2">
             {[
@@ -106,7 +106,7 @@ export function ReadingSettings({ compact = false }: { compact?: boolean }) {
                     : "border-line bg-surface hover:border-gold/40"
                 )}
               >
-                <span className="text-[11.5px] font-semibold text-ink">{font.label}</span>
+                <span className="text-[14px] font-semibold text-ink">{font.label}</span>
                 <span
                   className={cn(
                     font.className,
@@ -124,8 +124,14 @@ export function ReadingSettings({ compact = false }: { compact?: boolean }) {
         {!compact ? (
           <div>
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-[13px] font-semibold text-ink">Jarak antarbaris</span>
-              <span className="font-mono text-[10.5px] text-muted">{preferences.lineHeight.toFixed(1)}×</span>
+              <span className="text-[15px] font-semibold text-ink">Jarak antarbaris</span>
+              <span
+                role="status"
+                aria-label={`Jarak antarbaris ${preferences.lineHeight.toFixed(1)} kali`}
+                className="rounded-lg bg-sunken px-3 py-1.5 font-mono text-[15px] font-semibold text-ink"
+              >
+                {preferences.lineHeight.toFixed(1)}×
+              </span>
             </div>
             <input
               type="range"
@@ -134,18 +140,19 @@ export function ReadingSettings({ compact = false }: { compact?: boolean }) {
               step={0.1}
               value={preferences.lineHeight}
               aria-label="Jarak antarbaris"
+              aria-valuetext={`${preferences.lineHeight.toFixed(1)} kali`}
               onChange={(event) => setPreference("lineHeight", Number(event.target.value))}
-              className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-line"
+              className="w-full cursor-pointer"
             />
           </div>
         ) : null}
       </section>
 
       <section className="space-y-3.5">
-        <h3 className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-faint">Tampilan ayat</h3>
+        <h3 className="text-[13px] font-bold uppercase tracking-[0.16em] text-faint">Tampilan ayat</h3>
         <Toggle
           label="Tampilkan terjemahan"
-          description="Sembunyikan untuk fokus membaca teks Arab saja."
+          description="Sembunyikan bila hanya ingin membaca teks Arab."
           checked={preferences.showTranslation}
           onChange={(value) => setPreference("showTranslation", value)}
         />
@@ -157,8 +164,8 @@ export function ReadingSettings({ compact = false }: { compact?: boolean }) {
         />
         {!compact ? (
           <Toggle
-            label="Mode fokus"
-            description="Sembunyikan panel samping dan dekorasi saat membaca."
+            label="Tampilan sederhana"
+            description="Sembunyikan panel samping dan hiasan saat membaca."
             checked={preferences.focusMode}
             onChange={(value) => setPreference("focusMode", value)}
           />
@@ -173,8 +180,8 @@ export function ReadingSettings({ compact = false }: { compact?: boolean }) {
         <span className="flex items-center gap-2.5">
           <Settings2 size={15} className="text-gold" />
           <span>
-            <span className="block text-[12px] font-semibold text-ink">Pengaturan lengkap</span>
-            <span className="text-[10.5px] text-muted">Target harian, data, dan preferensi lain</span>
+            <span className="block text-[14px] font-semibold text-ink">Pengaturan lengkap</span>
+            <span className="text-[13px] text-muted">Sasaran bacaan harian, data, dan pengaturan lain</span>
           </span>
         </span>
         <span className="text-faint">→</span>

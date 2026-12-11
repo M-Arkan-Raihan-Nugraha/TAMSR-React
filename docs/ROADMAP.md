@@ -132,27 +132,29 @@ Kan memutuskan project ini tidak memakai CI; pemeriksaan dilakukan lokal sebelum
 
 **Tujuan:** memenuhi janji utama PRD sebelum menambah kompleksitas.
 
+**Status 11 Desember 2026:** implementasi lokal selesai dan quality gate lokal dijalankan. Belum di-push. Pengujian visual manual pada perangkat nyata, zoom browser 200%, pembaca layar, dan pengguna lansia belum dilakukan; yang dilakukan adalah audit CSS/komponen dan unit test. Mode **Tampilan sederhana** memakai kemampuan lama yang menyembunyikan panel samping dan hiasan saat membaca, dengan nama serta penjelasan yang lebih mudah dipahami; kecukupannya tetap perlu dibuktikan lewat pengujian pengguna sebelum menambah mode lain.
+
 ### Tugas
 
-- [ ] Naikkan target sentuh tombol utama menjadi minimal 48×48 px; tombol audio dan lanjut baca diarahkan ke 56 px.
-- [ ] Perbesar kontrol ukuran huruf Arab dan terjemahan.
-- [ ] Naikkan ukuran teks antarmuka penting; hindari teks fungsional 9–11 px.
-- [ ] Perbaiki kontras warna `faint`, `muted`, dan `gold` hingga memenuhi WCAG AA untuk teks normal.
-- [ ] Buat aksi ayat selalu mudah ditemukan; jangan hanya muncul saat hover.
-- [ ] Beri label teks pada aksi penting, bukan hanya ikon.
-- [ ] Tambahkan focus trap, pengembalian fokus, dan label dialog yang benar pada modal/drawer/pencarian.
-- [ ] Pastikan seluruh tugas inti dapat dilakukan dengan keyboard.
-- [ ] Periksa tampilan pada zoom browser 200% dan ukuran huruf sistem besar.
-- [ ] Sederhanakan bahasa antarmuka; hindari istilah teknis seperti PWA, offline, fokus, dan sinkronisasi tanpa penjelasan.
-- [ ] Evaluasi apakah streak dan target harian perlu ditampilkan menonjol kepada lansia atau dipindah menjadi fitur sekunder.
-- [ ] Tambahkan mode tampilan sederhana bila pengujian menunjukkan antarmuka sekarang terlalu ramai.
+- [x] Naikkan target sentuh tombol utama menjadi minimal 48×48 px; tombol audio dan lanjut baca diarahkan ke 56 px.
+- [x] Perbesar kontrol ukuran huruf Arab dan terjemahan.
+- [x] Naikkan ukuran teks antarmuka penting; hindari teks fungsional 9–11 px.
+- [x] Perbaiki kontras warna `faint`, `muted`, dan `gold` hingga memenuhi WCAG AA untuk teks normal.
+- [x] Buat aksi ayat selalu mudah ditemukan; jangan hanya muncul saat hover.
+- [x] Beri label teks pada aksi penting, bukan hanya ikon.
+- [x] Tambahkan focus trap, pengembalian fokus, dan label dialog yang benar pada modal/drawer/pencarian.
+- [x] Pastikan seluruh tugas inti dapat dilakukan dengan keyboard.
+- [ ] Periksa tampilan pada zoom browser 200% dan ukuran huruf sistem besar. Audit CSS dan batas lebar sudah dilakukan, tetapi pemeriksaan visual manual belum dilakukan.
+- [x] Sederhanakan bahasa antarmuka; hindari istilah teknis seperti PWA, offline, fokus, dan sinkronisasi tanpa penjelasan.
+- [x] Evaluasi apakah streak dan target harian perlu ditampilkan menonjol kepada lansia atau dipindah menjadi fitur sekunder. Keduanya kini menjadi informasi pendukung pada kartu bacaan hari ini, bukan elemen utama beranda.
+- [x] Tambahkan mode tampilan sederhana bila pengujian menunjukkan antarmuka sekarang terlalu ramai. Kemampuan yang sudah ada diberi nama **Tampilan sederhana** dan menyembunyikan panel samping/hiasan; kebutuhan mode yang lebih jauh menunggu pengujian pengguna.
 
 ### Kriteria selesai
 
 - Pengguna dapat membuka surah, memperbesar huruf, dan kembali ke bacaan terakhir tanpa tombol kecil atau hover.
 - Tidak ada teks fungsional penting yang gagal kontras AA.
-- Tugas inti dapat diselesaikan dengan sentuhan, keyboard, dan zoom 200%.
-- Pengujian manual dilakukan pada layar ponsel kecil, tablet, dan desktop.
+- Tugas inti dapat diselesaikan dengan sentuhan dan keyboard; zoom 200% masih menunggu pemeriksaan visual manual.
+- Pengujian manual pada layar ponsel kecil, tablet, dan desktop masih harus dilakukan sebelum beta.
 
 ---
 

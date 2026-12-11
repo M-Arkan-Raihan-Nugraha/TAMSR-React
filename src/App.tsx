@@ -19,7 +19,7 @@ const TITLES: Record<Route["page"], string> = {
   home: "TAMSR — Terjemahan Alquran Menurut Sunnah Rasul",
   surah: "Al-Qur'an — TAMSR",
   reader: "Baca — TAMSR",
-  bookmark: "Bookmark — TAMSR",
+  bookmark: "Ayat tersimpan — TAMSR",
   notes: "Catatan — TAMSR",
   translation: "Terjemahan TAMSR — TAMSR",
   settings: "Pengaturan — TAMSR",

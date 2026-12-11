@@ -44,7 +44,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <div className="pointer-events-none fixed inset-x-0 bottom-24 z-[90] flex flex-col items-center gap-2 px-4 sm:bottom-8">
+      <div className="pointer-events-none fixed inset-x-0 bottom-28 z-[90] flex flex-col items-center gap-2 px-4 sm:bottom-8">
         {toasts.map((toast) => {
           const Icon = ICONS[toast.tone];
           return (
@@ -62,17 +62,17 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 className={cn(
                   toast.tone === "success" && "text-emerald-600 dark:text-emerald-400",
                   toast.tone === "info" && "text-gold",
-                  toast.tone === "error" && "text-red-500"
+                  toast.tone === "error" && "text-red-700 dark:text-red-400"
                 )}
               />
-              <p className="text-[12.5px] font-medium leading-snug">{toast.message}</p>
+              <p className="text-[15px] font-medium leading-relaxed">{toast.message}</p>
               <button
                 type="button"
                 aria-label="Tutup notifikasi"
                 onClick={() => remove(toast.id)}
-                className="ml-2 text-faint transition-colors hover:text-ink"
+                className="touch-target -mr-2 flex shrink-0 items-center justify-center rounded-lg text-faint transition-colors hover:bg-sunken hover:text-ink"
               >
-                <X size={14} />
+                <X size={20} aria-hidden="true" />
               </button>
             </div>
           );

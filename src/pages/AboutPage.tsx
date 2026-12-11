@@ -36,11 +36,11 @@ const FEATURES = [
   {
     icon: Database,
     title: "Data milikmu",
-    body: "Last read, bookmark, catatan, dan progres tersimpan di localStorage berversi. Ekspor dan impor dalam satu berkas.",
+    body: "Posisi terakhir baca, ayat tersimpan, catatan, dan kemajuan bacaan tersimpan di perangkat ini. Cadangan dapat diekspor dan diimpor dalam satu berkas.",
   },
   {
     icon: CloudOff,
-    title: "Siap offline",
+    title: "Siap tanpa internet",
     body: `${OFFLINE_SURAH_COUNT} surah beserta ${TOTAL_AVAILABLE_VERSES} ayat dibundel lokal dan dilayani service worker untuk akses tanpa jaringan.`,
   },
   {
@@ -68,7 +68,7 @@ export function AboutPage() {
             <h1 className="mt-2 font-serif text-[28px] font-semibold leading-tight tracking-tight text-ink sm:text-[32px]">
               TAMSR — ruang baca yang tenang.
             </h1>
-            <p className="mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-muted">
+            <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-muted">
               Remake web TAMSR (Terjemahan Alquran Menurut Sunnah Rasul) untuk pembaca 40+ dan lansia,
               dibangun dengan React, TypeScript, dan Tailwind CSS.
             </p>
@@ -78,14 +78,14 @@ export function AboutPage() {
           <button
             type="button"
             onClick={() => navigate("/baca/1")}
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-brand px-4 text-[12px] font-semibold text-brand-ink hover:opacity-90"
+            className="touch-target-lg inline-flex items-center gap-2 rounded-lg bg-brand px-4 text-[14px] font-semibold text-brand-ink hover:opacity-90"
           >
             Mulai membaca <ArrowRight size={13} />
           </button>
           <button
             type="button"
             onClick={() => navigate("/terjemahan")}
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-surface/70 px-4 text-[12px] font-semibold text-ink hover:border-gold/50"
+            className="touch-target-lg inline-flex items-center gap-2 rounded-lg border border-line bg-surface/70 px-4 text-[14px] font-semibold text-ink hover:border-gold/50"
           >
             Prinsip terjemahan
           </button>
@@ -98,8 +98,8 @@ export function AboutPage() {
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-soft text-brand">
               <Icon size={15} />
             </div>
-            <h2 className="mt-2.5 text-[12.5px] font-semibold text-ink">{title}</h2>
-            <p className="mt-1 text-[11px] leading-relaxed text-muted">{body}</p>
+            <h2 className="mt-2.5 text-[14.5px] font-semibold text-ink">{title}</h2>
+            <p className="mt-1 text-[13.5px] leading-relaxed text-muted">{body}</p>
           </article>
         ))}
       </section>
@@ -109,7 +109,7 @@ export function AboutPage() {
           <Sparkles size={15} className="text-gold" />
           <h2 className="font-serif text-[19px] font-semibold text-ink">Catatan migrasi dari APK lama</h2>
         </div>
-        <p className="mt-2 text-[12px] leading-relaxed text-muted">
+        <p className="mt-2 text-[14px] leading-relaxed text-muted">
           Database di dalam APK lama adalah sumber legacy utama TAMSR. Database itu masih harus dibersihkan,
           dilengkapi dari sumber yang sah, dan diverifikasi. Teks contoh pada aplikasi ini tidak menggantikan
           proses tersebut dan tidak boleh disebut terjemahan TAMSR final.
@@ -117,18 +117,20 @@ export function AboutPage() {
         <OrnamentDivider className="my-4" />
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-gold">
+            <h3 className="text-[13.5px] font-bold uppercase tracking-[0.14em] text-gold">
               Yang dipertahankan
             </h3>
-            <ul className="mt-2 space-y-1.5 text-[11px] leading-relaxed text-muted">
+            <ul className="mt-2 space-y-1.5 text-[13.5px] leading-relaxed text-muted">
               <li>• Karakter terjemahan TAMSR dari sumber legacy</li>
               <li>• Keterikatan pada mushaf standar Indonesia</li>
               <li>• Akses cepat ke surah dan ayat favorit</li>
             </ul>
           </div>
           <div>
-            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-gold">Yang ditingkatkan</h3>
-            <ul className="mt-2 space-y-1.5 text-[11px] leading-relaxed text-muted">
+            <h3 className="text-[13.5px] font-bold uppercase tracking-[0.14em] text-gold">
+              Yang ditingkatkan
+            </h3>
+            <ul className="mt-2 space-y-1.5 text-[13.5px] leading-relaxed text-muted">
               <li>• Tipografi, tema, dan kenyamanan layar</li>
               <li>• Pencarian lokal dan catatan pribadi</li>
               <li>• Offline-first dengan cadangan data</li>
@@ -141,30 +143,30 @@ export function AboutPage() {
         <div className="rounded-xl border border-line bg-surface p-5">
           <div className="flex items-center gap-2">
             <Lock size={14} className="text-gold" />
-            <h2 className="text-[12.5px] font-semibold text-ink">Privasi</h2>
+            <h2 className="text-[14.5px] font-semibold text-ink">Privasi</h2>
           </div>
-          <p className="mt-2 text-[11px] leading-relaxed text-muted">
-            Semua data bacaan disimpan dengan kunci <code>tamsr-quran-state-v1</code> pada localStorage
-            perangkat ini. Tidak ada pengiriman ke server. Menghapus data situs juga menghapus koleksi TAMSR.
+          <p className="mt-2 text-[13.5px] leading-relaxed text-muted">
+            Semua data bacaan disimpan hanya di perangkat ini. Tidak ada pengiriman ke server. Menghapus data
+            situs juga menghapus koleksi TAMSR.
           </p>
         </div>
         <div className="rounded-xl border border-line bg-surface p-5">
           <div className="flex items-center gap-2">
             <Database size={14} className="text-gold" />
-            <h2 className="text-[12.5px] font-semibold text-ink">Sumber & verifikasi</h2>
+            <h2 className="text-[14.5px] font-semibold text-ink">Sumber & verifikasi</h2>
           </div>
-          <p className="mt-2 text-[11px] leading-relaxed text-muted">
-            Teks Arab final dicocokkan dengan mushaf standar Indonesia. Peninjauan terjemahan, footnote, dan
-            pelengkapan korpus menjadi tanggung jawab Kan/keluarga.
+          <p className="mt-2 text-[13.5px] leading-relaxed text-muted">
+            Teks Arab final dicocokkan dengan mushaf standar Indonesia. Peninjauan terjemahan, catatan kaki,
+            dan pelengkapan teks menjadi tanggung jawab Kan/keluarga.
           </p>
         </div>
       </section>
 
       <footer className="rounded-2xl border border-line bg-sunken/40 px-5 py-4 text-center">
-        <p className="flex items-center justify-center gap-1.5 text-[11px] text-muted">
+        <p className="flex items-center justify-center gap-1.5 text-[13.5px] text-muted">
           Dibuat dengan <Heart size={11} className="text-gold" /> untuk membaca dengan tenang.
         </p>
-        <p className="mt-1 text-[9.5px] text-faint">
+        <p className="mt-1 text-[13px] text-faint">
           TAMSR v{TRANSLATION_EDITION.version} · Fondasi React + TypeScript + Tailwind · 1447 H
         </p>
       </footer>

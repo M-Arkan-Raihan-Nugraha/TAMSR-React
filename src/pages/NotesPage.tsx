@@ -60,13 +60,13 @@ export function NotesPage() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
+          <div className="mb-2 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.2em] text-gold">
             <span className="h-px w-6 bg-gold/50" /> Jurnal bacaan
           </div>
           <h1 className="font-serif text-[28px] font-semibold tracking-tight text-ink sm:text-[32px]">
             Catatan
           </h1>
-          <p className="mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-muted">
+          <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-muted">
             Ruang untuk renungan pribadi dan catatan pilihan kata dari korpus contoh pengembangan (belum
             final).
           </p>
@@ -93,7 +93,7 @@ export function NotesPage() {
               onClick={() => setTab(id)}
               aria-pressed={tab === id}
               className={cn(
-                "inline-flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-[11px] font-semibold transition-colors sm:flex-none",
+                "inline-flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-2 text-[13.5px] font-semibold transition-colors sm:flex-none",
                 tab === id ? "bg-brand text-brand-ink" : "text-muted hover:text-ink"
               )}
             >
@@ -111,7 +111,7 @@ export function NotesPage() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder={tab === "personal" ? "Cari catatan pribadi…" : "Cari istilah atau ayat…"}
             aria-label="Cari catatan"
-            className="h-9 w-full rounded-lg border border-line bg-surface pl-9 pr-8 text-[12px] text-ink placeholder:text-faint focus:border-gold focus:outline-none"
+            className="min-h-12 w-full rounded-lg border border-line bg-surface pl-9 pr-8 text-[14px] text-ink placeholder:text-faint focus:border-gold focus:outline-none"
           />
           {query ? (
             <button
@@ -136,7 +136,7 @@ export function NotesPage() {
               <button
                 type="button"
                 onClick={() => navigate("/surah")}
-                className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-[12px] font-semibold text-brand-ink"
+                className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-[14px] font-semibold text-brand-ink"
               >
                 <BookOpen size={13} /> Mulai membaca
               </button>
@@ -145,7 +145,7 @@ export function NotesPage() {
         ) : filteredNotes.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-line py-14 text-center">
             <p className="font-serif text-lg font-semibold text-ink">Catatan tidak ditemukan</p>
-            <p className="mt-1 text-[12px] text-muted">Coba kata kunci lain.</p>
+            <p className="mt-1 text-[14px] text-muted">Coba kata kunci lain.</p>
           </div>
         ) : (
           <div className="grid gap-3 md:grid-cols-2">
@@ -160,34 +160,34 @@ export function NotesPage() {
                     <button
                       type="button"
                       onClick={() => navigate(`/baca/${note.surah}/${note.verse}`)}
-                      className="text-left text-[11px] font-semibold text-brand hover:opacity-75"
+                      className="text-left text-[13.5px] font-semibold text-brand hover:opacity-75"
                     >
                       {meta?.name ?? `Surah ${note.surah}`} · Ayat {note.verse}
                     </button>
-                    <span className="shrink-0 text-[9.5px] text-faint">{relativeTime(note.updatedAt)}</span>
+                    <span className="shrink-0 text-[13px] text-faint">{relativeTime(note.updatedAt)}</span>
                   </div>
-                  <p className="mt-2 flex-1 whitespace-pre-line text-[12.5px] leading-relaxed text-ink/90">
+                  <p className="mt-2 flex-1 whitespace-pre-line text-[14.5px] leading-relaxed text-ink/90">
                     {note.text.length > 300 ? `${note.text.slice(0, 300)}…` : note.text}
                   </p>
                   <div className="mt-3 flex items-center gap-1.5 border-t border-line pt-2.5">
                     <button
                       type="button"
                       onClick={() => navigate(`/baca/${note.surah}/${note.verse}`)}
-                      className="inline-flex h-7 items-center gap-1 rounded-md bg-brand-soft px-2 text-[10px] font-semibold text-brand"
+                      className="inline-flex h-7 items-center gap-1 rounded-md bg-brand-soft px-2 text-[13px] font-semibold text-brand"
                     >
                       Buka ayat
                     </button>
                     <button
                       type="button"
                       onClick={() => openEditor(note)}
-                      className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[10px] font-medium text-muted hover:bg-sunken hover:text-ink"
+                      className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[13px] font-medium text-muted hover:bg-sunken hover:text-ink"
                     >
                       <Pencil size={10} /> Ubah
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmDelete(note)}
-                      className="ml-auto inline-flex h-7 items-center gap-1 rounded-md px-2 text-[10px] font-medium text-faint hover:bg-red-500/10 hover:text-red-500"
+                      className="ml-auto inline-flex h-7 items-center gap-1 rounded-md px-2 text-[13px] font-medium text-faint hover:bg-red-500/10 hover:text-red-700 dark:text-red-400"
                     >
                       <Trash2 size={10} /> Hapus
                     </button>
@@ -200,14 +200,14 @@ export function NotesPage() {
       ) : (
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gold/25 bg-gold-soft/35 px-4 py-3">
-            <p className="text-[11px] leading-relaxed text-ink/85">
+            <p className="text-[13.5px] leading-relaxed text-ink/85">
               {filteredFootnotes.length} catatan kaki membantu memahami pilihan kata korpus contoh. Ketuk
               untuk membaca dalam konteks ayat.
             </p>
             <button
               type="button"
               onClick={() => navigate("/terjemahan")}
-              className="shrink-0 text-[10.5px] font-semibold text-gold hover:opacity-75"
+              className="shrink-0 text-[13px] font-semibold text-gold hover:opacity-75"
             >
               Prinsip edisi →
             </button>
@@ -221,17 +221,17 @@ export function NotesPage() {
                 onClick={() => navigate(`/baca/${note.surah}/${note.verse}`)}
                 className="flex w-full items-start gap-3 rounded-xl border border-line bg-surface p-4 text-left transition-colors hover:border-gold/40"
               >
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gold-soft font-mono text-[10.5px] font-bold text-gold">
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gold-soft font-mono text-[13px] font-bold text-gold">
                   {note.verse}
                 </span>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[12px] font-semibold text-ink">{note.title}</span>
-                    <span className="rounded-full bg-sunken px-1.5 py-0.5 text-[9px] font-medium text-muted">
+                    <span className="text-[14px] font-semibold text-ink">{note.title}</span>
+                    <span className="rounded-full bg-sunken px-1.5 py-0.5 text-[13px] font-medium text-muted">
                       {meta?.name} : {note.verse}
                     </span>
                   </div>
-                  <p className="mt-1 text-[11.5px] leading-relaxed text-muted">{note.body}</p>
+                  <p className="mt-1 text-[14px] leading-relaxed text-muted">{note.body}</p>
                 </div>
               </button>
             );
@@ -239,7 +239,7 @@ export function NotesPage() {
           {filteredFootnotes.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-line py-14 text-center">
               <p className="font-serif text-lg font-semibold text-ink">Tidak ada catatan yang cocok</p>
-              <p className="mt-1 text-[12px] text-muted">Coba istilah lain seperti “takwa” atau “rahmat”.</p>
+              <p className="mt-1 text-[14px] text-muted">Coba istilah lain seperti “takwa” atau “rahmat”.</p>
             </div>
           ) : null}
         </div>
@@ -257,14 +257,14 @@ export function NotesPage() {
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="h-9 rounded-lg px-3 text-[12px] font-medium text-muted hover:bg-sunken"
+              className="h-9 rounded-lg px-3 text-[14px] font-medium text-muted hover:bg-sunken"
             >
               Batal
             </button>
             <button
               type="button"
               onClick={handleSave}
-              className="h-9 rounded-lg bg-brand px-4 text-[12px] font-semibold text-brand-ink"
+              className="h-9 rounded-lg bg-brand px-4 text-[14px] font-semibold text-brand-ink"
             >
               Simpan perubahan
             </button>
@@ -276,9 +276,9 @@ export function NotesPage() {
           onChange={(event) => setDraft(event.target.value.slice(0, 1000))}
           rows={6}
           aria-label="Isi catatan"
-          className="w-full resize-none rounded-lg border border-line bg-canvas px-3 py-2.5 text-[12.5px] leading-relaxed text-ink focus:border-gold focus:outline-none"
+          className="w-full resize-none rounded-lg border border-line bg-canvas px-3 py-2.5 text-[14.5px] leading-relaxed text-ink focus:border-gold focus:outline-none"
         />
-        <div className="mt-1.5 text-right text-[10px] text-faint">{draft.length}/1000</div>
+        <div className="mt-1.5 text-right text-[13px] text-faint">{draft.length}/1000</div>
       </Modal>
 
       <Modal
@@ -291,7 +291,7 @@ export function NotesPage() {
             <button
               type="button"
               onClick={() => setConfirmDelete(null)}
-              className="h-9 rounded-lg px-3 text-[12px] font-medium text-muted hover:bg-sunken"
+              className="h-9 rounded-lg px-3 text-[14px] font-medium text-muted hover:bg-sunken"
             >
               Batal
             </button>
@@ -302,7 +302,7 @@ export function NotesPage() {
                 setConfirmDelete(null);
                 showToast("Catatan dihapus.", "info");
               }}
-              className="h-9 rounded-lg bg-red-500 px-4 text-[12px] font-semibold text-white hover:bg-red-600"
+              className="h-9 rounded-lg bg-red-700 px-4 text-[15px] font-semibold text-white hover:bg-red-800"
             >
               Hapus catatan
             </button>

@@ -13,7 +13,7 @@ type Filter = "all" | "Makkiyah" | "Madaniyah" | "offline";
 
 const FILTERS: Array<{ id: Filter; label: string }> = [
   { id: "all", label: "Semua" },
-  { id: "offline", label: "Tersedia offline" },
+  { id: "offline", label: "Tersedia tanpa internet" },
   { id: "Makkiyah", label: "Makkiyah" },
   { id: "Madaniyah", label: "Madaniyah" },
 ];
@@ -42,7 +42,7 @@ export function QuranIndexPage() {
   return (
     <div className="space-y-5 lg:space-y-6">
       <header>
-        <div className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
+        <div className="mb-2 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.2em] text-gold">
           <span className="h-px w-6 bg-gold/50" />
           Mushaf digital
         </div>
@@ -51,9 +51,9 @@ export function QuranIndexPage() {
             <h1 className="font-serif text-[28px] font-semibold leading-tight tracking-tight text-ink sm:text-[32px]">
               Al-Qur'an
             </h1>
-            <p className="mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-muted">
-              Metadata 114 surah tersedia. Teks yang dibundel saat ini masih korpus contoh pengembangan dan
-              belum merupakan terjemahan TAMSR final.
+            <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-muted">
+              Daftar 114 surah tersedia. Teks yang ada saat ini masih contoh pengembangan dan belum merupakan
+              terjemahan TAMSR final.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -61,7 +61,7 @@ export function QuranIndexPage() {
               <BookOpen size={10} /> {SURAHS.length} surah
             </Badge>
             <Badge tone="success">
-              <Wifi size={10} /> {OFFLINE_SURAH_COUNT} offline
+              <Wifi size={10} /> {OFFLINE_SURAH_COUNT} tanpa internet
             </Badge>
             <Badge tone="outline">{TOTAL_AVAILABLE_VERSES} ayat terindeks</Badge>
           </div>
@@ -77,11 +77,11 @@ export function QuranIndexPage() {
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface text-gold">
             <BookOpen size={14} />
           </span>
-          <span className="text-[11.5px] font-semibold text-ink">Lanjutkan bacaan terakhir</span>
-          <span className="text-[11px] text-muted">
+          <span className="text-[14px] font-semibold text-ink">Lanjutkan bacaan terakhir</span>
+          <span className="text-[13.5px] text-muted">
             Surah {nextRead.surah} · Ayat {nextRead.verse}
           </span>
-          <span className="ml-auto text-[11px] font-semibold text-gold transition-transform group-hover:translate-x-0.5">
+          <span className="ml-auto text-[13.5px] font-semibold text-gold transition-transform group-hover:translate-x-0.5">
             Buka →
           </span>
         </button>
@@ -107,7 +107,7 @@ export function QuranIndexPage() {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Cari nama surah, arti, atau nomor…"
               aria-label="Filter surah"
-              className="h-10 w-full rounded-lg border border-line bg-surface pl-9 pr-9 text-[12.5px] text-ink placeholder:text-faint focus:border-gold focus:outline-none"
+              className="min-h-12 w-full rounded-lg border border-line bg-surface pl-9 pr-9 text-[14.5px] text-ink placeholder:text-faint focus:border-gold focus:outline-none"
             />
             {query ? (
               <button
@@ -128,14 +128,14 @@ export function QuranIndexPage() {
                 onClick={() => setFilter(item.id)}
                 aria-pressed={filter === item.id}
                 className={cn(
-                  "shrink-0 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-colors",
+                  "shrink-0 rounded-lg px-2.5 py-1.5 text-[13.5px] font-semibold transition-colors",
                   filter === item.id ? "bg-brand text-brand-ink" : "text-muted hover:bg-sunken hover:text-ink"
                 )}
               >
                 {item.label}
               </button>
             ))}
-            <span className="ml-1 hidden items-center gap-1 text-[10px] text-faint md:flex">
+            <span className="ml-1 hidden items-center gap-1 text-[13px] text-faint md:flex">
               <SlidersHorizontal size={11} /> {results.length} hasil
             </span>
           </div>
@@ -151,14 +151,14 @@ export function QuranIndexPage() {
       {results.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-line bg-surface/60 py-14 text-center">
           <p className="font-serif text-lg font-semibold text-ink">Surah tidak ditemukan</p>
-          <p className="mx-auto mt-1.5 max-w-sm text-[12px] leading-relaxed text-muted">
+          <p className="mx-auto mt-1.5 max-w-sm text-[14px] leading-relaxed text-muted">
             Coba kata kunci lain atau ubah filter. Pencarian ayat lengkap tersedia melalui tombol pencarian di
             bilah atas.
           </p>
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-sunken/40 px-4 py-3 text-[10.5px] text-muted">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-sunken/40 px-4 py-3 text-[13px] text-muted">
         <span>
           Metadata 114 surah tersimpan penuh. Korpus contoh {OFFLINE_SURAH_COUNT} surah dibundel untuk
           pengembangan; beta TAMSR menunggu surah legacy yang lengkap dan terverifikasi.

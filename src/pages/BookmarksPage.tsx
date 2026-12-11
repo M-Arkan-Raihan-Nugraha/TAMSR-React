@@ -30,25 +30,26 @@ export function BookmarksPage() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
+          <div className="mb-2 flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.2em] text-gold">
             <span className="h-px w-6 bg-gold/50" /> Koleksi pribadi
           </div>
           <h1 className="font-serif text-[28px] font-semibold tracking-tight text-ink sm:text-[32px]">
-            Bookmark
+            Ayat tersimpan
           </h1>
-          <p className="mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-muted">
-            Ayat-ayat yang kamu simpan untuk kembali dibaca. Semuanya tersimpan lokal di perangkat ini.
+          <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-muted">
+            Ayat-ayat yang kamu simpan untuk kembali dibaca. Semuanya tersimpan di perangkat ini di perangkat
+            ini.
           </p>
         </div>
         <div className="flex gap-2">
-          <span className="rounded-lg border border-line bg-surface px-3 py-2 text-[11px] font-semibold text-ink">
+          <span className="rounded-lg border border-line bg-surface px-3 py-2 text-[13.5px] font-semibold text-ink">
             {bookmarks.length} tersimpan
           </span>
           {state.lastRead ? (
             <button
               type="button"
               onClick={() => navigate(`/baca/${state.lastRead?.surah}/${state.lastRead?.verse}`)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-2 text-[11px] font-semibold text-brand-ink transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-2 text-[13.5px] font-semibold text-brand-ink transition-opacity hover:opacity-90"
             >
               <BookOpen size={12} /> Lanjutkan
             </button>
@@ -65,9 +66,9 @@ export function BookmarksPage() {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Cari di bookmark — surah, nomor, atau terjemahan…"
-            aria-label="Cari bookmark"
-            className="h-10 w-full rounded-xl border border-line bg-surface pl-9 pr-9 text-[12.5px] text-ink placeholder:text-faint focus:border-gold focus:outline-none"
+            placeholder="Cari ayat tersimpan — surah, nomor, atau terjemahan…"
+            aria-label="Cari ayat tersimpan"
+            className="min-h-12 w-full rounded-xl border border-line bg-surface pl-9 pr-9 text-[14.5px] text-ink placeholder:text-faint focus:border-gold focus:outline-none"
           />
           {query ? (
             <button
@@ -86,12 +87,12 @@ export function BookmarksPage() {
         <EmptyState
           icon={<BookMarked size={22} />}
           title="Belum ada ayat yang disimpan"
-          description="Ketuk ikon bookmark pada ayat mana pun. Simpan ayat yang menyentuh hatimu dan temukan kembali di sini."
+          description="Ketuk tombol Simpan pada ayat mana pun. Ayat yang menyentuh hatimu dapat ditemukan kembali di sini."
           action={
             <button
               type="button"
               onClick={() => navigate("/surah")}
-              className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-[12px] font-semibold text-brand-ink"
+              className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-[14px] font-semibold text-brand-ink"
             >
               <BookOpen size={13} /> Jelajahi surah
             </button>
@@ -99,8 +100,8 @@ export function BookmarksPage() {
         />
       ) : filtered.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-line py-14 text-center">
-          <p className="font-serif text-lg font-semibold text-ink">Tidak ada bookmark yang cocok</p>
-          <p className="mt-1 text-[12px] text-muted">Coba kata kunci lain.</p>
+          <p className="font-serif text-lg font-semibold text-ink">Tidak ada ayat tersimpan yang cocok</p>
+          <p className="mt-1 text-[14px] text-muted">Coba kata kunci lain.</p>
         </div>
       ) : (
         <div className="space-y-2.5">
@@ -119,12 +120,12 @@ export function BookmarksPage() {
                       <button
                         type="button"
                         onClick={() => navigate(`/baca/${bookmark.surah}/${bookmark.verse}`)}
-                        className="text-[12.5px] font-semibold text-ink hover:text-brand"
+                        className="text-[14.5px] font-semibold text-ink hover:text-brand"
                       >
                         {meta?.name ?? `Surah ${bookmark.surah}`} · Ayat {bookmark.verse}
                       </button>
-                      <span className="text-[9.5px] text-faint">{meta?.revelation}</span>
-                      <span className="ml-auto text-[9.5px] text-faint">
+                      <span className="text-[13px] text-faint">{meta?.revelation}</span>
+                      <span className="ml-auto text-[13px] text-faint">
                         {relativeTime(bookmark.createdAt)}
                       </span>
                     </div>
@@ -137,20 +138,20 @@ export function BookmarksPage() {
                         >
                           {verse.arabic}
                         </p>
-                        <p className="mt-1.5 line-clamp-2 font-serif text-[12.5px] leading-relaxed text-muted">
+                        <p className="mt-1.5 line-clamp-2 font-serif text-[14.5px] leading-relaxed text-muted">
                           {plainTranslation(verse.translation)}
                         </p>
                       </>
                     ) : (
-                      <p className="mt-2 text-[11.5px] text-muted">
-                        Teks ayat ini belum tersedia offline. Metadata tetap tersimpan.
+                      <p className="mt-2 text-[14px] text-muted">
+                        Teks ayat ini belum tersedia di perangkat. Catatan simpanan tetap ada.
                       </p>
                     )}
                     <div className="mt-3 flex items-center gap-1.5">
                       <button
                         type="button"
                         onClick={() => navigate(`/baca/${bookmark.surah}/${bookmark.verse}`)}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand-soft px-2.5 text-[10.5px] font-semibold text-brand transition-colors hover:bg-brand-soft/70"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand-soft px-2.5 text-[13px] font-semibold text-brand transition-colors hover:bg-brand-soft/70"
                       >
                         Buka ayat <ArrowUpRight size={11} />
                       </button>
@@ -158,9 +159,9 @@ export function BookmarksPage() {
                         type="button"
                         onClick={() => {
                           removeBookmark(bookmark.surah, bookmark.verse);
-                          showToast("Bookmark dihapus.", "info");
+                          showToast("Ayat dihapus dari simpanan.", "info");
                         }}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[10.5px] font-medium text-faint transition-colors hover:bg-red-500/10 hover:text-red-500"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-faint transition-colors hover:bg-red-500/10 hover:text-red-700 dark:text-red-400"
                       >
                         <Trash2 size={11} /> Hapus
                       </button>

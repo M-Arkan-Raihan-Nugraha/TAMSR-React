@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, BookOpen, CornerDownLeft, Search, Sparkles, X } from "lucide-react";
 import { searchQuran } from "@/services/search";
 import { useOverlayBehaviour } from "@/components/ui/use-overlay";
@@ -18,15 +18,10 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
-  useOverlayBehaviour(open, onClose);
+  const dialogRef = useOverlayBehaviour(open, onClose);
+  const titleId = useId();
 
   const results = useMemo(() => searchQuran(query, 9), [query]);
-
-  useEffect(() => {
-    if (!open) return;
-    const timer = window.setTimeout(() => inputRef.current?.focus(), 80);
-    return () => window.clearTimeout(timer);
-  }, [open]);
 
   const updateQuery = (value: string) => {
     setQuery(value);
@@ -72,41 +67,51 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
         aria-hidden="true"
       />
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-label="Pencarian Al-Qur'an"
-        className="animate-sheet-in relative w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
+        aria-labelledby={titleId}
+        className="animate-sheet-in relative max-h-[86dvh] w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
         onKeyDown={onKeyDown}
       >
-        <div className="flex items-center gap-3 border-b border-line px-4 py-3.5">
+        <h2 id={titleId} className="sr-only">
+          Pencarian Al-Qur&apos;an
+        </h2>
+        <div className="flex items-center gap-2 border-b border-line px-3 py-2 sm:px-4">
           <Search size={18} className="shrink-0 text-gold" />
           <input
             ref={inputRef}
+            data-autofocus
             value={query}
             onChange={(event) => updateQuery(event.target.value)}
             placeholder="Cari surah, ayat, atau makna…"
             aria-label="Kata kunci pencarian"
-            className="w-full bg-transparent text-[14px] text-ink placeholder:text-faint focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-faint focus:outline-none"
           />
           {query ? (
             <button
               type="button"
               onClick={() => updateQuery("")}
               aria-label="Bersihkan pencarian"
-              className="rounded-md p-1 text-faint hover:text-ink"
+              className="touch-target flex shrink-0 items-center justify-center rounded-lg text-faint hover:bg-sunken hover:text-ink"
             >
-              <X size={15} />
+              <X size={20} aria-hidden="true" />
             </button>
           ) : null}
-          <kbd className="hidden rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-faint sm:block">
-            ESC
-          </kbd>
+          <button
+            type="button"
+            onClick={onClose}
+            className="touch-target shrink-0 rounded-lg px-3 text-[15px] font-semibold text-ink hover:bg-sunken"
+          >
+            Tutup
+          </button>
         </div>
 
         <div className="no-scrollbar max-h-[58vh] overflow-y-auto p-2">
           {query.trim().length < 2 ? (
             <div className="p-3">
-              <div className="mb-2 flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-faint">
+              <div className="mb-2 flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.14em] text-faint">
                 <Sparkles size={12} className="text-gold" />
                 Mulai dari surah favorit
               </div>
@@ -116,28 +121,32 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                     key={item.surah}
                     type="button"
                     onClick={() => openSurah(item.surah)}
-                    className="rounded-full border border-line bg-canvas px-3 py-1.5 text-[12px] font-medium text-ink transition-colors hover:border-gold/50 hover:bg-gold-soft/50"
+                    className="touch-target rounded-full border border-line bg-canvas px-4 text-[15px] font-semibold text-ink transition-colors hover:border-gold/50 hover:bg-gold-soft/50"
                   >
                     {item.label}
                   </button>
                 ))}
               </div>
-              <div className="mt-5 rounded-xl border border-line bg-canvas/60 p-3.5 text-[11.5px] leading-relaxed text-muted">
-                <span className="font-semibold text-ink">Pencarian lokal.</span> Indeks mencakup seluruh
-                metadata surah dan ayat yang tersimpan offline. Coba “kesulitan”, “rahmat”, atau كرم.
+              <div className="mt-5 rounded-xl border border-line bg-canvas/60 p-3.5 text-[14px] leading-relaxed text-muted">
+                <span className="font-semibold text-ink">Pencarian di perangkat ini.</span> Indeks mencakup
+                seluruh metadata surah dan ayat yang tersimpan di perangkat. Coba “kesulitan”, “rahmat”, atau
+                كرم.
               </div>
             </div>
           ) : results.length === 0 ? (
             <div className="px-4 py-10 text-center">
               <p className="font-serif text-[15px] font-semibold text-ink">Belum ada hasil untuk “{query}”</p>
-              <p className="mx-auto mt-1.5 max-w-sm text-[12px] leading-relaxed text-muted">
-                Coba kata lain, misalnya “sabar”, “fajar”, atau nama surah. Korpus offline saat ini mencakup
-                18 surah.
+              <p className="mx-auto mt-1.5 max-w-sm text-[14px] leading-relaxed text-muted">
+                Coba kata lain, misalnya “sabar”, “fajar”, atau nama surah. Bacaan tanpa internet saat ini
+                mencakup 18 surah.
               </p>
             </div>
           ) : (
             <div>
-              <div className="px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-faint">
+              <div
+                role="status"
+                className="px-3 pb-1 pt-2 text-[13px] font-bold uppercase tracking-[0.14em] text-faint"
+              >
                 {results.length} hasil ditemukan
               </div>
               {results.map((hit, index) => (
@@ -147,7 +156,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                   onMouseEnter={() => setActive(index)}
                   onClick={() => openHit(hit)}
                   className={cn(
-                    "flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors",
+                    "flex min-h-14 w-full items-start gap-3 rounded-xl px-3 py-3 text-left transition-colors",
                     index === active ? "bg-brand-soft/80" : "hover:bg-sunken"
                   )}
                 >
@@ -160,17 +169,17 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                     {hit.kind === "surah" ? (
                       <BookOpen size={14} />
                     ) : (
-                      <span className="font-mono text-[10px] font-bold">{hit.verse}</span>
+                      <span className="font-mono text-[13px] font-bold">{hit.verse}</span>
                     )}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2">
-                      <span className="truncate text-[12.5px] font-semibold text-ink">{hit.title}</span>
+                      <span className="truncate text-[14.5px] font-semibold text-ink">{hit.title}</span>
                       <span className="ml-auto shrink-0 text-faint">
                         <ArrowUpRight size={13} />
                       </span>
                     </span>
-                    <span className="mt-0.5 line-clamp-2 block text-[11.5px] leading-relaxed text-muted">
+                    <span className="mt-0.5 line-clamp-2 block text-[14px] leading-relaxed text-muted">
                       {hit.snippet}
                     </span>
                   </span>
@@ -185,11 +194,11 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-line bg-canvas/60 px-4 py-2.5 text-[10.5px] text-faint">
+        <div className="flex items-center justify-between gap-3 border-t border-line bg-canvas/60 px-4 py-2.5 text-[13px] text-faint">
           <span className="flex items-center gap-1.5">
             <span className="rounded border border-line px-1 py-0.5">↑</span>
             <span className="rounded border border-line px-1 py-0.5">↓</span>
-            navigasi
+            pilih hasil
           </span>
           <span className="flex items-center gap-1.5">
             <CornerDownLeft size={11} /> buka

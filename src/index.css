@@ -33,16 +33,16 @@
   --c-sunken: #efebe1;
   --c-ink: #16251f;
   --c-muted: #5c6b63;
-  --c-faint: #89948d;
+  --c-faint: #5a6a61;
   --c-line: #e3ded1;
   --c-brand: #145244;
   --c-brand-ink: #fffdf8;
   --c-brand-soft: #e1ede6;
-  --c-gold: #96672e;
+  --c-gold: #7c551f;
   --c-gold-soft: #f5ead8;
   --c-sidebar: #0c3b33;
   --c-sidebar-ink: #f2f6ef;
-  --c-sidebar-muted: #9db9ae;
+  --c-sidebar-muted: #b7d0c4;
   color-scheme: light;
 }
 
@@ -51,17 +51,17 @@ html[data-theme="sepia"] {
   --c-surface: #f9f1e0;
   --c-sunken: #e7dbc4;
   --c-ink: #3d3021;
-  --c-muted: #77664e;
-  --c-faint: #998871;
+  --c-muted: #66553d;
+  --c-faint: #6b5a41;
   --c-line: #dbccb2;
   --c-brand: #465333;
   --c-brand-ink: #fffaf0;
   --c-brand-soft: #e6e4cf;
-  --c-gold: #9a6a2f;
+  --c-gold: #7a521f;
   --c-gold-soft: #efe0c1;
   --c-sidebar: #2b2a20;
   --c-sidebar-ink: #f5eeda;
-  --c-sidebar-muted: #b3ab93;
+  --c-sidebar-muted: #c9c0a6;
   color-scheme: light;
 }
 
@@ -71,7 +71,7 @@ html[data-theme="dark"] {
   --c-sunken: #142621;
   --c-ink: #e8efe6;
   --c-muted: #9bb0a5;
-  --c-faint: #75897d;
+  --c-faint: #93aa9c;
   --c-line: #223630;
   --c-brand: #8fccb2;
   --c-brand-ink: #08211a;
@@ -80,7 +80,7 @@ html[data-theme="dark"] {
   --c-gold-soft: #2c2418;
   --c-sidebar: #071612;
   --c-sidebar-ink: #e8efe6;
-  --c-sidebar-muted: #8aa89a;
+  --c-sidebar-muted: #a8c2b4;
   color-scheme: dark;
 }
 
@@ -95,6 +95,9 @@ html[data-theme="dark"] {
   }
 
   body {
+    overflow-x: clip;
+    font-size: 16px;
+    line-height: 1.55;
     background-color: var(--c-canvas);
     color: var(--c-ink);
     font-family: var(--font-sans);
@@ -112,8 +115,42 @@ html[data-theme="dark"] {
   }
 
   :focus-visible {
-    outline: 2px solid var(--c-gold);
-    outline-offset: 3px;
+    outline: 3px solid var(--c-gold);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--c-gold) 25%, transparent);
+  }
+
+  /* Fase 2: target sentuh minimum untuk pengguna 40+ dan lansia.
+     Kontrol visual kecil tetap mendapat area ketuk 48px; aksi utama
+     memakai .touch-target-lg (56px). */
+  button,
+  [role="button"],
+  input:not([type="range"]),
+  select,
+  textarea {
+    min-height: 48px;
+  }
+
+  button,
+  [role="button"] {
+    min-width: 48px;
+    touch-action: manipulation;
+  }
+
+  input:not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  a[href] {
+    touch-action: manipulation;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
   }
 
   ::-webkit-scrollbar {
@@ -138,7 +175,8 @@ html[data-theme="dark"] {
     accent-color: var(--c-brand);
     -webkit-appearance: none;
     appearance: none;
-    height: 6px;
+    min-height: 48px;
+    height: 48px;
     border-radius: 999px;
     background: var(--c-line);
     cursor: pointer;
@@ -153,9 +191,9 @@ html[data-theme="dark"] {
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    margin-top: -5px;
-    height: 16px;
-    width: 16px;
+    margin-top: -11px;
+    height: 28px;
+    width: 28px;
     border-radius: 50%;
     background: var(--c-brand);
     border: 2px solid var(--c-surface);
@@ -177,8 +215,8 @@ html[data-theme="dark"] {
   }
 
   input[type="range"]::-moz-range-thumb {
-    height: 14px;
-    width: 14px;
+    height: 26px;
+    width: 26px;
     border-radius: 50%;
     background: var(--c-brand);
     border: 2px solid var(--c-surface);
@@ -261,6 +299,14 @@ html[data-theme="dark"] {
   .safe-bottom {
     padding-bottom: env(safe-area-inset-bottom);
   }
+  .touch-target {
+    min-height: 48px;
+    min-width: 48px;
+  }
+  .touch-target-lg {
+    min-height: 56px;
+    min-width: 56px;
+  }
 }
 
 @keyframes fade-up {
@@ -315,6 +361,13 @@ html[data-theme="dark"] {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight;
+    box-shadow: none;
   }
 }
 

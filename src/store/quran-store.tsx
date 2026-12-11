@@ -114,7 +114,7 @@ function reducer(state: PersistedState, action: Action): PersistedState {
           ? state.readingDays
           : [...state.readingDays, today].slice(-730),
         // Catatan: posisi "terakhir dibaca" dikelola reader (scroll-spy + navigasi
-        // eksplisit), bukan oleh penandaan progres ayat yang terlihat di layar.
+        // eksplisit), bukan oleh penandaan kemajuan bacaan ayat yang terlihat di layar.
       };
     }
 

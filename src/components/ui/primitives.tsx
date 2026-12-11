@@ -9,15 +9,15 @@ const VARIANTS: Record<ButtonVariant, string> = {
   primary: "bg-brand text-brand-ink hover:opacity-90 shadow-[0_8px_20px_-10px_rgba(12,59,51,0.55)]",
   secondary: "bg-sunken text-ink hover:bg-line/70",
   ghost: "text-muted hover:bg-sunken hover:text-ink",
-  gold: "bg-gold text-white hover:opacity-90",
+  gold: "bg-gold text-brand-ink hover:opacity-90",
   outline: "border border-line bg-surface text-ink hover:border-gold/60 hover:bg-sunken/50",
-  danger: "bg-red-500/10 text-red-600 hover:bg-red-500/15 dark:text-red-400",
+  danger: "bg-red-500/10 text-red-700 hover:bg-red-500/15 dark:text-red-400",
 };
 
 const SIZES: Record<ButtonSize, string> = {
-  sm: "h-9 px-3.5 text-[12.5px] gap-1.5 rounded-xl",
-  md: "h-11 px-5 text-[13.5px] gap-2 rounded-xl",
-  lg: "h-12 px-6 text-sm gap-2.5 rounded-xl",
+  sm: "min-h-12 px-4 text-[15px] gap-2 rounded-xl",
+  md: "min-h-[52px] px-5 text-base gap-2 rounded-xl",
+  lg: "touch-target-lg px-6 text-[17px] gap-2.5 rounded-xl",
 };
 
 export function Button({
@@ -57,7 +57,7 @@ export function IconButton({
       title={label}
       aria-pressed={active}
       className={cn(
-        "inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-sunken hover:text-ink",
+        "touch-target inline-flex items-center justify-center rounded-lg text-muted transition-colors hover:bg-sunken hover:text-ink",
         active && "bg-brand-soft text-brand hover:bg-brand-soft",
         className
       )}
@@ -87,7 +87,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.08em]",
+        "inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[12.5px] font-semibold uppercase tracking-[0.08em]",
         tones[tone],
         className
       )}
@@ -114,11 +114,11 @@ export function SectionHeading({
     <div className={cn("flex flex-wrap items-end justify-between gap-4", className)}>
       <div>
         {eyebrow ? (
-          <div className="mb-1.5 text-[10.5px] font-bold uppercase tracking-[0.2em] text-gold">{eyebrow}</div>
+          <div className="mb-1.5 text-[13px] font-bold uppercase tracking-[0.2em] text-gold">{eyebrow}</div>
         ) : null}
         <h2 className="font-serif text-[22px] font-semibold tracking-tight text-ink sm:text-2xl">{title}</h2>
         {description ? (
-          <p className="mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-muted">{description}</p>
+          <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-muted">{description}</p>
         ) : null}
       </div>
       {action}
@@ -206,11 +206,19 @@ export function ProgressBar({
   className?: string;
   barClassName?: string;
 }) {
+  const clamped = Math.min(100, Math.max(0, value));
   return (
-    <div className={cn("h-1.5 w-full overflow-hidden rounded-full bg-sunken", className)}>
+    <div
+      role="progressbar"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(clamped)}
+      aria-label={`Kemajuan ${Math.round(clamped)} persen`}
+      className={cn("h-2 w-full overflow-hidden rounded-full bg-sunken", className)}
+    >
       <div
         className={cn("h-full rounded-full bg-brand transition-[width] duration-500", barClassName)}
-        style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
+        style={{ width: `${clamped}%` }}
       />
     </div>
   );
@@ -279,28 +287,32 @@ export function Toggle({
     <div className="flex items-start justify-between gap-4">
       <div>
         <div className="text-[13px] font-semibold text-ink">{label}</div>
-        {description ? (
-          <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted">{description}</p>
-        ) : null}
+        {description ? <p className="mt-0.5 text-[14px] leading-relaxed text-muted">{description}</p> : null}
       </div>
       <button
         type="button"
         role="switch"
         aria-checked={checked}
-        aria-label={label}
+        aria-label={`${label}: ${checked ? "aktif" : "nonaktif"}`}
         onClick={() => onChange(!checked)}
-        className={cn(
-          "relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition-colors duration-200",
-          checked ? "bg-brand" : "bg-line"
-        )}
+        className="touch-target-lg -my-1 flex shrink-0 items-center justify-center rounded-full"
       >
         <span
+          aria-hidden="true"
           className={cn(
-            "absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-200",
-            checked ? "translate-x-[22px]" : "translate-x-0.5 bg-surface"
+            "relative h-8 w-14 rounded-full transition-colors duration-200",
+            checked ? "bg-brand" : "bg-line"
           )}
-          style={!checked ? { background: "var(--c-surface)" } : undefined}
-        />
+        >
+          <span
+            className={cn(
+              "absolute top-1 h-6 w-6 rounded-full shadow-sm transition-transform duration-200",
+              checked ? "translate-x-7 bg-brand-ink" : "translate-x-1"
+            )}
+            style={!checked ? { background: "var(--c-surface)" } : undefined}
+          />
+        </span>
+        <span className="sr-only">{checked ? "Aktif" : "Nonaktif"}</span>
       </button>
     </div>
   );
@@ -326,7 +338,11 @@ export function FontSizeStepper({
     <div>
       <div className="flex items-center justify-between">
         <span className="text-[13px] font-semibold text-ink">{label}</span>
-        <span className="rounded-md bg-sunken px-2 py-1 font-mono text-[11px] font-medium text-muted">
+        <span
+          role="status"
+          aria-label={`${label} sekarang ${value} ${unit}`}
+          className="rounded-lg bg-sunken px-3 py-1.5 font-mono text-[15px] font-semibold text-ink"
+        >
           {value}
           {unit}
         </span>
@@ -334,12 +350,13 @@ export function FontSizeStepper({
       <div className="mt-3 flex items-center gap-3">
         <button
           type="button"
-          aria-label={`Kurangi ${label}`}
+          aria-label={`Perkecil ${label}`}
+          title={`Perkecil ${label}`}
           onClick={() => onChange(clampValue(value - 1))}
           disabled={value <= min}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-gold/50 hover:text-ink disabled:opacity-40"
+          className="touch-target-lg flex shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-ink transition-colors hover:border-gold/60 disabled:opacity-40"
         >
-          <Minus size={13} />
+          <Minus size={22} aria-hidden="true" />
         </button>
         <input
           aria-label={label}
@@ -349,16 +366,18 @@ export function FontSizeStepper({
           step={1}
           value={value}
           onChange={(event) => onChange(clampValue(Number(event.target.value)))}
-          className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-line"
+          className="min-w-0 flex-1 cursor-pointer"
+          aria-valuetext={`${value} ${unit}`}
         />
         <button
           type="button"
-          aria-label={`Tambah ${label}`}
+          aria-label={`Perbesar ${label}`}
+          title={`Perbesar ${label}`}
           onClick={() => onChange(clampValue(value + 1))}
           disabled={value >= max}
-          className="flex h-8 w-8 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-gold/50 hover:text-ink disabled:opacity-40"
+          className="touch-target-lg flex shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-ink transition-colors hover:border-gold/60 disabled:opacity-40"
         >
-          <Plus size={13} />
+          <Plus size={22} aria-hidden="true" />
         </button>
       </div>
     </div>
@@ -389,7 +408,7 @@ export function EmptyState({
         {icon}
       </div>
       <h3 className="font-serif text-lg font-semibold text-ink">{title}</h3>
-      <p className="mt-1.5 max-w-sm text-[12.5px] leading-relaxed text-muted">{description}</p>
+      <p className="mt-1.5 max-w-sm text-[14.5px] leading-relaxed text-muted">{description}</p>
       {action ? <div className="mt-5">{action}</div> : null}
     </div>
   );
