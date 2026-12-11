@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,7 +10,6 @@ import {
   Focus,
   Languages,
   Minus,
-  NotebookPen,
   Plus,
   Share2,
   SlidersHorizontal,
@@ -18,6 +17,15 @@ import {
   WifiOff,
 } from "lucide-react";
 import { VerseCard } from "@/components/quran/VerseCard";
+import { VerseJumpPicker } from "@/components/quran/VerseJumpPicker";
+import {
+  ensureVerseInWindow,
+  expandWindowDown,
+  expandWindowUp,
+  initialVerseWindow,
+  pickScrollSpyVerse,
+  type VerseWindow,
+} from "@/services/reader-window";
 import { UnavailableNotice } from "@/components/quran/SurahCard";
 import { ReadingSettings } from "@/components/quran/ReadingSettings";
 import { Drawer } from "@/components/ui/overlays";
@@ -49,6 +57,237 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
   const [settingsOpen, setSettingsOpen] = useState(false);
   const closeSettings = useCallback(() => setSettingsOpen(false), []);
   const lastReadRef = useRef<number | null>(null);
+  const totalVerses = meta?.verseCount ?? 0;
+
+  // Fase 6: hanya jendela ayat di sekitar posisi baca yang dirender
+  // (Al-Baqarah 286 kartu -> 30 kartu awal), diperluas saat menggulir
+  // mendekati tepi atau lewat tombol "Tampilkan ayat ...".
+  const [verseWindow, setVerseWindow] = useState<VerseWindow>(() =>
+    initialVerseWindow(totalVerses, verseNumber)
+  );
+  const [spyVerse, setSpyVerse] = useState<number | undefined>(undefined);
+  const currentVerse = speakingVerse ?? spyVerse ?? verseNumber;
+  const userScrolledRef = useRef(false);
+  const anchorRef = useRef<{ verse: number; top: number } | null>(null);
+  const pendingScrollRef = useRef<{ verse: number; block: ScrollLogicalPosition } | null>(null);
+  const expandAdjustRef = useRef<{ verse: number; top: number } | null>(null);
+  const handledLinkRef = useRef<string | null>(null);
+  const topSentinelRef = useRef<HTMLDivElement | null>(null);
+  const bottomSentinelRef = useRef<HTMLDivElement | null>(null);
+
+  const visibleVerses = useMemo(
+    () => verses.filter((verse) => verse.number >= verseWindow.start && verse.number <= verseWindow.end),
+    [verses, verseWindow]
+  );
+
+  const scrollToVerseElement = useCallback((verse: number, block: ScrollLogicalPosition) => {
+    const element = document.getElementById(`ayat-${verse}`);
+    if (!element) return false;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    element.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block });
+    anchorRef.current = { verse, top: element.getBoundingClientRect().top };
+    return true;
+  }, []);
+
+  const revealVerse = useCallback(
+    (verse: number, block: ScrollLogicalPosition = "start") => {
+      setVerseWindow((current) => ensureVerseInWindow(current, totalVerses, verse));
+      if (!scrollToVerseElement(verse, block)) {
+        pendingScrollRef.current = { verse, block };
+      }
+    },
+    [scrollToVerseElement, totalVerses]
+  );
+
+  // Setelah jendela berubah, selesaikan guliran tertunda (lompat jauh /
+  // tautan langsung / sorotan TTS) dan jaga posisi saat memperluas ke atas.
+  useLayoutEffect(() => {
+    if (expandAdjustRef.current) {
+      const { verse, top } = expandAdjustRef.current;
+      expandAdjustRef.current = null;
+      const element = document.getElementById(`ayat-${verse}`);
+      if (element) window.scrollBy(0, element.getBoundingClientRect().top - top);
+    }
+    const pending = pendingScrollRef.current;
+    if (pending && loaded.status === "ready") {
+      const frame = window.requestAnimationFrame(() => {
+        if (scrollToVerseElement(pending.verse, pending.block)) {
+          pendingScrollRef.current = null;
+        }
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+  }, [verseWindow, loaded.status, scrollToVerseElement]);
+
+  // Ganti surah: jendela dan status gulir mulai dari awal.
+  const [windowSurah, setWindowSurah] = useState(surahNumber);
+  if (windowSurah !== surahNumber) {
+    setWindowSurah(surahNumber);
+    setSpyVerse(undefined);
+    setVerseWindow(initialVerseWindow(totalVerses, verseNumber));
+  }
+  useEffect(() => {
+    userScrolledRef.current = false;
+    handledLinkRef.current = null;
+    anchorRef.current = null;
+  }, [surahNumber]);
+
+  // Opening a surah (including a direct verse link) must not move the saved
+  // reading position. lastRead changes only from scroll-spy after the user
+  // actually scrolls, a jump action, or the explicit "mark" action.
+  useEffect(() => {
+    lastReadRef.current = state.lastRead?.surah === surahNumber ? state.lastRead.verse : null;
+    // state.lastRead is intentionally read once per surah navigation.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [surahNumber]);
+
+  // Tautan langsung ke ayat bekerja setelah data surah dimuat.
+  useEffect(() => {
+    if (!verseNumber || loaded.status !== "ready") return;
+    const key = `${surahNumber}:${verseNumber}`;
+    if (handledLinkRef.current === key) return;
+    handledLinkRef.current = key;
+    revealVerse(verseNumber);
+  }, [surahNumber, verseNumber, loaded.status, revealVerse]);
+
+  // Scroll-spy: ayat yang memuat garis baca. Hanya setelah pengguna
+  // benar-benar menggulir, agar membuka tautan/TTS tidak memindah posisi.
+  useEffect(() => {
+    const markUserScroll = () => {
+      userScrolledRef.current = true;
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) {
+        userScrolledRef.current = true;
+      }
+    };
+    let timer = 0;
+    const onScroll = () => {
+      if (!userScrolledRef.current || timer) return;
+      timer = window.setTimeout(() => {
+        timer = 0;
+        const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-ayat]")).map((card) => {
+          const rect = card.getBoundingClientRect();
+          return { verse: Number(card.dataset.ayat), top: rect.top, bottom: rect.bottom };
+        });
+        const next = pickScrollSpyVerse(cards, window.innerHeight);
+        if (next) {
+          const card = cards.find((item) => item.verse === next);
+          if (card) anchorRef.current = { verse: next, top: card.top };
+          setSpyVerse(next);
+          if (next !== lastReadRef.current) {
+            lastReadRef.current = next;
+            setLastRead(surahNumber, next);
+          }
+        }
+      }, 200);
+    };
+    window.addEventListener("wheel", markUserScroll, { passive: true });
+    window.addEventListener("touchmove", markUserScroll, { passive: true });
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("wheel", markUserScroll);
+      window.removeEventListener("touchmove", markUserScroll);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("scroll", onScroll);
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [surahNumber, setLastRead]);
+
+  // Perluas jendela saat mendekati tepi atas/bawah daftar ayat.
+  const expandUp = useCallback(() => {
+    setVerseWindow((current) => {
+      if (current.start <= 1) return current;
+      const first = document.getElementById(`ayat-${current.start}`);
+      if (first) {
+        expandAdjustRef.current = {
+          verse: current.start,
+          top: first.getBoundingClientRect().top,
+        };
+      }
+      return expandWindowUp(current, totalVerses);
+    });
+  }, [totalVerses]);
+
+  const expandDown = useCallback(() => {
+    setVerseWindow((current) =>
+      current.end >= totalVerses ? current : expandWindowDown(current, totalVerses)
+    );
+  }, [totalVerses]);
+
+  useEffect(() => {
+    if (loaded.status !== "ready" || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          if (entry.target === topSentinelRef.current) expandUp();
+          if (entry.target === bottomSentinelRef.current) expandDown();
+        }
+      },
+      { rootMargin: "800px 0px" }
+    );
+    if (topSentinelRef.current) observer.observe(topSentinelRef.current);
+    if (bottomSentinelRef.current) observer.observe(bottomSentinelRef.current);
+    return () => observer.disconnect();
+  }, [loaded.status, verseWindow, expandUp, expandDown]);
+
+  // Ikuti ayat yang sedang dibacakan TTS, termasuk di luar jendela render.
+  useEffect(() => {
+    if (speakingVerse === null) return;
+    const frame = window.requestAnimationFrame(() => revealVerse(speakingVerse, "center"));
+    return () => window.cancelAnimationFrame(frame);
+  }, [speakingVerse, revealVerse]);
+
+  // Pertahankan posisi baca saat ukuran huruf/tema/tampilan berubah:
+  // kembalikan ayat jangkar ke offset layar yang sama.
+  const layoutPrefsRef = useRef<string | null>(null);
+  const layoutPrefsKey = [
+    preferences.arabicSize,
+    preferences.translationSize,
+    preferences.lineHeight,
+    preferences.showTranslation,
+    preferences.showFootnotes,
+    preferences.focusMode,
+    preferences.theme,
+    preferences.arabicFont,
+  ].join("|");
+  useEffect(() => {
+    if (layoutPrefsRef.current === null) {
+      layoutPrefsRef.current = layoutPrefsKey;
+      return;
+    }
+    if (layoutPrefsRef.current === layoutPrefsKey) return;
+    layoutPrefsRef.current = layoutPrefsKey;
+    const anchor = anchorRef.current;
+    if (!anchor || !userScrolledRef.current) return;
+    const frame = window.requestAnimationFrame(() => {
+      const element = document.getElementById(`ayat-${anchor.verse}`);
+      if (!element) return;
+      const delta = element.getBoundingClientRect().top - anchor.top;
+      if (Math.abs(delta) > 1) window.scrollBy(0, delta);
+      anchorRef.current = { verse: anchor.verse, top: element.getBoundingClientRect().top };
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [layoutPrefsKey]);
+
+  const jumpToVerse = useCallback(
+    (ayah: number) => {
+      lastReadRef.current = ayah;
+      setSpyVerse(ayah);
+      setLastRead(surahNumber, ayah);
+      revealVerse(ayah);
+    },
+    [revealVerse, setLastRead, surahNumber]
+  );
+
+  const handleListen = useCallback(
+    (verseNumber: number) => {
+      audioController.playTts(surahNumber, meta?.name ?? "Surah", verses, verseNumber);
+    },
+    [audioController, meta?.name, surahNumber, verses]
+  );
 
   const progress = surahProgress(surahNumber);
   const footnotes = useMemo<FootnoteEntry[]>(
@@ -63,70 +302,6 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
   const previous = getSuggestedPrevious(surahNumber);
   const next = getSuggestedNext(surahNumber);
 
-  // Opening a surah (including a direct verse link) must not move the saved
-  // reading position. lastRead changes only from scroll-spy after the user
-  // actually scrolls, a jump action, or the explicit "mark" action.
-  useEffect(() => {
-    lastReadRef.current = state.lastRead?.surah === surahNumber ? state.lastRead.verse : null;
-    if (verseNumber) {
-      const timer = window.setTimeout(() => {
-        document
-          .getElementById(`ayat-${verseNumber}`)
-          ?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 160);
-      return () => window.clearTimeout(timer);
-    }
-    // state.lastRead is intentionally read once per surah/verse navigation.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [surahNumber, verseNumber]);
-
-  // Scroll-spy: remember the verse nearest the reading line.
-  useEffect(() => {
-    let timer = 0;
-    const onScroll = () => {
-      if (timer) return;
-      timer = window.setTimeout(() => {
-        timer = 0;
-        const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-ayat]"));
-        const line = window.innerHeight * 0.45;
-        const visible = cards.find((card) => {
-          const rect = card.getBoundingClientRect();
-          return rect.top <= line && rect.bottom > 160;
-        });
-        const next = visible ? Number(visible.dataset.ayat) : null;
-        if (next && next !== lastReadRef.current) {
-          lastReadRef.current = next;
-          setLastRead(surahNumber, next);
-        }
-      }, 320);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (timer) window.clearTimeout(timer);
-    };
-  }, [surahNumber, setLastRead]);
-
-  // Ikuti ayat yang sedang dibacakan TTS dengan guliran halus.
-  useEffect(() => {
-    if (speakingVerse === null) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document
-      .getElementById(`ayat-${speakingVerse}`)
-      ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-  }, [speakingVerse]);
-
-  const jumpToVerse = (ayah: number) => {
-    const element = document.getElementById(`ayat-${ayah}`);
-    if (element) {
-      lastReadRef.current = ayah;
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
-      setLastRead(surahNumber, ayah);
-    } else {
-      navigate(`/baca/${surahNumber}/${ayah}`);
-    }
-  };
-
   const handleShare = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -137,7 +312,7 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
   };
 
   const markCurrent = () => {
-    const target = verseNumber ?? content?.verses[0]?.number ?? 1;
+    const target = currentVerse ?? verseNumber ?? content?.verses[0]?.number ?? 1;
     setLastRead(surahNumber, target);
     markRead(surahNumber, target);
     showToast(`Ditandai sebagai bacaan terakhir: ${meta?.name ?? "surah"} ${target}.`, "info");
@@ -421,7 +596,26 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
 
       <div className={cn("grid gap-5", !preferences.focusMode && "xl:grid-cols-[minmax(0,1fr)_288px]")}>
         <div className="min-w-0 space-y-3.5">
-          {content.verses.map((verse) => (
+          <VerseJumpPicker totalVerses={meta.verseCount} currentVerse={currentVerse} onJump={jumpToVerse} />
+
+          {verseWindow.start > 1 ? (
+            <>
+              <div ref={topSentinelRef} aria-hidden="true" />
+              <button
+                type="button"
+                onClick={expandUp}
+                className="touch-target-lg flex w-full items-center justify-center rounded-xl border border-line bg-surface px-4 text-[15.5px] font-bold text-ink transition-colors hover:border-gold/50"
+              >
+                Tampilkan ayat sebelumnya ({Math.max(1, verseWindow.start - 30)}–{verseWindow.start - 1})
+              </button>
+            </>
+          ) : null}
+
+          <p role="status" className="text-center text-[13.5px] font-medium text-muted">
+            Menampilkan ayat {verseWindow.start}–{verseWindow.end} dari {meta.verseCount} ayat
+          </p>
+
+          {visibleVerses.map((verse) => (
             <VerseCard
               key={verse.number}
               verse={verse}
@@ -430,11 +624,23 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
               showFootnotes={preferences.showFootnotes}
               focusMode={preferences.focusMode}
               isSpeaking={speakingVerse === verse.number}
-              onListen={(verseNumber) =>
-                audioController.playTts(surahNumber, meta.name, content.verses, verseNumber)
-              }
+              onListen={handleListen}
             />
           ))}
+
+          {verseWindow.end < meta.verseCount ? (
+            <>
+              <button
+                type="button"
+                onClick={expandDown}
+                className="touch-target-lg flex w-full items-center justify-center rounded-xl border border-line bg-surface px-4 text-[15.5px] font-bold text-ink transition-colors hover:border-gold/50"
+              >
+                Tampilkan ayat berikutnya ({verseWindow.end + 1}–
+                {Math.min(meta.verseCount, verseWindow.end + 30)})
+              </button>
+              <div ref={bottomSentinelRef} aria-hidden="true" />
+            </>
+          ) : null}
 
           <div className="no-print mt-6 rounded-2xl border border-line bg-surface p-4 sm:p-5">
             <div className="mb-3 flex items-center justify-between">
@@ -599,30 +805,6 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
                 </div>
               </div>
             ) : null}
-
-            <div className="rounded-2xl border border-line bg-surface p-4">
-              <span className="flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.14em] text-faint">
-                <NotebookPen size={11} /> Lompat ke ayat
-              </span>
-              <div className="mt-2.5 flex flex-wrap gap-1.5">
-                {content.verses.map((verse) => (
-                  <button
-                    key={verse.number}
-                    type="button"
-                    onClick={() => jumpToVerse(verse.number)}
-                    aria-label={`Lompat ke ayat ${verse.number}`}
-                    className={cn(
-                      "touch-target flex items-center justify-center rounded-lg border px-2 font-mono text-[14.5px] font-semibold transition-colors",
-                      verseNumber === verse.number
-                        ? "border-brand bg-brand text-brand-ink"
-                        : "border-line text-muted hover:border-gold/50 hover:text-ink"
-                    )}
-                  >
-                    {verse.number}
-                  </button>
-                ))}
-              </div>
-            </div>
 
             <div className="rounded-2xl border border-gold/25 bg-gold-soft/35 p-4">
               <div className="flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.14em] text-gold">

@@ -1,8 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { ArrowUpRight, BookOpen, CornerDownLeft, Search, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, BookOpen, CornerDownLeft, Search, Sparkles, WifiOff, X } from "lucide-react";
 import { CORPUS_STATS } from "@/data/corpus-index";
-import { loadSearchIndex } from "@/services/corpus";
-import { buildSearchRecords, searchQuran, type VerseSearchRecord } from "@/services/search";
+import { getCachedSurahNumbers, loadSearchIndex } from "@/services/corpus";
+import { buildSearchRecords, highlightParts, searchQuran, type VerseSearchRecord } from "@/services/search";
 import { useOverlayBehaviour } from "@/components/ui/use-overlay";
 import { SURAHS } from "@/data/surahs";
 import { navigate } from "@/hooks/use-hash-route";
@@ -25,10 +25,14 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
 
   const [records, setRecords] = useState<VerseSearchRecord[]>([]);
   const [indexState, setIndexState] = useState<"loading" | "ready" | "error">("loading");
+  const [cachedSurahs, setCachedSurahs] = useState<ReadonlySet<number> | null>(null);
 
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
+    getCachedSurahNumbers().then((cached) => {
+      if (!cancelled) setCachedSurahs(cached);
+    });
     loadSearchIndex()
       .then((index) => {
         if (cancelled) return;
@@ -43,7 +47,11 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
     };
   }, [open]);
 
-  const results = useMemo(() => searchQuran(query, records, 9), [query, records]);
+  const results = useMemo(
+    () => searchQuran(query, records, 9, { cachedSurahs }),
+    [query, records, cachedSurahs]
+  );
+  const showSuggestions = query.trim().length < 2 && !/^\d$/.test(query.trim());
 
   const updateQuery = (value: string) => {
     setQuery(value);
@@ -53,7 +61,8 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
   if (!open) return null;
 
   const openHit = (hit: (typeof results)[number]) => {
-    navigate(hit.kind === "surah" ? `/baca/${hit.surah}` : `/baca/${hit.surah}/${hit.verse}`);
+    if (hit.disabled) return;
+    navigate(hit.verse !== undefined ? `/baca/${hit.surah}/${hit.verse}` : `/baca/${hit.surah}`);
     onClose();
   };
 
@@ -107,7 +116,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             data-autofocus
             value={query}
             onChange={(event) => updateQuery(event.target.value)}
-            placeholder="Cari surah, ayat, atau makna…"
+            placeholder="Cari surah, ayat (mis. 2:255), atau makna…"
             aria-label="Kata kunci pencarian"
             className="min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-faint focus:outline-none"
           />
@@ -131,7 +140,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
         </div>
 
         <div className="no-scrollbar max-h-[58vh] overflow-y-auto p-2">
-          {query.trim().length < 2 ? (
+          {showSuggestions ? (
             <div className="p-3">
               <div className="mb-2 flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.14em] text-faint">
                 <Sparkles size={12} className="text-gold" />
@@ -152,7 +161,9 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
               <div className="mt-5 rounded-xl border border-line bg-canvas/60 p-3.5 text-[14px] leading-relaxed text-muted">
                 <span className="font-semibold text-ink">Pencarian korpus beta.</span> Indeks mencakup nama
                 114 surah dan isi {CORPUS_STATS.betaSurahs} surah beta yang terjemahannya lengkap. Surah yang
-                belum lengkap belum ikut dicari isinya.
+                belum lengkap belum ikut dicari isinya. Untuk ayat tertentu, tulis misalnya{" "}
+                <span className="font-semibold text-ink">2:255</span> atau{" "}
+                <span className="font-semibold text-ink">Al-Baqarah 255</span>.
               </div>
             </div>
           ) : indexState === "loading" ? (
@@ -179,6 +190,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                 <button
                   key={`${hit.kind}-${hit.surah}-${hit.verse ?? "s"}`}
                   type="button"
+                  aria-disabled={hit.disabled || undefined}
                   onMouseEnter={() => setActive(index)}
                   onClick={() => openHit(hit)}
                   className={cn(
@@ -206,8 +218,28 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                       </span>
                     </span>
                     <span className="mt-0.5 line-clamp-2 block text-[14px] leading-relaxed text-muted">
-                      {hit.snippet}
+                      {highlightParts(hit.snippet, query).map((part, partIndex) =>
+                        part.match ? (
+                          <mark
+                            key={partIndex}
+                            className="rounded-sm bg-gold-soft px-0.5 font-semibold text-ink"
+                          >
+                            {part.text}
+                          </mark>
+                        ) : (
+                          <span key={partIndex}>{part.text}</span>
+                        )
+                      )}
                     </span>
+                    {hit.offline === true ? (
+                      <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-brand-soft px-2 py-0.5 text-[12.5px] font-bold text-brand">
+                        <WifiOff size={12} aria-hidden="true" /> Tersedia tanpa internet
+                      </span>
+                    ) : hit.offline === false && hit.availability === "beta" ? (
+                      <span className="mt-1 inline-flex items-center rounded-full bg-sunken px-2 py-0.5 text-[12.5px] font-semibold text-muted">
+                        Perlu internet pertama kali dibuka
+                      </span>
+                    ) : null}
                   </span>
                   {hit.arabic ? (
                     <span className="arabic mt-0.5 hidden max-w-[92px] truncate text-[16px] text-ink sm:block">

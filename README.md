@@ -7,7 +7,8 @@ dan posisi baca yang mudah dilanjutkan.
 
 ## Status saat ini
 
-Project ini berada pada tahap **beta korpus + audio MVP (Fase 4)** dan belum
+Project ini berada pada tahap **beta korpus + audio MVP + reader/pencarian
+skala penuh (Fase 6)** dan belum
 siap disebut rilis TAMSR lengkap.
 
 - Metadata 114 surah tersedia.
@@ -108,6 +109,17 @@ Project ini tidak memakai CI; quality gate dijalankan lokal sebelum commit atau 
 - Ukuran huruf Arab dan terjemahan yang dapat diatur terpisah.
 - Ayat tersimpan, catatan pribadi, progres, posisi terakhir baca, target harian, dan
   pencarian lokal.
+- Reader skala penuh: surah panjang dirender bertahap (Al-Baqarah mulai dari
+  30 kartu ayat, diperluas saat menggulir atau lewat tombol), pemilih ayat
+  ringkas (nomor ayat + tombol Lompat + kelompok ayat), penandaan terbaca
+  untuk kartu lebih tinggi dari layar, dan posisi baca dipertahankan saat
+  ukuran huruf/tema berubah.
+- Pencarian referensi (`2:255`, `Al-Baqarah 255`, `surah 2 ayat 255`),
+  ranking relevansi kata kunci, variasi transliterasi nama surah
+  (Baqarah, Al-Kahfi, Yasin, Thoha, ...), pencarian Arab tanpa harakat,
+  penanda kata yang ditemukan, dan status tersedia tanpa internet per hasil
+  berdasarkan cache perangkat. Cakupan isi tetap 78 surah beta; referensi ke
+  surah yang belum tersedia dinyatakan jujur.
 - Ekspor/impor cadangan JSON dengan validasi ketat dan batas ukuran 1 MB.
 - Data korpus per surah yang dimuat saat dibutuhkan dan disimpan untuk
   bacaan tanpa internet berikutnya.
@@ -119,8 +131,7 @@ Project ini tidak memakai CI; quality gate dijalankan lokal sebelum commit atau 
   per surah) dan TTS terjemahan per ayat dengan sorotan ayat aktif.
 
 Fitur tersebut belum berarti korpus atau pengalaman MVP sudah lengkap.
-Korpus beta belum terverifikasi dan belum lengkap 114 surah. Pencarian
-skala penuh dikerjakan pada fase berikutnya sesuai roadmap. Pengujian
+Korpus beta belum terverifikasi dan belum lengkap 114 surah. Pengujian
 audio dan PWA pada browser/perangkat nyata (pasang aplikasi, mode
 pesawat, pembaruan versi, unduhan tanpa internet, dan suara TTS Bahasa
 Indonesia) masih perlu dilakukan; klaim tanpa internet di atas berdasarkan

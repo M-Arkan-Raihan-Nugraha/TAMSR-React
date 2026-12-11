@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import {
   Bookmark,
   BookmarkCheck,
@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useToast } from "@/components/ui/Toast";
 import { plainTranslation } from "@/data/verses";
+import { isVerseRead } from "@/services/reader-window";
 import { useQuran } from "@/store/quran-store";
 import type { Verse } from "@/types/quran";
 import { cn } from "@/utils/cn";
@@ -30,7 +31,7 @@ function TranslationBody({ text }: { text: string }) {
   return <p className="text-pretty font-serif leading-[1.85] text-ink/90">{plainTranslation(text)}</p>;
 }
 
-export function VerseCard({
+export const VerseCard = memo(function VerseCard({
   verse,
   surahName,
   showTranslation,
@@ -70,15 +71,21 @@ export function VerseCard({
       readRef.current = true;
       return;
     }
+    // Ambang bertingkat + isVerseRead: kartu lebih tinggi dari layar
+    // tidak pernah mencapai rasio terlihat 50%, jadi penandaan memakai
+    // tinggi terlihat absolut (separuh kartu atau 40% layar).
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting) && !readRef.current) {
+        const read = entries.some(
+          (entry) => entry.isIntersecting && isVerseRead(entry.boundingClientRect, window.innerHeight)
+        );
+        if (read && !readRef.current) {
           readRef.current = true;
           markRead(verse.surah, verse.number);
           observer.disconnect();
         }
       },
-      { threshold: 0.5 }
+      { threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.75, 1] }
     );
     observer.observe(element);
     return () => observer.disconnect();
@@ -116,6 +123,7 @@ export function VerseCard({
       id={`ayat-${verse.number}`}
       data-ayat={verse.number}
       aria-current={isSpeaking ? "true" : undefined}
+      style={{ contentVisibility: "auto", containIntrinsicSize: "auto 420px" }}
       className={cn(
         "group relative scroll-mt-32 overflow-hidden rounded-2xl border border-line/80 bg-surface transition-colors duration-300 hover:border-gold/35",
         "px-4 py-4 sm:px-7 sm:py-6",
@@ -373,4 +381,4 @@ export function VerseCard({
       )}
     </article>
   );
-}
+});

@@ -69,6 +69,31 @@ export function loadSearchIndex(): Promise<SearchIndexFile> {
   return loadJson<SearchIndexFile>("search-index.json");
 }
 
+/** Nama cache data korpus; harus sama dengan DATA_CACHE di public/sw.js. */
+export const DATA_CACHE_NAME = "tamsr-data-v1";
+
+/**
+ * Nomor surah yang data korpusnya benar-benar tersimpan di cache
+ * perangkat (pernah dibuka/dimuat), untuk status "tersedia tanpa
+ * internet" yang jujur. Mengembalikan null bila Cache Storage tidak
+ * tersedia sehingga pemanggil tidak mengklaim apa pun.
+ */
+export async function getCachedSurahNumbers(): Promise<Set<number> | null> {
+  if (typeof caches === "undefined") return null;
+  try {
+    const cache = await caches.open(DATA_CACHE_NAME);
+    const keys = await cache.keys();
+    const numbers = new Set<number>();
+    for (const request of keys) {
+      const match = new URL(request.url).pathname.match(/surah-(\d{3})\.json$/);
+      if (match) numbers.add(Number(match[1]));
+    }
+    return numbers;
+  } catch {
+    return null;
+  }
+}
+
 export function loadFootnotesIndex(): Promise<FootnoteEntry[]> {
   return loadJson<FootnotesFile>("footnotes.json").then((data) => data.entries);
 }

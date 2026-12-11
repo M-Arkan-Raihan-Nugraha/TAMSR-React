@@ -107,10 +107,20 @@ export interface Route {
 }
 
 export interface SearchHit {
-  kind: "surah" | "verse";
+  kind: "surah" | "verse" | "unavailable";
   surah: number;
   verse?: number;
   title: string;
   arabic: string;
   snippet: string;
+  /** Status korpus surah tujuan pada beta saat ini. */
+  availability?: "beta" | "held-footnote" | "incomplete";
+  /**
+   * Ketersediaan tanpa internet yang benar-benar diketahui dari cache
+   * perangkat: true = data surah tersimpan, false = belum tersimpan,
+   * null/undefined = tidak dapat diketahui (jangan diklaim tersedia).
+   */
+  offline?: boolean | null;
+  /** Hasil hanya berupa penjelasan (mis. ayat melebihi jumlah ayat). */
+  disabled?: boolean;
 }

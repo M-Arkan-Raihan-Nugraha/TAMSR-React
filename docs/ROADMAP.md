@@ -328,20 +328,20 @@ di atas sengaja belum ditandai selesai.
 
 ### Reader
 
-- [ ] Hindari merender ratusan kartu ayat sekaligus tanpa strategi performa.
-- [ ] Ganti ratusan tombol lompat ayat dengan pemilih ayat yang ringkas dan mudah disentuh.
-- [ ] Perbaiki penandaan ayat terbaca untuk ayat yang kartunya lebih tinggi dari layar.
-- [ ] Perbaiki scroll-spy dan pemulihan posisi baca.
-- [ ] Pastikan tautan langsung ke ayat bekerja setelah data dimuat.
-- [ ] Pertahankan posisi baca saat ukuran huruf atau tema berubah.
+- [x] Hindari merender ratusan kartu ayat sekaligus tanpa strategi performa.
+- [x] Ganti ratusan tombol lompat ayat dengan pemilih ayat yang ringkas dan mudah disentuh.
+- [x] Perbaiki penandaan ayat terbaca untuk ayat yang kartunya lebih tinggi dari layar.
+- [x] Perbaiki scroll-spy dan pemulihan posisi baca.
+- [x] Pastikan tautan langsung ke ayat bekerja setelah data dimuat.
+- [x] Pertahankan posisi baca saat ukuran huruf atau tema berubah.
 
 ### Pencarian
 
-- [ ] Dukung query referensi seperti `2:255`, `Al-Baqarah 255`, dan nomor surah.
-- [ ] Tambahkan ranking relevansi, bukan hanya hasil pertama.
-- [ ] Dukung variasi ejaan nama surah dan transliterasi umum.
-- [ ] Perbaiki pencarian Arab tanpa harakat dan dengan variasi huruf.
-- [ ] Tampilkan konteks hasil dan status ketersediaan offline.
+- [x] Dukung query referensi seperti `2:255`, `Al-Baqarah 255`, dan nomor surah.
+- [x] Tambahkan ranking relevansi, bukan hanya hasil pertama.
+- [x] Dukung variasi ejaan nama surah dan transliterasi umum.
+- [x] Perbaiki pencarian Arab tanpa harakat dan dengan variasi huruf.
+- [x] Tampilkan konteks hasil dan status ketersediaan offline.
 - [ ] Uji performa pencarian pada 6.236 ayat di perangkat kelas bawah.
 
 ### Kriteria selesai
@@ -349,6 +349,42 @@ di atas sengaja belum ditandai selesai.
 - Surah Al-Baqarah lengkap tetap dapat dibuka dan digulir dengan lancar.
 - Pencarian referensi ayat dan kata kunci menghasilkan hasil yang relevan.
 - Posisi terakhir baca dapat dipulihkan secara akurat.
+
+### Status pengerjaan
+
+Fase 6 selesai di salinan lokal pada 11 Desember 2026. Reader merender
+jendela 30 kartu ayat di sekitar posisi baca (Al-Baqarah: 286 kartu
+menjadi 30 kartu awal), diperluas 30 ayat saat menggulir mendekati tepi
+atau lewat tombol "Tampilkan ayat sebelumnya/berikutnya", ditambah
+`content-visibility` per kartu. Pemilih ayat ringkas berupa masukan nomor
+ayat besar + tombol Lompat + tombol kelompok (1, 51, 101, ...) mengganti
+ratusan tombol lompat. Penandaan terbaca memakai tinggi terlihat absolut
+(separuh kartu atau 40% layar) sehingga kartu lebih tinggi dari layar
+tetap terhitung; scroll-spy memilih ayat yang memuat garis baca dan hanya
+berjalan setelah pengguna benar-benar menggulir; tautan langsung, lompat
+ayat, dan sorotan TTS membuka jendela ke ayat tujuan; posisi baca
+dipertahankan saat ukuran huruf, tema, atau tampilan berubah.
+
+Pencarian mendukung referensi `2:255`, `2.255`, `2 255`, angka
+Arab-Indic, `Al-Baqarah 255`, `surah 2 ayat 255`, `ayat 255 surah 2`, dan
+nomor surah saja; referensi ke surah yang belum tersedia di beta (termasuk
+Al-A'raf yang ditahan) dan ayat melebihi jumlah ayat dijelaskan jujur.
+Kata kunci diurutkan berdasarkan relevansi (frasa persis, posisi,
+kecocokan kata utuh, semua kata ditemukan), nama surah mengenali variasi
+transliterasi umum (Baqarah, Al-Kahfi, Yasin, Thoha, Arrohman, Ikhlash,
+...), pencarian Arab bekerja tanpa harakat dan menyamakan hamzah, ta
+marbuta, ya/alif maqsura, dan tatweel. Hasil menampilkan konteks dengan
+penanda kata yang ditemukan serta status "Tersedia tanpa internet" hanya
+bila data surah benar-benar ada di cache perangkat. Cakupan isi tetap
+78 surah beta/3.963 ayat dan dinyatakan jujur, bukan 114 surah.
+
+Pengukuran lokal pada indeks beta nyata (3.963 ayat, VM pengembangan,
+rata-rata 50 kali): membangun catatan pencarian ±89 ms sekali saat dialog
+dibuka; query referensi <0,1 ms; kata kunci satu kata ±2–3 ms; frasa
+banyak kata ±6–10 ms setelah snippet hanya dibuat untuk hasil teratas
+(sebelumnya ±46–63 ms). Uji perangkat kelas bawah nyata dan korpus
+lengkap 6.236 ayat belum dapat dilakukan dan checklist-nya sengaja belum
+ditandai selesai.
 
 ---
 

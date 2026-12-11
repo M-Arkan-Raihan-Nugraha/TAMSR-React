@@ -48,11 +48,16 @@ const ARABIC_DIACRITICS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D3-
 
 export function normalizeArabic(input: string): string {
   return input
+    .replace(/ﷲ/g, "الله")
     .replace(ARABIC_DIACRITICS, "")
     .replace(/[أإآٱ]/g, "ا")
     .replace(/ى/g, "ي")
     .replace(/ة/g, "ه")
+    .replace(/ؤ/g, "و")
+    .replace(/ئ/g, "ي")
+    .replace(/ء/g, "")
     .replace(/ـ/g, "")
+    .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
     .replace(/\s+/g, " ")
     .trim();
 }
