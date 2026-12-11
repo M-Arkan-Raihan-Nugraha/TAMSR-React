@@ -7,8 +7,10 @@ dan posisi baca yang mudah dilanjutkan.
 
 ## Status saat ini
 
-Project ini berada pada tahap **beta korpus + audio MVP + reader/pencarian
-skala penuh (Fase 6)** dan belum
+Project ini berada pada tahap **persiapan beta (Fase 7)**: korpus beta,
+audio MVP, reader/pencarian skala penuh, laporan kesalahan per ayat, dan
+kebijakan privasi sudah disiapkan, tetapi gerbang beta dan rilis publik
+belum terpenuhi (lihat [`docs/BETA-AUDIT.md`](docs/BETA-AUDIT.md)) dan belum
 siap disebut rilis TAMSR lengkap.
 
 - Metadata 114 surah tersedia.
@@ -167,10 +169,19 @@ sebelum penggantian nama produk tetap diterima bila isinya valid.
 
 ## Kontribusi dan laporan kesalahan teks
 
-Baca [`CONTRIBUTING.md`](CONTRIBUTING.md). Laporan kesalahan teks/terjemahan
-harus menyertakan referensi surah:ayat, teks yang tampil, usulan koreksi,
-sumber pembanding, dan alasan. Keputusan akhir koreksi isi berada pada
-Kan/keluarga.
+Di aplikasi, tombol **Laporkan** pada setiap ayat menyusun laporan
+terstruktur (surah:ayat, versi korpus, jenis kesalahan) yang dapat
+diperiksa pengguna, lalu disalin atau dibuka sebagai GitHub Issues terisi
+awal. Tidak ada pengiriman diam-diam; laporan lewat GitHub terlihat
+publik. Baca juga [`CONTRIBUTING.md`](CONTRIBUTING.md). Keputusan akhir
+koreksi isi berada pada Kan/keluarga.
+
+Kebijakan privasi ada di halaman `#/privasi` aplikasi dan
+[`docs/PRIVACY.md`](docs/PRIVACY.md). Panduan pengujian pengguna
+40+/lansia ada di [`docs/USER-TESTING.md`](docs/USER-TESTING.md),
+checklist rilis dan rollback di [`docs/RELEASE.md`](docs/RELEASE.md),
+dan draf kontak AlQuran Cloud (belum dikirim) di
+[`docs/ALQURAN-CLOUD-CONTACT.md`](docs/ALQURAN-CLOUD-CONTACT.md).
 
 ## Lisensi
 

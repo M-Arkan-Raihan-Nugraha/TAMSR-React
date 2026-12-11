@@ -97,7 +97,16 @@ export interface PersistedState {
 }
 
 export type PageName =
-  "home" | "surah" | "reader" | "bookmark" | "notes" | "translation" | "settings" | "about" | "notfound";
+  | "home"
+  | "surah"
+  | "reader"
+  | "bookmark"
+  | "notes"
+  | "translation"
+  | "settings"
+  | "about"
+  | "privacy"
+  | "notfound";
 
 export interface Route {
   page: PageName;

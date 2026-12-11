@@ -406,15 +406,26 @@ ditandai selesai.
 - [ ] Audio MVP bekerja dan tidak tumpang tindih.
 - [ ] Aksesibilitas dasar lolos pemeriksaan manual.
 - [ ] Tidak ada bug kritis pada reader, audio, penyimpanan, dan offline.
-- [ ] Ada cara mudah melaporkan kesalahan teks atau terjemahan.
+- [x] Ada cara mudah melaporkan kesalahan teks atau terjemahan. (Fase 7: tombol Laporkan per ayat, salin/GitHub Issues terisi awal, tanpa pengiriman diam-diam.)
+
+### Status pengerjaan Fase 7
+
+Persiapan teknis Fase 7 selesai lokal pada 11 Desember 2026: audit gerbang
+di `docs/BETA-AUDIT.md`, laporan kesalahan per ayat, kebijakan privasi di
+aplikasi dan repo, panduan pengujian pengguna di `docs/USER-TESTING.md`,
+checklist rilis/rollback di `docs/RELEASE.md`, dan draf kontak AlQuran
+Cloud di `docs/ALQURAN-CLOUD-CONTACT.md` (belum dikirim). Gerbang beta dan
+rilis publik **belum terpenuhi**: korpus belum lengkap/terverifikasi,
+pengujian pengguna dan perangkat nyata belum dilakukan, hosting/domain
+dan tanggal beta belum diputuskan, dan kontak AlQuran Cloud belum dikirim.
 
 ### Gerbang rilis publik
 
 - [ ] Lisensi dan atribusi lengkap.
 - [ ] Peninjau ahli menyetujui versi korpus yang dirilis.
-- [ ] Kebijakan privasi tersedia dan sesuai perilaku aplikasi.
+- [x] Kebijakan privasi tersedia dan sesuai perilaku aplikasi. (Fase 7: halaman `#/privasi` + `docs/PRIVACY.md`.)
 - [ ] Quality gate lokal, test, validasi korpus, dan build rilis lolos.
-- [ ] Ada rencana rollback bila versi baru bermasalah.
+- [x] Ada rencana rollback bila versi baru bermasalah. (Fase 7: `docs/RELEASE.md`; belum dipraktikkan di hosting nyata.)
 - [ ] README, halaman tentang, manifest, dan materi promosi memakai nama serta klaim yang konsisten.
 
 ---

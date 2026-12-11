@@ -11,8 +11,10 @@ import {
   Sparkles,
   Trash2,
   Volume2,
+  Flag,
 } from "lucide-react";
 import { useToast } from "@/components/ui/Toast";
+import { ReportDialog } from "@/components/quran/ReportDialog";
 import { plainTranslation } from "@/data/verses";
 import { isVerseRead } from "@/services/reader-window";
 import { useQuran } from "@/store/quran-store";
@@ -57,6 +59,7 @@ export const VerseCard = memo(function VerseCard({
   const [editingNote, setEditingNote] = useState(false);
   const [draft, setDraft] = useState("");
   const [copied, setCopied] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
 
   const saved = isBookmarked(verse.surah, verse.number);
   const personal = getNote(verse.surah, verse.number);
@@ -369,7 +372,23 @@ export const VerseCard = memo(function VerseCard({
           <Quote size={20} aria-hidden="true" />
           Tandai
         </button>
+        <button
+          type="button"
+          onClick={() => setReportOpen(true)}
+          aria-label={`Laporkan kesalahan teks atau terjemahan ayat ${verse.number}`}
+          className={ACTION}
+        >
+          <Flag size={20} aria-hidden="true" />
+          Laporkan
+        </button>
       </div>
+      <ReportDialog
+        open={reportOpen}
+        onClose={() => setReportOpen(false)}
+        surah={verse.surah}
+        surahName={surahName}
+        verse={verse.number}
+      />
 
       {focusMode ? null : (
         <div className="mt-4 flex items-center justify-between text-[13px] uppercase tracking-[0.1em] text-faint">

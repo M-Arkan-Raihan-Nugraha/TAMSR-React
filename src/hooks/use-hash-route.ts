@@ -11,6 +11,7 @@ const PAGE_MAP: Record<string, PageName> = {
   terjemahan: "translation",
   pengaturan: "settings",
   tentang: "about",
+  privasi: "privacy",
 };
 
 function parseCanonicalPositiveInteger(segment: string | undefined): number | null {
@@ -85,6 +86,7 @@ const TITLES: Record<PageName, string> = {
   translation: "Terjemahan TAMSR",
   settings: "Pengaturan",
   about: "Tentang TAMSR",
+  privacy: "Privasi",
   notfound: "Tidak ditemukan",
 };
 

@@ -51,7 +51,7 @@ const FEATURES = [
   {
     icon: ShieldCheck,
     title: "Tanpa akun & pelacakan",
-    body: "Tidak ada pendaftaran, tidak ada analitik pihak ketiga. Aplikasi bekerja sepenuhnya di perangkat.",
+    body: "Tidak ada pendaftaran dan tidak ada analitik atau pelacakan. Data bacaan tinggal di perangkat; hanya streaming/unduhan murottal yang menghubungi CDN AlQuran Cloud.",
   },
 ];
 
@@ -152,9 +152,17 @@ export function AboutPage() {
             <h2 className="text-[14.5px] font-semibold text-ink">Privasi</h2>
           </div>
           <p className="mt-2 text-[13.5px] leading-relaxed text-muted">
-            Semua data bacaan disimpan hanya di perangkat ini. Tidak ada pengiriman ke server. Menghapus data
-            situs juga menghapus koleksi TAMSR.
+            Data bacaan disimpan hanya di perangkat ini dan tidak dikirim ke server TAMSR. Memutar atau
+            mengunduh murottal menghubungi CDN AlQuran Cloud. Menghapus data situs juga menghapus koleksi
+            TAMSR.
           </p>
+          <button
+            type="button"
+            onClick={() => navigate("/privasi")}
+            className="touch-target-lg mt-3 inline-flex items-center rounded-lg border border-line bg-canvas/60 px-4 text-[14px] font-semibold text-ink hover:border-gold/50"
+          >
+            Baca kebijakan privasi
+          </button>
         </div>
         <div className="rounded-xl border border-line bg-surface p-5">
           <div className="flex items-center gap-2">

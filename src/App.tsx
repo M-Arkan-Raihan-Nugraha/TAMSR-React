@@ -21,6 +21,7 @@ const TranslationPage = lazy(() =>
 );
 const SettingsPage = lazy(() => import("@/pages/SettingsPage").then((m) => ({ default: m.SettingsPage })));
 const AboutPage = lazy(() => import("@/pages/AboutPage").then((m) => ({ default: m.AboutPage })));
+const PrivacyPage = lazy(() => import("@/pages/PrivacyPage").then((m) => ({ default: m.PrivacyPage })));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage })));
 import type { Route } from "@/types/quran";
 
@@ -33,6 +34,7 @@ const TITLES: Record<Route["page"], string> = {
   translation: "Terjemahan TAMSR — TAMSR",
   settings: "Pengaturan — TAMSR",
   about: "Tentang TAMSR",
+  privacy: "Privasi — TAMSR",
   notfound: "Halaman tidak ditemukan — TAMSR",
 };
 
@@ -76,6 +78,9 @@ function RoutedApp() {
       break;
     case "about":
       page = <AboutPage />;
+      break;
+    case "privacy":
+      page = <PrivacyPage />;
       break;
     default:
       page = <NotFoundPage />;

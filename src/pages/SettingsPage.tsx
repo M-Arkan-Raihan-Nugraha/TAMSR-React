@@ -421,8 +421,8 @@ export function SettingsPage() {
               <h2 className="font-serif text-[18px] font-semibold text-ink">Tentang aplikasi</h2>
             </div>
             <p className="mt-2 text-[14px] leading-relaxed text-muted">
-              TAMSR adalah remake web Terjemahan Alquran Menurut Sunnah Rasul. Korpus saat ini masih contoh
-              pengembangan; sumber finalnya database APK legacy setelah pembersihan dan verifikasi.
+              TAMSR adalah remake web Terjemahan Alquran Menurut Sunnah Rasul. Korpus beta saat ini berasal
+              dari database APK legacy setelah pembersihan deterministik dan masih belum terverifikasi.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -439,6 +439,13 @@ export function SettingsPage() {
               className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-3 text-[13px] font-semibold text-ink hover:border-gold/50"
             >
               Terjemahan TAMSR
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate("/privasi")}
+              className="touch-target inline-flex items-center gap-1.5 rounded-lg border border-line px-3 text-[13px] font-semibold text-ink hover:border-gold/50"
+            >
+              Privasi
             </button>
           </div>
         </section>
