@@ -11,7 +11,7 @@ Berdasarkan pemeriksaan repository pada 11 Desember 2026:
 - Fitur murottal dan Text-to-Speech (TTS) terjemahan yang menjadi inti PRD belum diimplementasikan.
 - Nama produk belum konsisten: PRD/repository memakai **TAMSR**, sedangkan aplikasi memakai **Bayan**.
 - Aksesibilitas lansia belum memenuhi target PRD, terutama ukuran tombol, ukuran teks antarmuka, dan kontras.
-- Build dan type-check berhasil, tetapi belum ada automated test, lint, CI, dan quality gate.
+- Build dan type-check berhasil, tetapi belum ada automated test, lint, dan quality gate.
 - Arsitektur single-file dan pemuatan seluruh korpus di awal belum siap untuk 6.236 ayat.
 
 ## 2. Tujuan roadmap
@@ -21,7 +21,7 @@ Roadmap ini mengejar empat hasil:
 1. **Benar secara isi** — teks Arab dan terjemahan lengkap, bersumber jelas, terverifikasi, dan memiliki izin penggunaan.
 2. **Sesuai target pengguna** — mudah dibaca, disentuh, didengar, dan dilanjutkan oleh pengguna 40+ dan lansia.
 3. **Lengkap sebagai MVP** — membaca, murottal, TTS, bookmark, lanjut baca, dan offline bekerja sebagai satu pengalaman.
-4. **Aman dikembangkan** — perubahan berikutnya dilindungi test, CI, validasi data, dan proses rilis yang jelas.
+4. **Aman dikembangkan** — perubahan berikutnya dilindungi test, quality gate lokal, validasi data, dan proses rilis yang jelas.
 
 ## 3. Prinsip pengerjaan
 
@@ -37,7 +37,7 @@ Roadmap ini mengejar empat hasil:
 | Fase | Fokus | Estimasi kerja fokus | Hasil utama |
 |---|---|---:|---|
 | 0 | Keputusan produk dan data | 1–3 hari | Nama, sumber korpus, sumber audio, dan lisensi jelas |
-| 1 | Stabilisasi repository dan quality gate | 2–4 hari | Test, lint, type-check, CI, dan validasi dasar |
+| 1 | Stabilisasi repository dan quality gate | 2–4 hari | Test, lint, type-check, dan validasi dasar |
 | 2 | Aksesibilitas lansia | 3–5 hari | Tombol, teks, kontras, fokus, dan navigasi sesuai PRD |
 | 3 | Pipeline korpus lengkap | 4–7 hari engineering | 114 surah/6.236 ayat terstruktur dan tervalidasi |
 | 4 | Audio MVP | 5–10 hari | Murottal dan TTS terkoordinasi |
@@ -100,7 +100,7 @@ Fase 3 dan 4 tidak dimulai sebelum sumber korpus dan audio cukup jelas. Fase 1 d
 - [x] Tambahkan lint dan format check.
 - [x] Tambahkan unit test untuk routing, pencarian, penyimpanan, impor backup, progres, dan normalisasi Arab/Latin.
 - [x] Tambahkan validasi data korpus: jumlah surah, jumlah ayat, urutan ayat, duplikasi, penanda catatan kaki, dan metadata.
-- [x] Tambahkan CI GitHub untuk install bersih, lint, type-check, test, validasi data, dan build.
+- [x] Sediakan quality gate lokal untuk lint, type-check, test, validasi data, dan build. Project tidak memakai CI sesuai keputusan Kan.
 - [x] Tambahkan pemeriksaan ukuran bundle agar regresi performa terlihat.
 
 ### Perbaikan bug awal
@@ -113,7 +113,7 @@ Fase 3 dan 4 tidak dimulai sebelum sumber korpus dan audio cukup jelas. Fase 1 d
 
 ### Kriteria selesai
 
-- Pull request tidak dapat lolos bila lint, type-check, test, validasi data, atau build gagal.
+- Quality gate lokal harus lulus sebelum commit atau push.
 - File backup yang rusak tidak dapat merusak state aplikasi.
 - README tidak lagi memberi kesan korpus sudah lengkap bila belum lengkap.
 
@@ -122,12 +122,9 @@ Fase 3 dan 4 tidak dimulai sebelum sumber korpus dan audio cukup jelas. Fase 1 d
 Fase 1 selesai di salinan lokal pada 11 Desember 2026: branding UI diganti
 menjadi TAMSR dengan migrasi storage lama yang aman, korpus yang dibundel
 dilabeli jujur sebagai contoh pengembangan, quality gate lokal lulus, dan
-workflow CI tersedia di `.github/workflows/ci.yml`.
+quality gate dijalankan lokal tanpa CI.
 
-Yang belum dapat diverifikasi dari salinan lokal adalah hasil CI di GitHub dan
-branch protection yang mewajibkan CI pada pull request. Keduanya baru dapat
-dipastikan setelah perubahan di-push ke GitHub; sampai saat itu, kriteria
-"pull request tidak dapat lolos" belum boleh diklaim sudah berlaku di GitHub.
+Kan memutuskan project ini tidak memakai CI; pemeriksaan dilakukan lokal sebelum commit atau push.
 
 ---
 
@@ -194,7 +191,7 @@ Setiap ayat minimal memiliki:
 ### Kriteria selesai
 
 - 114 surah dan 6.236 ayat tersedia.
-- Seluruh validasi korpus lolos di CI.
+- Seluruh validasi korpus lolos pada quality gate lokal.
 - Setiap perubahan teks dapat ditelusuri ke sumber dan versi korpus.
 - Aplikasi tidak lagi menyebut korpus contoh sebagai edisi final.
 
@@ -333,7 +330,7 @@ Pekerjaan engineering fase ini relatif jelas, tetapi perolehan teks resmi, izin,
 - [ ] Lisensi dan atribusi lengkap.
 - [ ] Peninjau ahli menyetujui versi korpus yang dirilis.
 - [ ] Kebijakan privasi tersedia dan sesuai perilaku aplikasi.
-- [ ] CI, test, validasi korpus, dan build rilis lolos.
+- [ ] Quality gate lokal, test, validasi korpus, dan build rilis lolos.
 - [ ] Ada rencana rollback bila versi baru bermasalah.
 - [ ] README, halaman tentang, manifest, dan materi promosi memakai nama serta klaim yang konsisten.
 
@@ -347,7 +344,7 @@ Sprint pertama sebaiknya tidak langsung mengejar korpus lengkap atau audio. Foku
 2. Tentukan sumber korpus dan peninjau.
 3. Tentukan sumber murottal dan lisensinya.
 4. Lengkapi `.gitignore` dan identitas package.
-5. Tambahkan `typecheck`, lint, test awal, dan CI.
+5. Tambahkan `typecheck`, lint, dan test awal.
 6. Tambahkan validasi korpus yang ada saat ini.
 7. Perbaiki validasi impor backup.
 8. Perbaiki progres dan posisi terakhir baca.
@@ -394,7 +391,7 @@ TAMSR dapat disebut MVP bila seluruh pernyataan berikut benar:
 - Bookmark dan posisi terakhir baca tetap tersimpan setelah aplikasi ditutup.
 - Bagian aplikasi yang dijanjikan offline benar-benar bekerja tanpa jaringan.
 - Pengguna lansia dalam pengujian dapat menyelesaikan tugas inti tanpa bantuan berarti.
-- Test, validasi korpus, type-check, lint, dan build lolos melalui CI.
+- Test, validasi korpus, type-check, lint, dan build lolos melalui quality gate lokal.
 
 ## 9. Keputusan yang perlu dicatat
 

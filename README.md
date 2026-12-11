@@ -65,7 +65,7 @@ Untuk memformat file yang tercakup Prettier:
 npm run format
 ```
 
-CI GitHub Actions menjalankan langkah yang sama setelah `npm ci`.
+Project ini tidak memakai CI; quality gate dijalankan lokal sebelum commit atau push.
 
 ## Fitur fondasi yang sudah ada
 
@@ -100,7 +100,6 @@ src/
 
 scripts/            Validasi korpus dan pemeriksaan bundle
 docs/               PRD, roadmap, keputusan, dan APK legacy
-.github/workflows/  CI quality gate
 ```
 
 ## Data lokal
