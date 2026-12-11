@@ -10,6 +10,7 @@ import {
   Quote,
   Sparkles,
   Trash2,
+  Volume2,
 } from "lucide-react";
 import { useToast } from "@/components/ui/Toast";
 import { plainTranslation } from "@/data/verses";
@@ -35,12 +36,18 @@ export function VerseCard({
   showTranslation,
   showFootnotes,
   focusMode,
+  isSpeaking,
+  onListen,
 }: {
   verse: Verse;
   surahName: string;
   showTranslation: boolean;
   showFootnotes: boolean;
   focusMode?: boolean;
+  /** Terjemahan ayat ini sedang dibacakan TTS. */
+  isSpeaking?: boolean;
+  /** Mulai Dengarkan Terjemahan dari ayat ini. */
+  onListen?: (verseNumber: number) => void;
 }) {
   const { preferences, isBookmarked, toggleBookmark, getNote, saveNote, markRead, setLastRead } = useQuran();
   const { showToast } = useToast();
@@ -108,9 +115,11 @@ export function VerseCard({
       ref={cardRef}
       id={`ayat-${verse.number}`}
       data-ayat={verse.number}
+      aria-current={isSpeaking ? "true" : undefined}
       className={cn(
         "group relative scroll-mt-32 overflow-hidden rounded-2xl border border-line/80 bg-surface transition-colors duration-300 hover:border-gold/35",
-        "px-4 py-4 sm:px-7 sm:py-6"
+        "px-4 py-4 sm:px-7 sm:py-6",
+        isSpeaking && "border-brand shadow-[0_0_0_3px] shadow-brand/30"
       )}
     >
       <div className="mb-3 flex items-start justify-between gap-2">
@@ -120,6 +129,14 @@ export function VerseCard({
         >
           {verse.number}
         </span>
+        {isSpeaking ? (
+          <span
+            role="status"
+            className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1.5 text-[13.5px] font-bold text-brand"
+          >
+            <Volume2 size={16} aria-hidden="true" /> Sedang dibacakan
+          </span>
+        ) : null}
       </div>
 
       <div
@@ -280,10 +297,22 @@ export function VerseCard({
       ) : null}
 
       <div
-        className="mt-5 grid grid-cols-2 gap-2 border-t border-line pt-4 sm:grid-cols-4"
+        className="mt-5 grid grid-cols-2 gap-2 border-t border-line pt-4 sm:grid-cols-3"
         role="group"
         aria-label={`Aksi untuk ayat ${verse.number}`}
       >
+        {onListen ? (
+          <button
+            type="button"
+            onClick={() => onListen(verse.number)}
+            aria-label={`Dengarkan terjemahan mulai ayat ${verse.number}`}
+            aria-pressed={isSpeaking || undefined}
+            className={cn(ACTION, isSpeaking && "border-brand/50 bg-brand-soft text-brand")}
+          >
+            <Volume2 size={20} aria-hidden="true" />
+            Dengarkan
+          </button>
+        ) : null}
         <button
           type="button"
           onClick={handleBookmark}

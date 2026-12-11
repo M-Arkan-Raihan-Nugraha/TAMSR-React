@@ -4,6 +4,8 @@ import { Sidebar } from "@/components/layout/Sidebar";
 import { Topbar } from "@/components/layout/Topbar";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { SearchDialog } from "@/components/ui/SearchDialog";
+import { AudioBar } from "@/components/audio/AudioBar";
+import { useAudioState } from "@/store/audio-store";
 import { useHotkey, useOnlineStatus, useScrolled } from "@/hooks/use-pwa";
 import { useQuran } from "@/store/quran-store";
 import type { Route } from "@/types/quran";
@@ -14,6 +16,8 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
   const online = useOnlineStatus();
   const scrolled = useScrolled(700);
   const { storageError, dismissStorageError } = useQuran();
+  const audio = useAudioState();
+  const audioBarVisible = audio.kind !== null && audio.status !== "idle";
   const openSearch = useCallback(() => setSearchOpen(true), []);
   const closeSearch = useCallback(() => setSearchOpen(false), []);
 
@@ -75,7 +79,10 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
         <main
           id="main-content"
           tabIndex={-1}
-          className="mx-auto w-full max-w-[1260px] flex-1 px-4 pb-32 pt-6 sm:px-6 lg:px-9 lg:pb-16 lg:pt-8"
+          className={cn(
+            "mx-auto w-full max-w-[1260px] flex-1 px-4 pt-6 sm:px-6 lg:px-9 lg:pt-8",
+            audioBarVisible ? "pb-64 lg:pb-44" : "pb-32 lg:pb-16"
+          )}
         >
           {children}
         </main>
@@ -91,13 +98,15 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="Kembali ke atas"
         className={cn(
-          "no-print touch-target-lg fixed bottom-28 right-4 z-30 flex items-center justify-center rounded-full border border-line bg-surface/95 text-ink shadow-lg backdrop-blur transition-all duration-300 hover:border-gold/60 lg:bottom-8 lg:right-8",
+          "no-print touch-target-lg fixed right-4 z-30 flex items-center justify-center rounded-full border border-line bg-surface/95 text-ink shadow-lg backdrop-blur transition-all duration-300 hover:border-gold/60 lg:right-8",
+          audioBarVisible ? "bottom-64 lg:bottom-44" : "bottom-28 lg:bottom-8",
           scrolled ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
         )}
       >
         <ArrowUp size={16} />
       </button>
 
+      <AudioBar />
       <BottomNav route={route} />
       <SearchDialog key={searchOpen ? "open" : "closed"} open={searchOpen} onClose={closeSearch} />
     </div>

@@ -226,30 +226,30 @@ Pekerjaan engineering fase ini relatif jelas, tetapi perolehan teks resmi, izin,
 
 ### Arsitektur
 
-- [ ] Buat satu `AudioController` sebagai sumber kebenaran status audio.
-- [ ] Definisikan status: berhenti, memuat, memutar, jeda, selesai, dan error.
-- [ ] Pastikan memulai murottal menghentikan TTS.
-- [ ] Pastikan memulai TTS menghentikan murottal.
-- [ ] Tangani pergantian surah/ayat saat audio sedang berjalan.
-- [ ] Tangani audio yang gagal dimuat, jaringan putus, dan browser yang memblokir autoplay.
+- [x] Buat satu `AudioController` sebagai sumber kebenaran status audio.
+- [x] Definisikan status: berhenti, memuat, memutar, jeda, selesai, dan error.
+- [x] Pastikan memulai murottal menghentikan TTS.
+- [x] Pastikan memulai TTS menghentikan murottal.
+- [x] Tangani pergantian surah/ayat saat audio sedang berjalan.
+- [x] Tangani audio yang gagal dimuat, jaringan putus, dan browser yang memblokir autoplay.
 
 ### Murottal
 
-- [ ] Tambahkan tombol besar **Putar Murottal** di halaman surah.
-- [ ] Tambahkan kontrol bawah yang tetap terlihat: putar, jeda, berhenti, dan nama surah.
-- [ ] Tampilkan status memuat dan pesan error yang mudah dipahami.
-- [ ] Tentukan perilaku offline: streaming saja, unduh per surah, atau cache otomatis.
-- [ ] Simpan posisi audio terakhir bila memungkinkan.
+- [x] Tambahkan tombol besar **Putar Murottal** di halaman surah.
+- [x] Tambahkan kontrol bawah yang tetap terlihat: putar, jeda, berhenti, dan nama surah.
+- [x] Tampilkan status memuat dan pesan error yang mudah dipahami.
+- [x] Tentukan perilaku offline: streaming dari CDN AlQuran Cloud, dengan unduh/cache pilihan pengguna per surah (ukuran perkiraan ditampilkan, dapat dihapus).
+- [x] Simpan posisi audio terakhir bila memungkinkan.
 
 ### TTS terjemahan
 
-- [ ] Tambahkan tombol besar **Dengarkan Terjemahan** per ayat dan mulai dari ayat terpilih.
-- [ ] Gunakan Web Speech API dengan bahasa `id-ID`.
-- [ ] Sediakan kecepatan **Pelan** dan **Normal**.
-- [ ] Sediakan putar, jeda/lanjut, dan berhenti.
-- [ ] Sorot ayat yang sedang dibacakan dan gulir secara halus bila diperlukan.
-- [ ] Bersihkan penanda catatan kaki dan simbol yang tidak perlu dibacakan.
-- [ ] Deteksi bila suara Bahasa Indonesia tidak tersedia dan tampilkan penjelasan ramah.
+- [x] Tambahkan tombol besar **Dengarkan Terjemahan** per ayat dan mulai dari ayat terpilih.
+- [x] Gunakan Web Speech API dengan bahasa `id-ID`.
+- [x] Sediakan kecepatan **Pelan** dan **Normal**.
+- [x] Sediakan putar, jeda/lanjut, dan berhenti.
+- [x] Sorot ayat yang sedang dibacakan dan gulir secara halus bila diperlukan.
+- [x] Bersihkan penanda catatan kaki dan simbol yang tidak perlu dibacakan.
+- [x] Deteksi bila suara Bahasa Indonesia tidak tersedia dan tampilkan penjelasan ramah.
 - [ ] Uji perbedaan perilaku Chrome, Edge, Safari, Android, dan iOS.
 
 ### Kriteria selesai
@@ -258,6 +258,21 @@ Pekerjaan engineering fase ini relatif jelas, tetapi perolehan teks resmi, izin,
 - Tidak ada skenario murottal dan TTS berbunyi bersamaan.
 - Error audio tidak membuat aplikasi diam tanpa penjelasan.
 - Kontrol audio memenuhi ukuran sentuh dan label aksesibilitas Fase 2.
+
+### Status pengerjaan
+
+Fase 4 selesai di salinan lokal pada 11 Desember 2026: satu `AudioController`
+mengelola murottal AlQuran Cloud (`ar.alafasy`, 128 kbps) dan TTS `id-ID`
+agar tidak berbunyi bersamaan, kontrol bawah tetap terlihat, posisi murottal
+terakhir disimpan per surah, dan unduhan offline per surah memakai Cache
+Storage + service worker (CDN tanpa CORS, jadi ukuran ditampilkan sebagai
+perkiraan dari durasi dan progres unduhan tidak terbaca). Pola URL CDN
+diverifikasi dari dokumentasi resmi dan uji HEAD surah 1, 2, 36, 114.
+Yang belum dilakukan: pengujian browser/perangkat nyata (Chrome, Edge,
+Safari, Android, iOS), termasuk unduhan offline surah besar, pemutaran dari
+cache tanpa internet, dan ketersediaan suara TTS Bahasa Indonesia.
+Kontak tertulis ke AlQuran Cloud tetap diperlukan sebelum mirror atau
+rilis publik berskala besar.
 
 ---
 

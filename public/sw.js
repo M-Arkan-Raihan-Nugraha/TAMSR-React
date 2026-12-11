@@ -2,9 +2,12 @@
  * Shell aplikasi di-precache; data korpus beta per surah (data/corpus/*.json)
  * disimpan saat pertama dimuat agar surah yang pernah dibuka, indeks
  * pencarian, dan catatan kaki tetap tersedia tanpa internet.
+ * Murottal yang diunduh pengguna per surah disimpan di cache audio terpisah
+ * dan dilayani dari perangkat; streaming tidak di-cache otomatis.
  */
-const CACHE = "tamsr-shell-v3";
+const CACHE = "tamsr-shell-v4";
 const FONT_CACHE = "tamsr-fonts-v3";
+const AUDIO_CACHE = "tamsr-audio-v1";
 const SHELL = [
   "./",
   "./index.html",
@@ -28,7 +31,11 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => ![CACHE, FONT_CACHE].includes(key)).map((key) => caches.delete(key)))
+        Promise.all(
+          keys
+            .filter((key) => ![CACHE, FONT_CACHE, AUDIO_CACHE].includes(key))
+            .map((key) => caches.delete(key))
+        )
       )
       .then(() => self.clients.claim())
   );
@@ -52,6 +59,21 @@ self.addEventListener("fetch", (event) => {
           })
           .catch(() => cached);
         return cached || network;
+      })
+    );
+    return;
+  }
+
+  // Murottal AlQuran Cloud: layani dari unduhan pengguna bila ada, selain
+  // itu streaming langsung dari CDN tanpa menyimpan salinan otomatis.
+  // CDN tanpa CORS, jadi respons tersimpan bersifat opaque dan cocok
+  // diputar elemen audio; permintaan Range dijawab berkas utuh tersimpan.
+  if (url.origin === "https://cdn.islamic.network" && url.pathname.startsWith("/quran/audio-surah/")) {
+    event.respondWith(
+      caches.open(AUDIO_CACHE).then(async (cache) => {
+        const cached = await cache.match(url.href);
+        if (cached) return cached;
+        return fetch(request);
       })
     );
     return;

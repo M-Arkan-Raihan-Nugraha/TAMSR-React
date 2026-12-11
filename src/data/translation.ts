@@ -28,6 +28,11 @@ export const TRANSLATION_EDITION = {
     { label: "Versi korpus", value: CORPUS_VERSION },
     { label: "Status verifikasi", value: "Belum terverifikasi — peninjauan Kan/keluarga" },
     { label: "Lisensi isi", value: "CC BY 4.0 dengan atribusi kepada Arkan" },
+    {
+      label: "Audio murottal",
+      value:
+        "Mishary Rashid Alafasy melalui AlQuran Cloud / Islamic Network; hak cipta rekaman pada qari, bukan CC BY 4.0",
+    },
   ],
   stats: {
     surahTersedia: CORPUS_STATS.betaSurahs,

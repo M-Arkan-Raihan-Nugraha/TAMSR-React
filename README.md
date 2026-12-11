@@ -7,8 +7,8 @@ dan posisi baca yang mudah dilanjutkan.
 
 ## Status saat ini
 
-Project ini berada pada tahap **beta korpus (Fase 3)** dan belum siap disebut
-rilis TAMSR lengkap.
+Project ini berada pada tahap **beta korpus + audio MVP (Fase 4)** dan belum
+siap disebut rilis TAMSR lengkap.
 
 - Metadata 114 surah tersedia.
 - Korpus beta berisi **78 surah, 3.963 ayat, dan 3.310 catatan kaki** dari
@@ -23,9 +23,13 @@ rilis TAMSR lengkap.
 - Teks Arab yang tampil adalah teks legacy dan belum dicocokkan dengan mushaf
   standar Indonesia. Peninjauan dan pelengkapan menjadi tanggung jawab
   Kan/keluarga.
-- Murottal dan TTS terjemahan belum diimplementasikan. Rencana audio memakai
-  AlQuran Cloud / Islamic Network dengan qari Mishary Rashid Alafasy pada fase
-  audio.
+- Audio MVP tersedia untuk 78 surah beta: murottal per surah oleh Mishary
+  Rashid Alafasy melalui AlQuran Cloud / Islamic Network (streaming, atau
+  unduh/cache per surah di perangkat untuk tanpa internet, dengan perkiraan
+  ukuran dan tombol hapus), serta TTS terjemahan `id-ID` kecepatan
+  Pelan/Normal. Murottal dan TTS dikelola satu pengelola audio dan tidak
+  berbunyi bersamaan. Audio tidak di-mirror ke repository; kontak tertulis
+  ke AlQuran Cloud tetap diperlukan sebelum mirror atau skala publik besar.
 
 Keputusan produk/data tercatat di [`docs/DECISIONS.md`](docs/DECISIONS.md),
 kebutuhan produk di [`docs/PRD.md`](docs/PRD.md), dan rencana pengerjaan di
@@ -98,10 +102,14 @@ Project ini tidak memakai CI; quality gate dijalankan lokal sebelum commit atau 
   `tamsr-quran-state-v1`; kunci lama hanya dihapus setelah penulisan baru
   berhasil.
 
+- Murottal per surah (putar/jeda/berhenti, posisi terakhir, unduhan offline
+  per surah) dan TTS terjemahan per ayat dengan sorotan ayat aktif.
+
 Fitur tersebut belum berarti korpus atau pengalaman MVP sudah lengkap.
-Korpus beta belum terverifikasi dan belum lengkap 114 surah. Audio,
-performa/PWA lanjutan, dan pencarian skala penuh dikerjakan pada fase
-berikutnya sesuai roadmap.
+Korpus beta belum terverifikasi dan belum lengkap 114 surah. Performa/PWA
+lanjutan dan pencarian skala penuh dikerjakan pada fase berikutnya sesuai
+roadmap. Pengujian audio pada browser/perangkat nyata (termasuk unduhan
+offline dan suara TTS Bahasa Indonesia) masih perlu dilakukan.
 
 ## Struktur folder
 
@@ -109,7 +117,7 @@ berikutnya sesuai roadmap.
 src/
 ├── types/          Tipe domain surah, ayat, preferensi, dan state
 ├── data/           Metadata 114 surah dan ringkasan korpus turunan
-├── services/       Penyimpanan, backup, progres, pencarian, dan PWA
+├── services/       Penyimpanan, backup, progres, pencarian, audio, dan PWA
 ├── store/          QuranProvider untuk preferensi dan koleksi lokal
 ├── hooks/          Routing hash dan status PWA
 ├── components/     Layout, reader, dan komponen UI
@@ -146,5 +154,8 @@ Kan/keluarga.
 - **Isi TAMSR:** terjemahan, catatan kaki, dan database TAMSR milik
   Arkan/keluarga/yayasan memakai CC BY 4.0 dengan atribusi kepada Arkan.
   Lihat [`CONTENT-LICENSE.md`](CONTENT-LICENSE.md).
-- **Aset pihak ketiga:** font, gambar, ikon, audio, dan dependensi mengikuti
+- **Audio murottal:** rekaman Mishary Rashid Alafasy melalui AlQuran Cloud /
+  Islamic Network; hak cipta rekaman tetap pada qari dan mengikuti syarat
+  penyedia, bukan CC BY 4.0.
+- **Aset pihak ketiga lain:** font, gambar, ikon, dan dependensi mengikuti
   lisensi pemiliknya masing-masing.

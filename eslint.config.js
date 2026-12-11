@@ -28,7 +28,7 @@ export default tseslint.config(
   },
   {
     // Context provider files intentionally export their hook beside the provider.
-    files: ["src/components/ui/Toast.tsx", "src/store/quran-store.tsx"],
+    files: ["src/components/ui/Toast.tsx", "src/store/quran-store.tsx", "src/store/audio-store.tsx"],
     rules: {
       "react-refresh/only-export-components": "off",
     },

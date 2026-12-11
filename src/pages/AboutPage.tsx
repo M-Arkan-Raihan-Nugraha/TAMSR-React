@@ -3,6 +3,7 @@ import {
   BookOpen,
   CloudOff,
   Database,
+  Headphones,
   Heart,
   Languages,
   Lock,
@@ -21,6 +22,11 @@ const FEATURES = [
     icon: Languages,
     title: "Korpus beta dari database legacy (belum terverifikasi)",
     body: `${CORPUS_STATS.betaSurahs} surah yang terjemahannya lengkap ditampilkan dari database APK lama setelah pembersihan deterministik. Peninjauan Kan/keluarga masih berjalan.`,
+  },
+  {
+    icon: Headphones,
+    title: "Murottal dan dengarkan terjemahan",
+    body: "Murottal per surah oleh Mishary Rashid Alafasy melalui AlQuran Cloud / Islamic Network dapat di-streaming atau diunduh per surah untuk didengarkan tanpa internet. Terjemahan dapat dibacakan suara perangkat (TTS) dengan kecepatan Pelan atau Normal. Murottal dan TTS tidak pernah berbunyi bersamaan.",
   },
   {
     icon: Palette,
@@ -157,8 +163,10 @@ export function AboutPage() {
           </div>
           <p className="mt-2 text-[13.5px] leading-relaxed text-muted">
             Teks Arab yang tampil adalah teks legacy dan belum dicocokkan dengan mushaf standar Indonesia. Isi
-            TAMSR memakai lisensi CC BY 4.0 dengan atribusi kepada Arkan. Peninjauan terjemahan, catatan kaki,
-            dan pelengkapan teks menjadi tanggung jawab Kan/keluarga.
+            TAMSR memakai lisensi CC BY 4.0 dengan atribusi kepada Arkan. Audio murottal oleh Mishary Rashid
+            Alafasy melalui AlQuran Cloud / Islamic Network; hak cipta rekaman tetap pada qari dan audio tidak
+            termasuk lisensi CC BY 4.0. Peninjauan terjemahan, catatan kaki, dan pelengkapan teks menjadi
+            tanggung jawab Kan/keluarga.
           </p>
         </div>
       </section>

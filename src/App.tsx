@@ -4,6 +4,7 @@ import { ToastProvider } from "@/components/ui/Toast";
 import { useHashRoute } from "@/hooks/use-hash-route";
 import { registerServiceWorker } from "@/services/pwa";
 import { QuranProvider } from "@/store/quran-store";
+import { AudioProvider, useAudioController } from "@/store/audio-store";
 import { HomePage } from "@/pages/HomePage";
 import { QuranIndexPage } from "@/pages/QuranIndexPage";
 import { ReaderPage } from "@/pages/ReaderPage";
@@ -29,11 +30,18 @@ const TITLES: Record<Route["page"], string> = {
 
 function RoutedApp() {
   const route = useHashRoute();
+  const audioController = useAudioController();
 
   useEffect(() => {
     document.title =
       route.page === "reader" && route.surah ? `Surah ${route.surah} — TAMSR` : TITLES[route.page];
   }, [route.page, route.surah]);
+
+  // Berpindah surah/halaman menghentikan TTS; murottal tetap berjalan
+  // dengan kontrol bawah yang terlihat.
+  useEffect(() => {
+    audioController.handleNavigation(route.page === "reader" ? (route.surah ?? null) : null);
+  }, [audioController, route.page, route.surah]);
 
   let page: React.ReactNode;
   switch (route.page) {
@@ -81,9 +89,11 @@ export default function App() {
 
   return (
     <QuranProvider>
-      <ToastProvider>
-        <RoutedApp />
-      </ToastProvider>
+      <AudioProvider>
+        <ToastProvider>
+          <RoutedApp />
+        </ToastProvider>
+      </AudioProvider>
     </QuranProvider>
   );
 }

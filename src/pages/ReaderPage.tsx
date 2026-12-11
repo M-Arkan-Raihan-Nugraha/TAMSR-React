@@ -29,6 +29,8 @@ import { getSuggestedNext, getSuggestedPrevious, type FootnoteEntry } from "@/da
 import { useSurahVerses } from "@/services/corpus";
 import { navigate } from "@/hooks/use-hash-route";
 import { useQuran } from "@/store/quran-store";
+import { ReaderAudioPanel } from "@/components/audio/ReaderAudioPanel";
+import { useAudioController, useAudioState } from "@/store/audio-store";
 import { cn } from "@/utils/cn";
 
 export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; verseNumber?: number }) {
@@ -40,6 +42,10 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
   const { preferences, setPreference, state, bookmarks, notes, markRead, setLastRead, surahProgress } =
     useQuran();
   const { showToast } = useToast();
+  const audioController = useAudioController();
+  const audio = useAudioState();
+  const speakingVerse =
+    audio.kind === "tts" && audio.surah === surahNumber && audio.status !== "ended" ? audio.verse : null;
   const [settingsOpen, setSettingsOpen] = useState(false);
   const closeSettings = useCallback(() => setSettingsOpen(false), []);
   const lastReadRef = useRef<number | null>(null);
@@ -100,6 +106,15 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
       if (timer) window.clearTimeout(timer);
     };
   }, [surahNumber, setLastRead]);
+
+  // Ikuti ayat yang sedang dibacakan TTS dengan guliran halus.
+  useEffect(() => {
+    if (speakingVerse === null) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document
+      .getElementById(`ayat-${speakingVerse}`)
+      ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  }, [speakingVerse]);
 
   const jumpToVerse = (ayah: number) => {
     const element = document.getElementById(`ayat-${ayah}`);
@@ -323,6 +338,8 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
         </p>
       </div>
 
+      <ReaderAudioPanel key={meta.number} meta={meta} verses={content.verses} startVerse={verseNumber} />
+
       <div className="no-print sticky top-[72px] z-20 mb-5 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface/95 px-3 py-2 shadow-sm backdrop-blur-md lg:top-[80px]">
         <div className="flex items-center gap-1.5">
           <span className="px-1 text-[14.5px] font-semibold text-ink">Huruf Arab</span>
@@ -412,6 +429,10 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
               showTranslation={preferences.showTranslation}
               showFootnotes={preferences.showFootnotes}
               focusMode={preferences.focusMode}
+              isSpeaking={speakingVerse === verse.number}
+              onListen={(verseNumber) =>
+                audioController.playTts(surahNumber, meta.name, content.verses, verseNumber)
+              }
             />
           ))}
 

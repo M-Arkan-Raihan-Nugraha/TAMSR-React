@@ -47,9 +47,10 @@ Antara lain:
 
 - font yang dimuat dari Google Fonts mengikuti lisensi font masing-masing;
 - ikon, gambar, dan aset visual mengikuti lisensi/provenance masing-masing;
-- audio murottal yang direncanakan dari AlQuran Cloud / Islamic Network tetap
-  menjadi hak qari dan mengikuti syarat penyedia; implementasi audio bukan
-  bagian Fase 1;
+- audio murottal Mishary Rashid Alafasy dari AlQuran Cloud / Islamic Network
+  tetap menjadi hak qari dan mengikuti syarat penyedia; audio di-streaming
+  atau diunduh/cache di perangkat pengguna per surah, tidak di-mirror ke
+  repository ini, dan tidak dilisensikan CC BY 4.0;
 - dependensi perangkat lunak mengikuti lisensi yang tercantum pada paketnya.
 
 Bila provenance atau lisensi suatu aset belum jelas, aset itu tidak boleh
