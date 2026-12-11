@@ -1,7 +1,7 @@
 {
-  "name": "Bayan — Al-Qur'an & Terjemahan Khusus",
-  "short_name": "Bayan",
-  "description": "Ruang baca Al-Qur'an dengan Terjemahan Khusus edisi Bayan: tiga tema, tipografi yang nyaman, bookmark, catatan, dan akses offline.",
+  "name": "TAMSR — Terjemahan Alquran Menurut Sunnah Rasul",
+  "short_name": "TAMSR",
+  "description": "Ruang baca Al-Qur'an dengan korpus contoh pengembangan: tiga tema, tipografi yang nyaman, bookmark, catatan, dan akses offline.",
   "lang": "id",
   "dir": "ltr",
   "start_url": "./",

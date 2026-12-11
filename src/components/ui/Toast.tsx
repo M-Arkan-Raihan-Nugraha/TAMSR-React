@@ -35,9 +35,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (toasts.length === 0) return;
-    const timers = toasts.map((toast) =>
-      window.setTimeout(() => remove(toast.id), 2800)
-    );
+    const timers = toasts.map((toast) => window.setTimeout(() => remove(toast.id), 2800));
     return () => timers.forEach((timer) => window.clearTimeout(timer));
   }, [toasts, remove]);
 

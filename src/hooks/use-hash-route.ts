@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getSurahMeta } from "@/data/surahs";
 import type { PageName, Route } from "@/types/quran";
 
 const PAGE_MAP: Record<string, PageName> = {
@@ -12,25 +13,40 @@ const PAGE_MAP: Record<string, PageName> = {
   tentang: "about",
 };
 
+function parseCanonicalPositiveInteger(segment: string | undefined): number | null {
+  if (!segment || !/^[1-9]\d*$/.test(segment)) return null;
+  const value = Number(segment);
+  return Number.isSafeInteger(value) ? value : null;
+}
+
 export function parseHash(hash: string): Route {
-  const clean = hash.replace(/^#\/?/, "").split("?")[0];
-  const segments = clean.split("/").filter(Boolean);
-  const page = PAGE_MAP[segments[0] ?? ""] ?? "notfound";
+  if (hash.includes("?")) return { page: "notfound", hash };
+  const clean = hash.replace(/^#\/?/, "");
+  const segments = clean === "" ? [] : clean.split("/");
+  if (segments.some((segment) => segment === "")) return { page: "notfound", hash };
+
+  const page = PAGE_MAP[segments[0] ?? ""];
+  if (!page) return { page: "notfound", hash };
 
   if (page === "reader") {
-    const surah = Number(segments[1]);
-    const verse = segments[2] ? Number(segments[2]) : undefined;
-    if (!Number.isFinite(surah) || surah < 1 || surah > 114) {
-      return { page: "notfound", hash };
+    if (segments.length < 2 || segments.length > 3) return { page: "notfound", hash };
+    const surah = parseCanonicalPositiveInteger(segments[1]);
+    const meta = surah === null ? undefined : getSurahMeta(surah);
+    if (!meta) return { page: "notfound", hash };
+
+    let verse: number | undefined;
+    if (segments.length === 3) {
+      const parsedVerse = parseCanonicalPositiveInteger(segments[2]);
+      if (parsedVerse === null || parsedVerse > meta.verseCount) {
+        return { page: "notfound", hash };
+      }
+      verse = parsedVerse;
     }
-    return {
-      page,
-      surah,
-      verse: Number.isFinite(verse) && verse && verse > 0 ? verse : undefined,
-      hash,
-    };
+
+    return { page, surah: meta.number, verse, hash };
   }
 
+  if (segments.length > 1) return { page: "notfound", hash };
   return { page, hash };
 }
 
@@ -53,7 +69,6 @@ export function useHashRoute(): Route {
     window.addEventListener("hashchange", onChange);
     if (!window.location.hash) {
       window.history.replaceState(null, "", "#/");
-      setRoute(parseHash("#/"));
     }
     return () => window.removeEventListener("hashchange", onChange);
   }, []);
@@ -67,9 +82,9 @@ const TITLES: Record<PageName, string> = {
   reader: "Baca",
   bookmark: "Bookmark",
   notes: "Catatan",
-  translation: "Terjemahan Khusus",
+  translation: "Terjemahan TAMSR",
   settings: "Pengaturan",
-  about: "Tentang Bayan",
+  about: "Tentang TAMSR",
   notfound: "Tidak ditemukan",
 };
 

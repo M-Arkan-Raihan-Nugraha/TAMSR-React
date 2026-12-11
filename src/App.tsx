@@ -16,15 +16,15 @@ import { NotFoundPage } from "@/pages/NotFoundPage";
 import type { Route } from "@/types/quran";
 
 const TITLES: Record<Route["page"], string> = {
-  home: "Bayan — Al-Qur'an & Terjemahan Khusus",
-  surah: "Al-Qur'an — Bayan",
-  reader: "Baca — Bayan",
-  bookmark: "Bookmark — Bayan",
-  notes: "Catatan — Bayan",
-  translation: "Terjemahan Khusus — Bayan",
-  settings: "Pengaturan — Bayan",
-  about: "Tentang Bayan",
-  notfound: "Halaman tidak ditemukan — Bayan",
+  home: "TAMSR — Terjemahan Alquran Menurut Sunnah Rasul",
+  surah: "Al-Qur'an — TAMSR",
+  reader: "Baca — TAMSR",
+  bookmark: "Bookmark — TAMSR",
+  notes: "Catatan — TAMSR",
+  translation: "Terjemahan TAMSR — TAMSR",
+  settings: "Pengaturan — TAMSR",
+  about: "Tentang TAMSR",
+  notfound: "Halaman tidak ditemukan — TAMSR",
 };
 
 function RoutedApp() {
@@ -32,9 +32,7 @@ function RoutedApp() {
 
   useEffect(() => {
     document.title =
-      route.page === "reader" && route.surah
-        ? `Surah ${route.surah} — Bayan`
-        : TITLES[route.page];
+      route.page === "reader" && route.surah ? `Surah ${route.surah} — TAMSR` : TITLES[route.page];
   }, [route.page, route.surah]);
 
   let page: React.ReactNode;

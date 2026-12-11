@@ -107,7 +107,13 @@ export function ReadingSettings({ compact = false }: { compact?: boolean }) {
                 )}
               >
                 <span className="text-[11.5px] font-semibold text-ink">{font.label}</span>
-                <span className={cn(font.className, "text-[18px] leading-none text-muted", font.id === "naskh" && "text-[20px]")}>
+                <span
+                  className={cn(
+                    font.className,
+                    "text-[18px] leading-none text-muted",
+                    font.id === "naskh" && "text-[20px]"
+                  )}
+                >
                   {font.preview}
                 </span>
               </button>
@@ -145,7 +151,7 @@ export function ReadingSettings({ compact = false }: { compact?: boolean }) {
         />
         <Toggle
           label="Catatan kaki"
-          description="Tampilkan penjelasan pilihan kata edisi Bayan."
+          description="Tampilkan penjelasan pilihan kata korpus contoh."
           checked={preferences.showFootnotes}
           onChange={(value) => setPreference("showFootnotes", value)}
         />

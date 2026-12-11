@@ -39,7 +39,10 @@ export function BottomNav({ route }: { route: Route }) {
                 <Icon
                   size={19}
                   strokeWidth={active ? 2.2 : 1.7}
-                  className={cn("transition-colors", active ? "text-brand" : "text-faint group-hover:text-muted")}
+                  className={cn(
+                    "transition-colors",
+                    active ? "text-brand" : "text-faint group-hover:text-muted"
+                  )}
                 />
                 {item.path === "/bookmark" && bookmarks.length > 0 ? (
                   <span className="absolute -right-1.5 -top-1 h-1.5 w-1.5 rounded-full bg-gold" />

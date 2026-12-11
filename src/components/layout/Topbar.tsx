@@ -23,8 +23,6 @@ const dateFormatter = new Intl.DateTimeFormat("id-ID", {
   year: "numeric",
 });
 
-
-
 export function Topbar({ route, onOpenSearch }: { route: Route; onOpenSearch: () => void }) {
   const { preferences, setTheme } = useQuran();
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -45,18 +43,20 @@ export function Topbar({ route, onOpenSearch }: { route: Route; onOpenSearch: ()
             type="button"
             onClick={() => navigate("/")}
             className="flex items-center gap-2.5 lg:hidden"
-            aria-label="Bayan, ke beranda"
+            aria-label="TAMSR, ke beranda"
           >
             <LogoMark size={34} className="text-sidebar" />
-            <span className="font-serif text-[18px] font-semibold tracking-tight text-ink">Bayan</span>
+            <span className="font-serif text-[18px] font-semibold tracking-tight text-ink">TAMSR</span>
           </button>
 
           <div className="hidden min-w-0 lg:block">
             <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-faint">
-              Bayan&nbsp;&nbsp;/&nbsp;&nbsp;{title}
+              TAMSR&nbsp;&nbsp;/&nbsp;&nbsp;{title}
             </div>
             <div className="mt-0.5 flex items-baseline gap-2.5">
-              <h1 className="truncate font-serif text-[17px] font-semibold leading-tight text-ink">{title}</h1>
+              <h1 className="truncate font-serif text-[17px] font-semibold leading-tight text-ink">
+                {title}
+              </h1>
               <span className="hidden truncate text-[11px] text-muted xl:inline">
                 {dateFormatter.format(now)}
               </span>

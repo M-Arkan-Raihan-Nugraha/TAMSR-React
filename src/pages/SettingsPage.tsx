@@ -19,7 +19,7 @@ import { ThemePicker } from "@/components/quran/ReadingSettings";
 import { Badge, FontSizeStepper, SectionHeading, Toggle } from "@/components/ui/primitives";
 import { Modal } from "@/components/ui/overlays";
 import { useToast } from "@/components/ui/Toast";
-import { parseBackup } from "@/services/storage";
+import { MAX_BACKUP_BYTES, parseBackupResult } from "@/services/storage";
 import { useInstallPrompt, useOnlineStatus } from "@/hooks/use-pwa";
 import { navigate } from "@/hooks/use-hash-route";
 import { useQuran } from "@/store/quran-store";
@@ -39,14 +39,18 @@ export function SettingsPage() {
 
   const handleImport = async (file: File | undefined) => {
     if (!file) return;
+    if (file.size > MAX_BACKUP_BYTES) {
+      showToast("Berkas cadangan terlalu besar (maksimal 1 MB).", "error");
+      return;
+    }
     try {
       const text = await file.text();
-      const parsed = parseBackup(text);
-      if (!parsed) {
-        showToast("Berkas cadangan tidak dikenali.", "error");
+      const parsed = parseBackupResult(text);
+      if (!parsed.ok) {
+        showToast(parsed.error, "error");
         return;
       }
-      importBackup(parsed);
+      importBackup(parsed.state);
       showToast("Cadangan berhasil dipulihkan.");
     } catch {
       showToast("Gagal membaca berkas cadangan.", "error");
@@ -55,7 +59,7 @@ export function SettingsPage() {
 
   const handleInstall = async () => {
     const result = await install();
-    if (result === "accepted") showToast("Bayan dipasang di perangkat.");
+    if (result === "accepted") showToast("TAMSR dipasang di perangkat.");
     else if (result === "unavailable")
       showToast("Gunakan menu browser → “Tambahkan ke layar utama”.", "info");
   };
@@ -67,10 +71,12 @@ export function SettingsPage() {
           <div className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
             <span className="h-px w-6 bg-gold/50" /> Personalisasi
           </div>
-          <h1 className="font-serif text-[28px] font-semibold tracking-tight text-ink sm:text-[32px]">Pengaturan</h1>
+          <h1 className="font-serif text-[28px] font-semibold tracking-tight text-ink sm:text-[32px]">
+            Pengaturan
+          </h1>
           <p className="mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-muted">
-            Sesuaikan kenyamanan membaca, target harian, dan data lokalmu. Semua perubahan tersimpan otomatis di
-            perangkat.
+            Sesuaikan kenyamanan membaca, target harian, dan data lokalmu. Semua perubahan tersimpan otomatis
+            di perangkat.
           </p>
         </div>
         <div className="flex gap-2">
@@ -120,7 +126,9 @@ export function SettingsPage() {
             <div>
               <div className="mb-2 flex items-center justify-between">
                 <span className="text-[13px] font-semibold text-ink">Jarak antarbaris</span>
-                <span className="font-mono text-[10.5px] text-muted">{preferences.lineHeight.toFixed(1)}×</span>
+                <span className="font-mono text-[10.5px] text-muted">
+                  {preferences.lineHeight.toFixed(1)}×
+                </span>
               </div>
               <input
                 type="range"
@@ -159,7 +167,11 @@ export function SettingsPage() {
         </section>
 
         <section className="rounded-2xl border border-line bg-surface p-5">
-          <SectionHeading eyebrow="Konten" title="Terjemahan & catatan" description="Kendali atas informasi pendamping." />
+          <SectionHeading
+            eyebrow="Konten"
+            title="Terjemahan & catatan"
+            description="Kendali atas informasi pendamping."
+          />
           <div className="mt-4 space-y-4">
             <Toggle
               label="Tampilkan terjemahan"
@@ -169,7 +181,7 @@ export function SettingsPage() {
             />
             <Toggle
               label="Tampilkan catatan kaki"
-              description="Penjelasan pilihan kata edisi Bayan."
+              description="Penjelasan pilihan kata pada korpus contoh pengembangan."
               checked={preferences.showFootnotes}
               onChange={(value) => setPreference("showFootnotes", value)}
             />
@@ -187,7 +199,9 @@ export function SettingsPage() {
               </span>
               <Badge tone="gold">v{TRANSLATION_EDITION.version}</Badge>
             </div>
-            <p className="mt-1.5 text-[10.5px] leading-relaxed text-muted">{TRANSLATION_EDITION.provenance}.</p>
+            <p className="mt-1.5 text-[10.5px] leading-relaxed text-muted">
+              {TRANSLATION_EDITION.provenance}.
+            </p>
             <button
               type="button"
               onClick={() => navigate("/terjemahan")}
@@ -199,7 +213,11 @@ export function SettingsPage() {
         </section>
 
         <section className="rounded-2xl border border-line bg-surface p-5">
-          <SectionHeading eyebrow="Kebiasaan" title="Target harian" description="Tetapkan jumlah ayat yang realistis." />
+          <SectionHeading
+            eyebrow="Kebiasaan"
+            title="Target harian"
+            description="Tetapkan jumlah ayat yang realistis."
+          />
           <div className="mt-4 flex items-center gap-4 rounded-xl bg-canvas/70 p-4">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-soft text-brand">
               <Target size={20} />
@@ -267,7 +285,8 @@ export function SettingsPage() {
               disabled={standalone}
               className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-lg bg-brand px-3 text-[10.5px] font-semibold text-brand-ink disabled:opacity-50"
             >
-              <Smartphone size={11} /> {standalone ? "Sudah terpasang" : canInstall ? "Pasang Bayan" : "Panduan pasang"}
+              <Smartphone size={11} />{" "}
+              {standalone ? "Sudah terpasang" : canInstall ? "Pasang TAMSR" : "Panduan pasang"}
             </button>
           </div>
 
@@ -323,8 +342,8 @@ export function SettingsPage() {
             </div>
             <h3 className="mt-2.5 text-[12.5px] font-semibold text-ink">Penyimpanan lokal</h3>
             <p className="mt-1 text-[10.5px] leading-relaxed text-muted">
-              {OFFLINE_SURAH_COUNT} surah dibundel, plus koleksi pribadi di <code>localStorage</code> dengan kunci
-              berversi.
+              {OFFLINE_SURAH_COUNT} surah dibundel, plus koleksi pribadi di <code>localStorage</code> dengan
+              kunci berversi.
             </p>
             <button
               type="button"
@@ -350,7 +369,10 @@ export function SettingsPage() {
               { keys: "Esc", action: "Tutup dialog atau panel" },
               { keys: "Tab", action: "Berpindah antarkontrol" },
             ].map((item) => (
-              <div key={item.keys} className="flex items-center justify-between gap-3 border-b border-line/60 pb-2 last:border-0 last:pb-0">
+              <div
+                key={item.keys}
+                className="flex items-center justify-between gap-3 border-b border-line/60 pb-2 last:border-0 last:pb-0"
+              >
                 <span className="text-[11px] text-muted">{item.action}</span>
                 <kbd className="rounded border border-line bg-canvas px-1.5 py-0.5 font-mono text-[9.5px] text-ink">
                   {item.keys}
@@ -367,8 +389,8 @@ export function SettingsPage() {
               <h2 className="font-serif text-[18px] font-semibold text-ink">Tentang aplikasi</h2>
             </div>
             <p className="mt-2 text-[11.5px] leading-relaxed text-muted">
-              Bayan adalah fondasi remake aplikasi Al-Qur'an & Terjemahan Khusus dari APK Android lama. Arsitektur
-              modular memudahkan penggantian korpus, penambahan sinkronisasi, dan pengembangan lanjutan.
+              TAMSR adalah remake web Terjemahan Alquran Menurut Sunnah Rasul. Korpus saat ini masih contoh
+              pengembangan; sumber finalnya database APK legacy setelah pembersihan dan verifikasi.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -384,7 +406,7 @@ export function SettingsPage() {
               onClick={() => navigate("/terjemahan")}
               className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-3 text-[10.5px] font-semibold text-ink hover:border-gold/50"
             >
-              Terjemahan Khusus
+              Terjemahan TAMSR
             </button>
           </div>
         </section>

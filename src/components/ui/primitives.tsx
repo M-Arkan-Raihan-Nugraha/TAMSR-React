@@ -6,8 +6,7 @@ type ButtonVariant = "primary" | "secondary" | "ghost" | "gold" | "outline" | "d
 type ButtonSize = "sm" | "md" | "lg";
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary:
-    "bg-brand text-brand-ink hover:opacity-90 shadow-[0_8px_20px_-10px_rgba(12,59,51,0.55)]",
+  primary: "bg-brand text-brand-ink hover:opacity-90 shadow-[0_8px_20px_-10px_rgba(12,59,51,0.55)]",
   secondary: "bg-sunken text-ink hover:bg-line/70",
   ghost: "text-muted hover:bg-sunken hover:text-ink",
   gold: "bg-gold text-white hover:opacity-90",
@@ -115,12 +114,12 @@ export function SectionHeading({
     <div className={cn("flex flex-wrap items-end justify-between gap-4", className)}>
       <div>
         {eyebrow ? (
-          <div className="mb-1.5 text-[10.5px] font-bold uppercase tracking-[0.2em] text-gold">
-            {eyebrow}
-          </div>
+          <div className="mb-1.5 text-[10.5px] font-bold uppercase tracking-[0.2em] text-gold">{eyebrow}</div>
         ) : null}
         <h2 className="font-serif text-[22px] font-semibold tracking-tight text-ink sm:text-2xl">{title}</h2>
-        {description ? <p className="mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-muted">{description}</p> : null}
+        {description ? (
+          <p className="mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-muted">{description}</p>
+        ) : null}
       </div>
       {action}
     </div>
@@ -234,9 +233,19 @@ export function ProgressRing({
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (Math.min(100, Math.max(0, value)) / 100) * circumference;
   return (
-    <div className={cn("relative inline-flex items-center justify-center", className)} style={{ width: size, height: size }}>
+    <div
+      className={cn("relative inline-flex items-center justify-center", className)}
+      style={{ width: size, height: size }}
+    >
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--c-line)" strokeWidth={stroke} />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={radius}
+          fill="none"
+          stroke="var(--c-line)"
+          strokeWidth={stroke}
+        />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -270,7 +279,9 @@ export function Toggle({
     <div className="flex items-start justify-between gap-4">
       <div>
         <div className="text-[13px] font-semibold text-ink">{label}</div>
-        {description ? <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted">{description}</p> : null}
+        {description ? (
+          <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted">{description}</p>
+        ) : null}
       </div>
       <button
         type="button"

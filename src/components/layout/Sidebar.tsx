@@ -31,7 +31,7 @@ const GROUPS: Array<{ title: string; items: NavItem[] }> = [
     items: [
       { label: "Beranda", path: "/", icon: LayoutDashboard, match: ["home"] },
       { label: "Al-Qur'an", path: "/surah", icon: BookOpen, match: ["surah", "reader"] },
-      { label: "Terjemahan Khusus", path: "/terjemahan", icon: Languages, match: ["translation"] },
+      { label: "Terjemahan TAMSR", path: "/terjemahan", icon: Languages, match: ["translation"] },
     ],
   },
   {
@@ -45,7 +45,7 @@ const GROUPS: Array<{ title: string; items: NavItem[] }> = [
     title: "Lainnya",
     items: [
       { label: "Pengaturan", path: "/pengaturan", icon: Settings, match: ["settings"] },
-      { label: "Tentang Bayan", path: "/tentang", icon: Info, match: ["about"] },
+      { label: "Tentang TAMSR", path: "/tentang", icon: Info, match: ["about"] },
     ],
   },
 ];
@@ -72,7 +72,7 @@ export function Sidebar({ route }: { route: Route }) {
           type="button"
           onClick={() => navigate("/")}
           className="relative rounded-lg focus-visible:outline-gold"
-          aria-label="Bayan, kembali ke beranda"
+          aria-label="TAMSR, kembali ke beranda"
         >
           <Wordmark tone="light" />
         </button>
@@ -112,12 +112,18 @@ export function Sidebar({ route }: { route: Route }) {
                     )}
                   >
                     {active ? (
-                      <span className="absolute inset-y-2 left-0 w-[2.5px] rounded-r-full bg-gold" aria-hidden="true" />
+                      <span
+                        className="absolute inset-y-2 left-0 w-[2.5px] rounded-r-full bg-gold"
+                        aria-hidden="true"
+                      />
                     ) : null}
                     <Icon
                       size={16.5}
                       strokeWidth={active ? 2 : 1.7}
-                      className={cn("shrink-0", active ? "text-[#E9CB99]" : "text-sidebar-muted group-hover:text-white")}
+                      className={cn(
+                        "shrink-0",
+                        active ? "text-[#E9CB99]" : "text-sidebar-muted group-hover:text-white"
+                      )}
                     />
                     <span className="flex-1">{item.label}</span>
                     {badge > 0 ? (
@@ -183,7 +189,7 @@ export function Sidebar({ route }: { route: Route }) {
           ) : null}
         </div>
         <div className="mt-4 flex items-center justify-between px-1 text-[9.5px] text-sidebar-muted/70">
-          <span>Terjemahan Khusus · Bayan</span>
+          <span>Korpus contoh · belum final</span>
           <span className="font-mono">1447 H</span>
         </div>
       </div>

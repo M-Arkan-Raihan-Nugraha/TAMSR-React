@@ -1,4 +1,4 @@
-/** Core domain types for the Bayan Qur'an reader. */
+/** Core domain types for the TAMSR Qur'an reader. */
 
 export type ThemeMode = "light" | "sepia" | "dark";
 export type Revelation = "Makkiyah" | "Madaniyah";
@@ -86,15 +86,7 @@ export interface PersistedState {
 }
 
 export type PageName =
-  | "home"
-  | "surah"
-  | "reader"
-  | "bookmark"
-  | "notes"
-  | "translation"
-  | "settings"
-  | "about"
-  | "notfound";
+  "home" | "surah" | "reader" | "bookmark" | "notes" | "translation" | "settings" | "about" | "notfound";
 
 export interface Route {
   page: PageName;

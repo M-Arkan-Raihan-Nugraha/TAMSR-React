@@ -52,8 +52,8 @@ export function QuranIndexPage() {
               Al-Qur'an
             </h1>
             <p className="mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-muted">
-              114 surah dengan Terjemahan Khusus edisi Bayan. Teks Arab berharakat, nyaman dibaca di layar
-              kecil maupun lebar.
+              Metadata 114 surah tersedia. Teks yang dibundel saat ini masih korpus contoh pengembangan dan
+              belum merupakan terjemahan TAMSR final.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -98,7 +98,10 @@ export function QuranIndexPage() {
       <div className="sticky top-[64px] z-20 -mx-4 border-y border-line bg-canvas/95 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:top-[72px] lg:mx-0 lg:rounded-xl lg:border lg:px-4">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
           <div className="relative flex-1">
-            <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-faint" />
+            <Search
+              size={15}
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-faint"
+            />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -126,9 +129,7 @@ export function QuranIndexPage() {
                 aria-pressed={filter === item.id}
                 className={cn(
                   "shrink-0 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-colors",
-                  filter === item.id
-                    ? "bg-brand text-brand-ink"
-                    : "text-muted hover:bg-sunken hover:text-ink"
+                  filter === item.id ? "bg-brand text-brand-ink" : "text-muted hover:bg-sunken hover:text-ink"
                 )}
               >
                 {item.label}
@@ -159,18 +160,17 @@ export function QuranIndexPage() {
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-sunken/40 px-4 py-3 text-[10.5px] text-muted">
         <span>
-          Metadata 114 surah tersimpan penuh. Teks {OFFLINE_SURAH_COUNT} surah saat ini dibundel untuk mode
-          offline.
+          Metadata 114 surah tersimpan penuh. Korpus contoh {OFFLINE_SURAH_COUNT} surah dibundel untuk
+          pengembangan; beta TAMSR menunggu surah legacy yang lengkap dan terverifikasi.
         </span>
         <button
           type="button"
           onClick={() => navigate("/terjemahan")}
           className="font-semibold text-brand hover:opacity-75"
         >
-          Tentang edisi terjemahan →
+          Status terjemahan TAMSR →
         </button>
       </div>
-
     </div>
   );
 }

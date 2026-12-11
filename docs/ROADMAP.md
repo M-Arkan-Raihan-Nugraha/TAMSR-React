@@ -1,0 +1,412 @@
+# Roadmap Perbaikan TAMSR
+
+Dokumen ini adalah rencana perbaikan TAMSR dari kondisi fondasi/prototipe saat ini menjadi MVP yang sesuai PRD, aman diuji pengguna usia 40 tahun ke atas dan lansia, lalu siap dirilis publik.
+
+## 1. Kondisi awal
+
+Berdasarkan pemeriksaan repository pada 11 Desember 2026:
+
+- Aplikasi sudah memiliki reader, daftar 114 surah, tiga tema, pengaturan huruf, bookmark, catatan, progres, pencarian lokal, ekspor/impor, dan fondasi PWA.
+- Korpus baru mencakup 18 surah dan 146 ayat; sebagian surah panjang hanya berisi potongan awal.
+- Fitur murottal dan Text-to-Speech (TTS) terjemahan yang menjadi inti PRD belum diimplementasikan.
+- Nama produk belum konsisten: PRD/repository memakai **TAMSR**, sedangkan aplikasi memakai **Bayan**.
+- Aksesibilitas lansia belum memenuhi target PRD, terutama ukuran tombol, ukuran teks antarmuka, dan kontras.
+- Build dan type-check berhasil, tetapi belum ada automated test, lint, CI, dan quality gate.
+- Arsitektur single-file dan pemuatan seluruh korpus di awal belum siap untuk 6.236 ayat.
+
+## 2. Tujuan roadmap
+
+Roadmap ini mengejar empat hasil:
+
+1. **Benar secara isi** — teks Arab dan terjemahan lengkap, bersumber jelas, terverifikasi, dan memiliki izin penggunaan.
+2. **Sesuai target pengguna** — mudah dibaca, disentuh, didengar, dan dilanjutkan oleh pengguna 40+ dan lansia.
+3. **Lengkap sebagai MVP** — membaca, murottal, TTS, bookmark, lanjut baca, dan offline bekerja sebagai satu pengalaman.
+4. **Aman dikembangkan** — perubahan berikutnya dilindungi test, CI, validasi data, dan proses rilis yang jelas.
+
+## 3. Prinsip pengerjaan
+
+- Keputusan produk dan data diselesaikan sebelum fitur besar dibangun.
+- Aksesibilitas bukan tahap poles di akhir; ia menjadi syarat penerimaan setiap fitur.
+- Korpus Al-Qur’an diperlakukan sebagai data terverifikasi, bukan sekadar file teks di repository.
+- Audio murottal dan TTS dikoordinasikan oleh satu pengelola audio agar tidak pernah berbunyi bersamaan.
+- Fitur tambahan tidak boleh mengalahkan tugas inti: membuka surah, membaca, mendengar, dan melanjutkan bacaan.
+- Setiap fase harus menghasilkan sesuatu yang dapat diuji, bukan hanya perubahan internal.
+
+## 4. Ringkasan fase
+
+| Fase | Fokus | Estimasi kerja fokus | Hasil utama |
+|---|---|---:|---|
+| 0 | Keputusan produk dan data | 1–3 hari | Nama, sumber korpus, sumber audio, dan lisensi jelas |
+| 1 | Stabilisasi repository dan quality gate | 2–4 hari | Test, lint, type-check, CI, dan validasi dasar |
+| 2 | Aksesibilitas lansia | 3–5 hari | Tombol, teks, kontras, fokus, dan navigasi sesuai PRD |
+| 3 | Pipeline korpus lengkap | 4–7 hari engineering | 114 surah/6.236 ayat terstruktur dan tervalidasi |
+| 4 | Audio MVP | 5–10 hari | Murottal dan TTS terkoordinasi |
+| 5 | Performa, PWA, dan offline | 3–5 hari | Data per surah, cache berversi, font lokal, update aman |
+| 6 | Reader dan pencarian skala penuh | 3–5 hari | Reader ringan dan pencarian relevan untuk korpus lengkap |
+| 7 | Beta pengguna dan rilis | 1–2 minggu | Uji lansia, perbaikan, dan gerbang rilis publik |
+
+Estimasi di atas adalah waktu kerja fokus untuk satu pengembang. Waktu kalender dapat lebih panjang, terutama bila izin korpus, peninjauan ahli, atau sumber audio belum tersedia. Target realistis menuju beta adalah **4–7 minggu**, dengan catatan keputusan Fase 0 tidak berlarut-larut.
+
+---
+
+## Fase 0 — Keputusan produk dan data
+
+**Tujuan:** menghilangkan ketidakpastian yang dapat membuat pekerjaan berikutnya harus diulang.
+
+### Tugas
+
+- [ ] Putuskan nama produk akhir: TAMSR, Bayan, atau kombinasi yang jelas.
+- [ ] Putuskan nama edisi terjemahan dan cara menuliskannya di aplikasi.
+- [ ] Tentukan sumber resmi teks Arab dan standar mushaf yang dipakai.
+- [ ] Tentukan sumber terjemahan TAMSR yang sebenarnya; bedakan teks migrasi APK lama dari teks contoh.
+- [ ] Tentukan peninjau ahli dan proses persetujuan koreksi terjemahan.
+- [ ] Tentukan sumber murottal, qari awal, format audio, dan izin distribusinya.
+- [ ] Putuskan apakah audio di-streaming, diunduh per surah, atau dibundel sebagian.
+- [ ] Tentukan lisensi kode, teks, font, gambar, ikon, dan APK lama.
+- [ ] Putuskan nasib `docs/main.apk`: tetap di repository, pindah ke GitHub Release, atau dikeluarkan dari repository publik.
+- [ ] Catat semua keputusan di `docs/DECISIONS.md`.
+
+### Kriteria selesai
+
+- Tidak ada lagi dua nama produk yang dipakai tanpa penjelasan.
+- Sumber korpus dan audio memiliki pemilik, lisensi, dan jalur perolehan yang jelas.
+- Ada penanggung jawab verifikasi isi.
+- Keputusan yang belum final memiliki pemilik dan tenggat, bukan dibiarkan menggantung.
+
+### Gerbang
+
+Fase 3 dan 4 tidak dimulai sebelum sumber korpus dan audio cukup jelas. Fase 1 dan 2 dapat berjalan paralel.
+
+---
+
+## Fase 1 — Stabilisasi repository dan quality gate
+
+**Tujuan:** membuat perubahan berikutnya aman dan mudah diperiksa.
+
+### Tugas repository
+
+- [x] Lengkapi `.gitignore`: `node_modules/`, `dist/`, `.env*`, log, cache, dan file editor/sistem operasi.
+- [x] Ganti nama package dari `react-vite-tailwind` menjadi nama project yang benar.
+- [x] Tetapkan versi aplikasi awal, misalnya `0.1.0`.
+- [x] Tambahkan pin versi Node.js melalui `engines` dan/atau `.nvmrc`.
+- [x] Tambahkan `LICENSE` sesuai keputusan Fase 0.
+- [x] Tambahkan panduan kontribusi dan cara melaporkan kesalahan teks/terjemahan.
+- [x] Perbarui README agar klaim fitur sesuai kondisi sebenarnya.
+
+### Tugas quality gate
+
+- [x] Tambahkan script `typecheck`.
+- [x] Ubah build agar gagal bila type-check gagal.
+- [x] Tambahkan lint dan format check.
+- [x] Tambahkan unit test untuk routing, pencarian, penyimpanan, impor backup, progres, dan normalisasi Arab/Latin.
+- [x] Tambahkan validasi data korpus: jumlah surah, jumlah ayat, urutan ayat, duplikasi, penanda catatan kaki, dan metadata.
+- [x] Tambahkan CI GitHub untuk install bersih, lint, type-check, test, validasi data, dan build.
+- [x] Tambahkan pemeriksaan ukuran bundle agar regresi performa terlihat.
+
+### Perbaikan bug awal
+
+- [x] Perketat validasi impor backup, termasuk batas ukuran file dan bentuk bookmark/catatan.
+- [x] Tampilkan pesan kepada pengguna bila penyimpanan lokal gagal.
+- [x] Perbaiki progres surah agar memakai total ayat surah, bukan hanya ayat yang tersedia.
+- [x] Jangan mengubah posisi terakhir baca hanya karena halaman surah dibuka.
+- [x] Validasi parameter surah dan ayat dari URL secara ketat.
+
+### Kriteria selesai
+
+- Pull request tidak dapat lolos bila lint, type-check, test, validasi data, atau build gagal.
+- File backup yang rusak tidak dapat merusak state aplikasi.
+- README tidak lagi memberi kesan korpus sudah lengkap bila belum lengkap.
+
+### Status pengerjaan
+
+Fase 1 selesai di salinan lokal pada 11 Desember 2026: branding UI diganti
+menjadi TAMSR dengan migrasi storage lama yang aman, korpus yang dibundel
+dilabeli jujur sebagai contoh pengembangan, quality gate lokal lulus, dan
+workflow CI tersedia di `.github/workflows/ci.yml`.
+
+Yang belum dapat diverifikasi dari salinan lokal adalah hasil CI di GitHub dan
+branch protection yang mewajibkan CI pada pull request. Keduanya baru dapat
+dipastikan setelah perubahan di-push ke GitHub; sampai saat itu, kriteria
+"pull request tidak dapat lolos" belum boleh diklaim sudah berlaku di GitHub.
+
+---
+
+## Fase 2 — Aksesibilitas untuk pengguna 40+ dan lansia
+
+**Tujuan:** memenuhi janji utama PRD sebelum menambah kompleksitas.
+
+### Tugas
+
+- [ ] Naikkan target sentuh tombol utama menjadi minimal 48×48 px; tombol audio dan lanjut baca diarahkan ke 56 px.
+- [ ] Perbesar kontrol ukuran huruf Arab dan terjemahan.
+- [ ] Naikkan ukuran teks antarmuka penting; hindari teks fungsional 9–11 px.
+- [ ] Perbaiki kontras warna `faint`, `muted`, dan `gold` hingga memenuhi WCAG AA untuk teks normal.
+- [ ] Buat aksi ayat selalu mudah ditemukan; jangan hanya muncul saat hover.
+- [ ] Beri label teks pada aksi penting, bukan hanya ikon.
+- [ ] Tambahkan focus trap, pengembalian fokus, dan label dialog yang benar pada modal/drawer/pencarian.
+- [ ] Pastikan seluruh tugas inti dapat dilakukan dengan keyboard.
+- [ ] Periksa tampilan pada zoom browser 200% dan ukuran huruf sistem besar.
+- [ ] Sederhanakan bahasa antarmuka; hindari istilah teknis seperti PWA, offline, fokus, dan sinkronisasi tanpa penjelasan.
+- [ ] Evaluasi apakah streak dan target harian perlu ditampilkan menonjol kepada lansia atau dipindah menjadi fitur sekunder.
+- [ ] Tambahkan mode tampilan sederhana bila pengujian menunjukkan antarmuka sekarang terlalu ramai.
+
+### Kriteria selesai
+
+- Pengguna dapat membuka surah, memperbesar huruf, dan kembali ke bacaan terakhir tanpa tombol kecil atau hover.
+- Tidak ada teks fungsional penting yang gagal kontras AA.
+- Tugas inti dapat diselesaikan dengan sentuhan, keyboard, dan zoom 200%.
+- Pengujian manual dilakukan pada layar ponsel kecil, tablet, dan desktop.
+
+---
+
+## Fase 3 — Pipeline korpus lengkap dan terverifikasi
+
+**Tujuan:** mengganti korpus contoh menjadi data Al-Qur’an dan terjemahan TAMSR yang lengkap serta dapat diaudit.
+
+### Model data
+
+Setiap ayat minimal memiliki:
+
+- nomor surah dan ayat;
+- teks Arab;
+- terjemahan TAMSR;
+- catatan kaki bila ada;
+- sumber teks Arab;
+- sumber terjemahan;
+- versi korpus;
+- status verifikasi;
+- checksum atau hash isi.
+
+### Tugas
+
+- [ ] Buat format data korpus yang terpisah dari komponen UI.
+- [ ] Buat script impor/konversi dari sumber resmi ke format aplikasi.
+- [ ] Impor metadata 114 surah dan 6.236 ayat.
+- [ ] Cocokkan jumlah ayat setiap surah dengan metadata.
+- [ ] Validasi tidak ada ayat hilang, ganda, kosong, atau di luar urutan.
+- [ ] Validasi setiap penanda catatan kaki memiliki catatan yang sesuai.
+- [ ] Pisahkan statistik turunan dari data manual agar tidak mudah tidak sinkron.
+- [ ] Turunkan daftar surah tersedia dari data nyata, bukan daftar manual terpisah.
+- [ ] Buat laporan perbedaan bila korpus diperbarui.
+- [ ] Buat proses koreksi: laporan pengguna, peninjauan ahli, perubahan versi, dan catatan rilis.
+- [ ] Tampilkan sumber, versi edisi, dan status verifikasi di halaman tentang/terjemahan.
+
+### Kriteria selesai
+
+- 114 surah dan 6.236 ayat tersedia.
+- Seluruh validasi korpus lolos di CI.
+- Setiap perubahan teks dapat ditelusuri ke sumber dan versi korpus.
+- Aplikasi tidak lagi menyebut korpus contoh sebagai edisi final.
+
+### Catatan risiko
+
+Pekerjaan engineering fase ini relatif jelas, tetapi perolehan teks resmi, izin, dan peninjauan ahli dapat menjadi jalur kritis terpanjang.
+
+---
+
+## Fase 4 — Audio MVP: murottal dan TTS
+
+**Tujuan:** memenuhi fitur inti PRD dan kriteria maksimal tiga ketukan.
+
+### Arsitektur
+
+- [ ] Buat satu `AudioController` sebagai sumber kebenaran status audio.
+- [ ] Definisikan status: berhenti, memuat, memutar, jeda, selesai, dan error.
+- [ ] Pastikan memulai murottal menghentikan TTS.
+- [ ] Pastikan memulai TTS menghentikan murottal.
+- [ ] Tangani pergantian surah/ayat saat audio sedang berjalan.
+- [ ] Tangani audio yang gagal dimuat, jaringan putus, dan browser yang memblokir autoplay.
+
+### Murottal
+
+- [ ] Tambahkan tombol besar **Putar Murottal** di halaman surah.
+- [ ] Tambahkan kontrol bawah yang tetap terlihat: putar, jeda, berhenti, dan nama surah.
+- [ ] Tampilkan status memuat dan pesan error yang mudah dipahami.
+- [ ] Tentukan perilaku offline: streaming saja, unduh per surah, atau cache otomatis.
+- [ ] Simpan posisi audio terakhir bila memungkinkan.
+
+### TTS terjemahan
+
+- [ ] Tambahkan tombol besar **Dengarkan Terjemahan** per ayat dan mulai dari ayat terpilih.
+- [ ] Gunakan Web Speech API dengan bahasa `id-ID`.
+- [ ] Sediakan kecepatan **Pelan** dan **Normal**.
+- [ ] Sediakan putar, jeda/lanjut, dan berhenti.
+- [ ] Sorot ayat yang sedang dibacakan dan gulir secara halus bila diperlukan.
+- [ ] Bersihkan penanda catatan kaki dan simbol yang tidak perlu dibacakan.
+- [ ] Deteksi bila suara Bahasa Indonesia tidak tersedia dan tampilkan penjelasan ramah.
+- [ ] Uji perbedaan perilaku Chrome, Edge, Safari, Android, dan iOS.
+
+### Kriteria selesai
+
+- Pengguna dapat memutar murottal atau TTS maksimal dalam tiga ketukan dari halaman surah.
+- Tidak ada skenario murottal dan TTS berbunyi bersamaan.
+- Error audio tidak membuat aplikasi diam tanpa penjelasan.
+- Kontrol audio memenuhi ukuran sentuh dan label aksesibilitas Fase 2.
+
+---
+
+## Fase 5 — Performa, PWA, dan offline
+
+**Tujuan:** aplikasi tetap ringan setelah korpus lengkap dan audio ditambahkan.
+
+### Tugas performa
+
+- [ ] Hentikan pemuatan seluruh korpus dalam bundle awal.
+- [ ] Muat data per surah atau per kelompok surah sesuai kebutuhan.
+- [ ] Lazy-load halaman yang tidak dibutuhkan di awal.
+- [ ] Evaluasi kembali `vite-plugin-singlefile`; gunakan hanya bila manfaatnya lebih besar daripada biaya bundle besar.
+- [ ] Tetapkan anggaran performa, misalnya JavaScript awal dan data surah pertama.
+- [ ] Optimalkan gambar pola dan ikon; pertimbangkan format yang lebih ringan.
+- [ ] Self-host font Arab dan antarmuka agar tidak bergantung pada Google Fonts.
+
+### Tugas PWA/offline
+
+- [ ] Beri versi cache yang berubah mengikuti versi aplikasi/korpus.
+- [ ] Jangan aktifkan service worker di mode development.
+- [ ] Jangan menelan kegagalan precache tanpa status yang dapat didiagnosis.
+- [ ] Pastikan shell, manifest, ikon, font, dan data surah yang dijanjikan offline benar-benar masuk cache.
+- [ ] Tambahkan pemberitahuan **Versi baru tersedia** dan tombol perbarui.
+- [ ] Uji install, buka ulang, mode pesawat, pembaruan versi, dan penghapusan cache.
+- [ ] Jelaskan kepada pengguna data apa yang tersedia offline dan data apa yang membutuhkan jaringan.
+
+### Kriteria selesai
+
+- Aplikasi dapat dibuka ulang tanpa jaringan setelah kunjungan pertama yang berhasil.
+- Pembaruan aplikasi tidak membuat pengguna terjebak pada versi lama.
+- Korpus lengkap tidak membuat halaman awal memuat seluruh teks Al-Qur’an.
+- Klaim offline sesuai hasil pengujian nyata.
+
+---
+
+## Fase 6 — Reader dan pencarian skala penuh
+
+**Tujuan:** pengalaman membaca dan mencari tetap nyaman pada surah terpanjang dan korpus lengkap.
+
+### Reader
+
+- [ ] Hindari merender ratusan kartu ayat sekaligus tanpa strategi performa.
+- [ ] Ganti ratusan tombol lompat ayat dengan pemilih ayat yang ringkas dan mudah disentuh.
+- [ ] Perbaiki penandaan ayat terbaca untuk ayat yang kartunya lebih tinggi dari layar.
+- [ ] Perbaiki scroll-spy dan pemulihan posisi baca.
+- [ ] Pastikan tautan langsung ke ayat bekerja setelah data dimuat.
+- [ ] Pertahankan posisi baca saat ukuran huruf atau tema berubah.
+
+### Pencarian
+
+- [ ] Dukung query referensi seperti `2:255`, `Al-Baqarah 255`, dan nomor surah.
+- [ ] Tambahkan ranking relevansi, bukan hanya hasil pertama.
+- [ ] Dukung variasi ejaan nama surah dan transliterasi umum.
+- [ ] Perbaiki pencarian Arab tanpa harakat dan dengan variasi huruf.
+- [ ] Tampilkan konteks hasil dan status ketersediaan offline.
+- [ ] Uji performa pencarian pada 6.236 ayat di perangkat kelas bawah.
+
+### Kriteria selesai
+
+- Surah Al-Baqarah lengkap tetap dapat dibuka dan digulir dengan lancar.
+- Pencarian referensi ayat dan kata kunci menghasilkan hasil yang relevan.
+- Posisi terakhir baca dapat dipulihkan secara akurat.
+
+---
+
+## Fase 7 — Beta pengguna, perbaikan, dan rilis
+
+**Tujuan:** membuktikan aplikasi mudah digunakan oleh target pengguna sebenarnya.
+
+### Pengujian pengguna
+
+- [ ] Rekrut minimal 5–10 penguji usia 40+, termasuk lansia dan pengguna dengan penglihatan terbatas.
+- [ ] Beri tugas nyata: buka surah, perbesar huruf, putar murottal, dengarkan TTS, bookmark ayat, tutup aplikasi, lalu lanjutkan bacaan.
+- [ ] Catat keberhasilan tugas, jumlah ketukan, waktu, kesalahan, dan titik kebingungan.
+- [ ] Uji pada ponsel Android kelas bawah, iPhone, tablet, dan desktop.
+- [ ] Uji jaringan lambat, mode pesawat, dan pembaruan PWA.
+
+### Gerbang beta
+
+- [ ] Korpus lengkap dan terverifikasi.
+- [ ] Audio MVP bekerja dan tidak tumpang tindih.
+- [ ] Aksesibilitas dasar lolos pemeriksaan manual.
+- [ ] Tidak ada bug kritis pada reader, audio, penyimpanan, dan offline.
+- [ ] Ada cara mudah melaporkan kesalahan teks atau terjemahan.
+
+### Gerbang rilis publik
+
+- [ ] Lisensi dan atribusi lengkap.
+- [ ] Peninjau ahli menyetujui versi korpus yang dirilis.
+- [ ] Kebijakan privasi tersedia dan sesuai perilaku aplikasi.
+- [ ] CI, test, validasi korpus, dan build rilis lolos.
+- [ ] Ada rencana rollback bila versi baru bermasalah.
+- [ ] README, halaman tentang, manifest, dan materi promosi memakai nama serta klaim yang konsisten.
+
+---
+
+## 5. Sprint pertama yang disarankan
+
+Sprint pertama sebaiknya tidak langsung mengejar korpus lengkap atau audio. Fokusnya adalah keputusan dan fondasi yang membuat pekerjaan berikutnya tidak sia-sia.
+
+1. Putuskan nama TAMSR/Bayan.
+2. Tentukan sumber korpus dan peninjau.
+3. Tentukan sumber murottal dan lisensinya.
+4. Lengkapi `.gitignore` dan identitas package.
+5. Tambahkan `typecheck`, lint, test awal, dan CI.
+6. Tambahkan validasi korpus yang ada saat ini.
+7. Perbaiki validasi impor backup.
+8. Perbaiki progres dan posisi terakhir baca.
+9. Naikkan ukuran tombol dan teks penting.
+10. Perbaiki kontras tema terang dan sepia.
+
+Hasil sprint pertama: repository lebih aman, arah produk jelas, dan aplikasi mulai terasa dirancang untuk target penggunanya.
+
+## 6. Yang sengaja ditunda
+
+Agar MVP tidak melebar, fitur berikut ditunda sampai gerbang beta terpenuhi:
+
+- akun dan sinkronisasi cloud;
+- komunitas dan komentar publik;
+- banyak qari dan panel audio tingkat lanjut;
+- tafsir lengkap;
+- gamifikasi tambahan;
+- panel admin kompleks;
+- aplikasi native terpisah;
+- fitur sosial dan berbagi yang tidak mendukung tugas inti.
+
+## 7. Risiko utama
+
+| Risiko | Dampak | Mitigasi |
+|---|---|---|
+| Izin korpus atau audio tidak jelas | Rilis tertunda atau harus mengganti data | Selesaikan Fase 0 sebelum implementasi besar |
+| Terjemahan belum ditinjau ahli | Kepercayaan pengguna rusak | Status verifikasi, versi korpus, dan proses koreksi |
+| TTS Bahasa Indonesia berbeda antarperangkat | Pengalaman audio tidak konsisten | Deteksi suara, pesan ramah, dan pengujian lintas browser |
+| Korpus lengkap membuat aplikasi berat | Pengguna ponsel lama kesulitan | Data per surah, lazy loading, dan anggaran performa |
+| Antarmuka terlalu kompleks untuk lansia | Fitur inti sulit ditemukan | Uji tugas nyata dan sederhanakan navigasi |
+| Cache PWA basi | Pengguna terjebak versi lama | Cache berversi dan pemberitahuan pembaruan |
+| Data lokal hilang | Bookmark dan catatan pengguna hilang | Ekspor/impor aman, pesan error, dan pengingat backup |
+
+## 8. Definisi selesai untuk MVP
+
+TAMSR dapat disebut MVP bila seluruh pernyataan berikut benar:
+
+- Pengguna dapat membuka 114 surah dan membaca 6.236 ayat beserta terjemahan TAMSR.
+- Teks dan terjemahan berasal dari sumber yang jelas dan telah melalui proses verifikasi.
+- Pengguna dapat memutar murottal per surah.
+- Pengguna dapat mendengarkan TTS terjemahan dengan kontrol pelan/normal.
+- Murottal dan TTS tidak pernah berbunyi bersamaan.
+- Pengguna dapat memperbesar huruf Arab dan terjemahan secara terpisah dengan tombol besar.
+- Bookmark dan posisi terakhir baca tetap tersimpan setelah aplikasi ditutup.
+- Bagian aplikasi yang dijanjikan offline benar-benar bekerja tanpa jaringan.
+- Pengguna lansia dalam pengujian dapat menyelesaikan tugas inti tanpa bantuan berarti.
+- Test, validasi korpus, type-check, lint, dan build lolos melalui CI.
+
+## 9. Keputusan yang perlu dicatat
+
+Gunakan tabel ini atau pindahkan ke `docs/DECISIONS.md` setelah keputusan diambil.
+
+| Keputusan | Pilihan | Penanggung jawab | Tenggat | Status |
+|---|---|---|---|---|
+| Nama produk akhir |  |  |  | Belum diputuskan |
+| Sumber teks Arab |  |  |  | Belum diputuskan |
+| Sumber terjemahan TAMSR |  |  |  | Belum diputuskan |
+| Peninjau ahli |  |  |  | Belum diputuskan |
+| Sumber dan lisensi murottal |  |  |  | Belum diputuskan |
+| Strategi audio offline |  |  |  | Belum diputuskan |
+| Lisensi kode dan aset |  |  |  | Belum diputuskan |
+| Nasib APK lama di repository |  |  |  | Belum diputuskan |

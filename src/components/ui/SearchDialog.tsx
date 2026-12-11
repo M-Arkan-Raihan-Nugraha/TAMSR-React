@@ -4,7 +4,6 @@ import { searchQuran } from "@/services/search";
 import { useOverlayBehaviour } from "@/components/ui/use-overlay";
 import { SURAHS } from "@/data/surahs";
 import { navigate } from "@/hooks/use-hash-route";
-import { getSurahMeta } from "@/data/surahs";
 import { cn } from "@/utils/cn";
 
 const SUGGESTIONS = [
@@ -24,15 +23,15 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
   const results = useMemo(() => searchQuran(query, 9), [query]);
 
   useEffect(() => {
-    if (open) {
-      setQuery("");
-      setActive(0);
-      const timer = window.setTimeout(() => inputRef.current?.focus(), 80);
-      return () => window.clearTimeout(timer);
-    }
+    if (!open) return;
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 80);
+    return () => window.clearTimeout(timer);
   }, [open]);
 
-  useEffect(() => setActive(0), [query]);
+  const updateQuery = (value: string) => {
+    setQuery(value);
+    setActive(0);
+  };
 
   if (!open) return null;
 
@@ -59,9 +58,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
       const hit = results[active];
       if (hit) openHit(hit);
       else if (query.trim()) {
-        const surah = SURAHS.find((item) =>
-          item.name.toLowerCase().includes(query.trim().toLowerCase())
-        );
+        const surah = SURAHS.find((item) => item.name.toLowerCase().includes(query.trim().toLowerCase()));
         if (surah) openSurah(surah.number);
       }
     }
@@ -86,7 +83,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
           <input
             ref={inputRef}
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => updateQuery(event.target.value)}
             placeholder="Cari surah, ayat, atau makna…"
             aria-label="Kata kunci pencarian"
             className="w-full bg-transparent text-[14px] text-ink placeholder:text-faint focus:outline-none"
@@ -94,7 +91,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
           {query ? (
             <button
               type="button"
-              onClick={() => setQuery("")}
+              onClick={() => updateQuery("")}
               aria-label="Bersihkan pencarian"
               className="rounded-md p-1 text-faint hover:text-ink"
             >
@@ -134,8 +131,8 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
             <div className="px-4 py-10 text-center">
               <p className="font-serif text-[15px] font-semibold text-ink">Belum ada hasil untuk “{query}”</p>
               <p className="mx-auto mt-1.5 max-w-sm text-[12px] leading-relaxed text-muted">
-                Coba kata lain, misalnya “sabar”, “fajar”, atau nama surah. Korpus offline saat ini mencakup 18
-                surah.
+                Coba kata lain, misalnya “sabar”, “fajar”, atau nama surah. Korpus offline saat ini mencakup
+                18 surah.
               </p>
             </div>
           ) : (
@@ -160,7 +157,11 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                       hit.kind === "surah" ? "bg-brand text-brand-ink" : "bg-gold-soft text-gold"
                     )}
                   >
-                    {hit.kind === "surah" ? <BookOpen size={14} /> : <span className="font-mono text-[10px] font-bold">{hit.verse}</span>}
+                    {hit.kind === "surah" ? (
+                      <BookOpen size={14} />
+                    ) : (
+                      <span className="font-mono text-[10px] font-bold">{hit.verse}</span>
+                    )}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2">
@@ -193,13 +194,9 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
           <span className="flex items-center gap-1.5">
             <CornerDownLeft size={11} /> buka
           </span>
-          <span className="hidden sm:inline">Terjemahan Khusus · Bayan</span>
+          <span className="hidden sm:inline">Korpus contoh · belum final</span>
         </div>
       </div>
     </div>
   );
-}
-
-export function surahName(number: number): string {
-  return getSurahMeta(number)?.name ?? `Surah ${number}`;
 }

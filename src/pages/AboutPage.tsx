@@ -1,4 +1,15 @@
-import { ArrowRight, BookOpen, CloudOff, Database, Heart, Languages, Lock, Palette, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  CloudOff,
+  Database,
+  Heart,
+  Languages,
+  Lock,
+  Palette,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { LogoMark } from "@/components/ui/Logo";
 import { Badge, OrnamentDivider } from "@/components/ui/primitives";
 import { navigate } from "@/hooks/use-hash-route";
@@ -9,8 +20,8 @@ import { TOTAL_AVAILABLE_VERSES } from "@/data/verses";
 const FEATURES = [
   {
     icon: Languages,
-    title: "Terjemahan Khusus Bayan",
-    body: "Bahasa Indonesia yang komunikatif, catatan kaki bernomor, dan glosarium istilah kunci — warisan edisi khusus APK lama yang dirapikan.",
+    title: "Korpus contoh pengembangan (belum final)",
+    body: "Teks contoh untuk membangun antarmuka. Terjemahan TAMSR final berasal dari database APK legacy setelah dibersihkan dan diverifikasi.",
   },
   {
     icon: Palette,
@@ -20,7 +31,7 @@ const FEATURES = [
   {
     icon: BookOpen,
     title: "Tipografi yang menghormati teks",
-    body: "Teks Arab berharakat dengan dir=\"rtl\" dan lang=\"ar\", ukuran huruf Arab dan terjemahan diatur terpisah.",
+    body: 'Teks Arab berharakat dengan dir="rtl" dan lang="ar", ukuran huruf Arab dan terjemahan diatur terpisah.',
   },
   {
     icon: Database,
@@ -43,20 +54,23 @@ export function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <header className="relative overflow-hidden rounded-2xl border border-line bg-surface p-6 sm:p-8">
-        <div className="pattern-arabesque absolute inset-0 opacity-[0.22] dark:opacity-10" aria-hidden="true" />
+        <div
+          className="pattern-arabesque absolute inset-0 opacity-[0.22] dark:opacity-10"
+          aria-hidden="true"
+        />
         <div className="relative flex flex-col items-start gap-5 sm:flex-row sm:items-center">
           <LogoMark size={76} className="text-sidebar shadow-lg" />
           <div className="flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge tone="gold">Edisi {TRANSLATION_EDITION.edition}</Badge>
+              <Badge tone="gold">{TRANSLATION_EDITION.edition}</Badge>
               <Badge tone="outline">v{TRANSLATION_EDITION.version}</Badge>
             </div>
             <h1 className="mt-2 font-serif text-[28px] font-semibold leading-tight tracking-tight text-ink sm:text-[32px]">
-              Bayan — ruang baca yang tenang.
+              TAMSR — ruang baca yang tenang.
             </h1>
             <p className="mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-muted">
-              Fondasi remake aplikasi Al-Qur'an dan Terjemahan Khusus dari APK Android lama, dibangun ulang dengan
-              React, TypeScript, dan Tailwind CSS.
+              Remake web TAMSR (Terjemahan Alquran Menurut Sunnah Rasul) untuk pembaca 40+ dan lansia,
+              dibangun dengan React, TypeScript, dan Tailwind CSS.
             </p>
           </div>
         </div>
@@ -96,16 +110,18 @@ export function AboutPage() {
           <h2 className="font-serif text-[19px] font-semibold text-ink">Catatan migrasi dari APK lama</h2>
         </div>
         <p className="mt-2 text-[12px] leading-relaxed text-muted">
-          Aplikasi lama membawa terjemahan versi rumah dan pola baca yang khas. Remake ini tidak menyalin tampilan
-          mentah-mentah; isi terjemahan dipindahkan ke modul data, sedangkan pengalaman membaca dirancang ulang
-          dengan aksesibilitas, mode gelap, progres baca, dan pencarian yang lebih baik.
+          Database di dalam APK lama adalah sumber legacy utama TAMSR. Database itu masih harus dibersihkan,
+          dilengkapi dari sumber yang sah, dan diverifikasi. Teks contoh pada aplikasi ini tidak menggantikan
+          proses tersebut dan tidak boleh disebut terjemahan TAMSR final.
         </p>
         <OrnamentDivider className="my-4" />
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-gold">Yang dipertahankan</h3>
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-gold">
+              Yang dipertahankan
+            </h3>
             <ul className="mt-2 space-y-1.5 text-[11px] leading-relaxed text-muted">
-              <li>• Karakter terjemahan khusus yang komunikatif</li>
+              <li>• Karakter terjemahan TAMSR dari sumber legacy</li>
               <li>• Keterikatan pada mushaf standar Indonesia</li>
               <li>• Akses cepat ke surah dan ayat favorit</li>
             </ul>
@@ -128,8 +144,8 @@ export function AboutPage() {
             <h2 className="text-[12.5px] font-semibold text-ink">Privasi</h2>
           </div>
           <p className="mt-2 text-[11px] leading-relaxed text-muted">
-            Semua data bacaan disimpan dengan kunci <code>bayan-quran-state-v1</code> pada localStorage perangkat
-            ini. Tidak ada pengiriman ke server. Menghapus data situs juga menghapus koleksi Bayan.
+            Semua data bacaan disimpan dengan kunci <code>tamsr-quran-state-v1</code> pada localStorage
+            perangkat ini. Tidak ada pengiriman ke server. Menghapus data situs juga menghapus koleksi TAMSR.
           </p>
         </div>
         <div className="rounded-xl border border-line bg-surface p-5">
@@ -138,8 +154,8 @@ export function AboutPage() {
             <h2 className="text-[12.5px] font-semibold text-ink">Sumber & verifikasi</h2>
           </div>
           <p className="mt-2 text-[11px] leading-relaxed text-muted">
-            Kerangka data menyediakan tempat bagi mushaf rujukan dan tim verifikasi. Terjemahan contoh pada fondasi
-            ini perlu diperiksa ulang oleh ahli sebelum dipublikasikan secara luas.
+            Teks Arab final dicocokkan dengan mushaf standar Indonesia. Peninjauan terjemahan, footnote, dan
+            pelengkapan korpus menjadi tanggung jawab Kan/keluarga.
           </p>
         </div>
       </section>
@@ -149,7 +165,7 @@ export function AboutPage() {
           Dibuat dengan <Heart size={11} className="text-gold" /> untuk membaca dengan tenang.
         </p>
         <p className="mt-1 text-[9.5px] text-faint">
-          Bayan v{TRANSLATION_EDITION.version} · Fondasi React + TypeScript + Tailwind · 1447 H
+          TAMSR v{TRANSLATION_EDITION.version} · Fondasi React + TypeScript + Tailwind · 1447 H
         </p>
       </footer>
     </div>

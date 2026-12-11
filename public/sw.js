@@ -1,10 +1,16 @@
-/* Bayan — offline shell service worker.
+/* TAMSR — offline shell service worker.
  * The production build is a single file, so caching the shell is enough
  * for the reading experience to work without a network connection.
  */
-const CACHE = "bayan-shell-v1";
-const FONT_CACHE = "bayan-fonts-v1";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-512.png", "./images/arabesque.png"];
+const CACHE = "tamsr-shell-v2";
+const FONT_CACHE = "tamsr-fonts-v2";
+const SHELL = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icons/icon-512.png",
+  "./images/arabesque.png",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -60,7 +66,9 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE).then((cache) => cache.put("./index.html", copy));
           return response;
         })
-        .catch(async () => (await caches.match("./index.html")) || (await caches.match("./")) || Response.error())
+        .catch(
+          async () => (await caches.match("./index.html")) || (await caches.match("./")) || Response.error()
+        )
     );
     return;
   }

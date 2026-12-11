@@ -45,7 +45,9 @@ export function Drawer({
               <div className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">{eyebrow}</div>
             ) : null}
             <h2 className="font-serif text-xl font-semibold text-ink">{title}</h2>
-            {description ? <p className="mt-1 text-[11.5px] leading-relaxed text-muted">{description}</p> : null}
+            {description ? (
+              <p className="mt-1 text-[11.5px] leading-relaxed text-muted">{description}</p>
+            ) : null}
           </div>
           <button
             type="button"
@@ -56,7 +58,9 @@ export function Drawer({
             <X size={17} />
           </button>
         </div>
-        <div className="no-scrollbar flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">{children}</div>
+        <div className="no-scrollbar flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
+          {children}
+        </div>
         {footer ? <div className="border-t border-line px-5 py-4 sm:px-6">{footer}</div> : null}
       </aside>
     </div>
@@ -102,7 +106,9 @@ export function Modal({
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="font-serif text-xl font-semibold text-ink">{title}</h2>
-            {description ? <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">{description}</p> : null}
+            {description ? (
+              <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">{description}</p>
+            ) : null}
           </div>
           <button
             type="button"

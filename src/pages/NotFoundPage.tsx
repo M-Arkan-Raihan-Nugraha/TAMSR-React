@@ -8,7 +8,9 @@ export function NotFoundPage() {
         <span className="font-arabic text-[26px] text-gold">؟</span>
       </div>
       <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">Halaman 404</div>
-      <h1 className="mt-2 font-serif text-2xl font-semibold text-ink sm:text-3xl">Jalan ini belum ada dalam mushaf</h1>
+      <h1 className="mt-2 font-serif text-2xl font-semibold text-ink sm:text-3xl">
+        Jalan ini belum ada dalam mushaf
+      </h1>
       <p className="mx-auto mt-2 max-w-sm text-[12.5px] leading-relaxed text-muted">
         Tautan yang kamu buka tidak dikenali. Kembali ke beranda atau lanjutkan menjelajahi daftar surah.
       </p>

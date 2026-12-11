@@ -124,14 +124,16 @@ const SEEDS: SurahSeed[] = [
   [114, "An-Nas", "الناس", "Manusia", 6, "Makkiyah"],
 ];
 
-export const SURAHS: SurahMeta[] = SEEDS.map(([number, name, arabicName, meaning, verseCount, revelation]) => ({
-  number,
-  name,
-  arabicName,
-  meaning,
-  verseCount,
-  revelation,
-}));
+export const SURAHS: SurahMeta[] = SEEDS.map(
+  ([number, name, arabicName, meaning, verseCount, revelation]) => ({
+    number,
+    name,
+    arabicName,
+    meaning,
+    verseCount,
+    revelation,
+  })
+);
 
 const INDEX = new Map<number, SurahMeta>(SURAHS.map((surah) => [surah.number, surah]));
 
@@ -140,7 +142,9 @@ export function getSurahMeta(number: number): SurahMeta | undefined {
 }
 
 /** Surah numbers with locally bundled verse text (works fully offline). */
-export const OFFLINE_SURAH_NUMBERS = [1, 2, 18, 36, 55, 67, 93, 94, 95, 97, 99, 103, 108, 109, 110, 112, 113, 114];
+export const OFFLINE_SURAH_NUMBERS = [
+  1, 2, 18, 36, 55, 67, 93, 94, 95, 97, 99, 103, 108, 109, 110, 112, 113, 114,
+];
 
 export const OFFLINE_SURAH_COUNT = OFFLINE_SURAH_NUMBERS.length;
 

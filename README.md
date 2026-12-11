@@ -1,77 +1,132 @@
-# Bayan — Al-Qur'an & Terjemahan Khusus
+# TAMSR — Terjemahan Alquran Menurut Sunnah Rasul
 
-Fondasi remake aplikasi Al-Qur'an dan **Terjemahan Khusus** dari APK Android lama, dibangun ulang dengan React + TypeScript + Vite + Tailwind CSS 4. Aplikasi berjalan sepenuhnya di perangkat: tanpa akun, tanpa server, dan tetap bisa dibaca tanpa jaringan.
+Remake web aplikasi Al-Qur'an dan terjemahan TAMSR dari APK Android lama,
+dibangun dengan React, TypeScript, Vite, dan Tailwind CSS 4. Target utamanya
+adalah pembaca usia 40 tahun ke atas hingga lansia: huruf besar, kontrol jelas,
+dan posisi baca yang mudah dilanjutkan.
+
+## Status saat ini
+
+Project ini masih berada pada tahap **stabilisasi fondasi (Fase 1)** dan belum
+siap disebut rilis TAMSR lengkap.
+
+- Metadata 114 surah tersedia.
+- Korpus yang dibundel saat ini hanya **contoh pengembangan**: 18 surah,
+  146 ayat, dan 42 catatan kaki. Sebagian surah panjang hanya berisi potongan
+  awal.
+- Teks contoh tersebut **bukan terjemahan TAMSR final** dan tidak boleh
+  dikutip sebagai TAMSR final.
+- Sumber final TAMSR adalah database APK legacy di `docs/main.apk`
+  (`assets/Hery.sqlite`). Database itu masih harus dibersihkan, dilengkapi dari
+  sumber yang sah, dan diverifikasi oleh Kan/keluarga.
+- Beta hanya akan memakai surah yang terjemahannya lengkap dan terverifikasi.
+  Kekosongan tidak diisi terjemahan umum atau buatan AI.
+- Murottal dan TTS terjemahan belum diimplementasikan. Rencana audio memakai
+  AlQuran Cloud / Islamic Network dengan qari Mishary Rashid Alafasy pada fase
+  audio, bukan Fase 1.
+
+Keputusan produk/data tercatat di [`docs/DECISIONS.md`](docs/DECISIONS.md),
+kebutuhan produk di [`docs/PRD.md`](docs/PRD.md), dan rencana pengerjaan di
+[`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Menjalankan
 
+Gunakan Node.js sesuai [`.nvmrc`](.nvmrc) (Node 24). Rentang Node yang
+didukung juga dicatat pada `engines` di `package.json`.
+
 ```bash
-npm install
-npm run dev     # pengembangan
-npm run build   # produksi (dist/index.html, single file)
-npm run preview # uji hasil build
+npm ci
+npm run dev       # pengembangan
+npm run build     # typecheck + build produksi + pemeriksaan bundle
+npm run preview   # uji hasil build
 ```
 
-## Fitur
+Build produksi saat ini berupa satu `dist/index.html` (single file), ditambah
+aset publik seperti manifest, ikon, gambar, dan service worker.
 
-- **Terjemahan Khusus edisi Bayan** — teks Indonesia yang komunikatif, penjelas konteks, catatan kaki bernomor, glosarium istilah kunci, dan perbandingan pilihan kata.
-- **Tiga tema baca** — Terang, Sepia, Gelap (atribut `data-theme` + token warna, termasuk varian `dark:` kustom).
-- **Tipografi Arab** — teks berharakat dengan `dir="rtl"` dan `lang="ar"`; ukuran huruf Arab dan terjemahan dikontrol terpisah, pilihan Amiri / Scheherazade New, dan jarak antarbaris.
-- **Penyimpanan lokal** — last read, bookmark, catatan pribadi, progres ayat, rentetan hari, dan target harian pada `localStorage` dengan kunci `bayan-quran-state-v1`. Tersedia ekspor/impor JSON dan reset.
-- **Offline / PWA** — manifest, ikon, service worker (`public/sw.js`), cache shell + runtime cache webfont, banner mode offline, serta tombol pasang aplikasi.
-- **Pembaca nyaman** — posisi baca mengikuti scroll, lompat ke ayat, panel progres, mode fokus, pencarian lokal (Arab/Latin) dengan `⌘K`, pintasan keyboard, dan penanda catatan kaki.
-- **Responsif & aksesibel** — sidebar desktop, navigasi bawah seluler, tombol berlabel, dukungan fokus keyboard, dan `prefers-reduced-motion`.
+## Quality gate
+
+```bash
+npm run quality
+```
+
+Perintah tersebut menjalankan:
+
+1. `npm run lint` — ESLint;
+2. `npm run format:check` — Prettier;
+3. `npm run typecheck` — TypeScript tanpa emit;
+4. `npm run test` — unit test Vitest;
+5. `npm run validate:data` — validasi metadata dan struktur korpus contoh;
+6. `npm run build` — typecheck, Vite build, dan pemeriksaan ukuran bundle.
+
+Untuk memformat file yang tercakup Prettier:
+
+```bash
+npm run format
+```
+
+CI GitHub Actions menjalankan langkah yang sama setelah `npm ci`.
+
+## Fitur fondasi yang sudah ada
+
+- Daftar metadata 114 surah dan halaman baca untuk korpus contoh yang
+  dibundel.
+- Tiga tema baca: Terang, Sepia, dan Gelap.
+- Ukuran huruf Arab dan terjemahan yang dapat diatur terpisah.
+- Bookmark, catatan pribadi, progres, posisi terakhir baca, target harian, dan
+  pencarian lokal.
+- Ekspor/impor cadangan JSON dengan validasi ketat dan batas ukuran 1 MB.
+- Fondasi PWA/offline untuk shell dan korpus contoh yang dibundel.
+- Migrasi aman data lokal dari kunci lama `bayan-quran-state-v1` ke
+  `tamsr-quran-state-v1`; kunci lama hanya dihapus setelah penulisan baru
+  berhasil.
+
+Fitur tersebut belum berarti korpus atau pengalaman MVP sudah lengkap.
+Aksesibilitas lansia, pipeline korpus final, audio, performa/PWA, dan pencarian
+skala penuh dikerjakan pada fase berikutnya sesuai roadmap.
 
 ## Struktur folder
 
-```
+```text
 src/
-├── types/          Tipe domain (SurahMeta, Verse, PersistedState, ReadingPreferences)
-├── data/           Metadata 114 surah, korpus terjemahan, halaman edisi & glosarium
-├── services/       localStorage, ekspor/impor cadangan, pencarian, registrasi PWA
-├── store/          QuranProvider (useReducer) untuk preferensi & koleksi
-├── hooks/          Routing hash, status online, hotkey, install prompt
-├── components/
-│   ├── layout/     Sidebar, Topbar, BottomNav, AppShell
-│   ├── quran/      SurahCard, VerseCard, ReadingSettings
-│   └── ui/         Logo, primitives, overlays, SearchDialog, Toast
-├── pages/          Home, indeks surah, reader, bookmark, catatan, edisi, pengaturan, tentang
-├── utils/          cn, format tanggal
-├── App.tsx         Routing + provider
-└── index.css       Token tema, tipografi Arab, utilitas
+├── types/          Tipe domain surah, ayat, preferensi, dan state
+├── data/           Metadata 114 surah dan korpus contoh pengembangan
+├── services/       Penyimpanan, backup, progres, pencarian, dan PWA
+├── store/          QuranProvider untuk preferensi dan koleksi lokal
+├── hooks/          Routing hash dan status PWA
+├── components/     Layout, reader, dan komponen UI
+├── pages/          Beranda, indeks surah, reader, bookmark, catatan, dll.
+└── utils/          Utilitas kecil
+
+scripts/            Validasi korpus dan pemeriksaan bundle
+docs/               PRD, roadmap, keputusan, dan APK legacy
+.github/workflows/  CI quality gate
 ```
 
-## Mengisi karakteristik terjemahan khusus
+## Data lokal
 
-Tandai `[isi karakteristik terjemahan/catatan khusus]` dipetakan menjadi:
+Data bacaan disimpan di `localStorage` perangkat dengan kunci
+`tamsr-quran-state-v1`. Tidak ada akun dan tidak ada pengiriman data bacaan ke
+server oleh aplikasi ini.
 
-1. `src/data/translation.ts` → `TRANSLATION_EDITION.characteristics`, `editorialNotes`, `TRANSLATION_PRINCIPLES`, `GLOSSARY`, `TRANSLATION_COMPARISONS`. Semua dirender otomatis di halaman `#/terjemahan`.
-2. `src/data/verses-short.ts` dan `src/data/verses-long.ts` → properti `translation` pada setiap ayat. Catatan kaki ditulis dengan penanda `{1}`, `{2}` di badan terjemahan lalu didefinisikan pada `notes` dengan `marker` yang sama.
-3. `src/data/verses.ts` → titik akses tunggal korpus (`VERSES`). Data bisa diganti dengan hasil impor penuh 6.236 ayat tanpa mengubah UI.
+Impor cadangan menolak berkas yang terlalu besar, JSON rusak, referensi ayat
+di luar rentang, serta bentuk bookmark/catatan yang tidak valid. Cadangan lama
+sebelum penggantian nama produk tetap diterima bila isinya valid.
 
-> Korpus contoh saat ini mencakup **18 surah / 146 ayat / 42 catatan kaki** sebagai fondasi. Sebelum publikasi, verifikasi teks Arab dan terjemahan terhadap mushaf dan edisi resmi.
+## Kontribusi dan laporan kesalahan teks
 
-## Model penyimpanan
+Baca [`CONTRIBUTING.md`](CONTRIBUTING.md). Laporan kesalahan teks/terjemahan
+harus menyertakan referensi surah:ayat, teks yang tampil, usulan koreksi,
+sumber pembanding, dan alasan. Keputusan akhir koreksi isi berada pada
+Kan/keluarga.
 
-```ts
-{
-  version: 1,
-  preferences: { theme, arabicFont, arabicSize, translationSize, lineHeight,
-                 showTranslation, showFootnotes, focusMode, dailyTarget },
-  bookmarks: [{ surah, verse, createdAt }],
-  notes: [{ id, surah, verse, text, createdAt, updatedAt }],
-  lastRead: { surah, verse, updatedAt } | null,
-  dailyLog: { date: "YYYY-MM-DD", verseKeys: ["1:1"] },
-  readVerses: ["1:1", "1:2"],
-  readingDays: ["2026-02-14"]
-}
-```
+## Lisensi
 
-Pembacaan bersifat defensif: data lama atau rusak di-*clamp* dan diisi nilai bawaan. Impor cadangan memakai skema yang sama.
-
-## Catatan offline
-
-Build produksi berupa satu `dist/index.html`. `public/sw.js` menyimpan shell, ikon, pola, dan hasil webfont ke cache agar tampilan Arab tetap tersedia offline. Registrasi memakai path relatif (`sw.js`, scope `./`) supaya aman ketika situs dilayani dari sub-path. Untuk produksi, pastikan HTTPS (atau localhost) agar service worker aktif.
-
-## Lisensi & etika data
-
-Proyek ini adalah fondasi teknis. Teks Al-Qur'an dan terjemahan memiliki hak serta tanggung jawab moral tersendiri; gunakan sumber terverifikasi, cantumkan rujukan, dan libatkan peninjau ahli sebelum rilis publik.
+- **Kode:** MIT atas nama Arkan. Lihat [`LICENSE`](LICENSE).
+  `package.json` memakai `"private": true` hanya untuk mencegah publikasi
+  paket npm yang tidak disengaja; itu tidak mengubah lisensi MIT kode.
+- **Isi TAMSR:** terjemahan, catatan kaki, dan database TAMSR milik
+  Arkan/keluarga/yayasan memakai CC BY 4.0 dengan atribusi kepada Arkan.
+  Lihat [`CONTENT-LICENSE.md`](CONTENT-LICENSE.md).
+- **Aset pihak ketiga:** font, gambar, ikon, audio, dan dependensi mengikuti
+  lisensi pemiliknya masing-masing.

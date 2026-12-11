@@ -40,7 +40,10 @@ export function SurahCard({
         <span className="arabic shrink-0 text-[20px] leading-none text-muted transition-colors group-hover:text-gold">
           {surah.arabicName}
         </span>
-        <ArrowUpRight size={13} className="shrink-0 text-faint transition-transform group-hover:-translate-y-0.5" />
+        <ArrowUpRight
+          size={13}
+          className="shrink-0 text-faint transition-transform group-hover:-translate-y-0.5"
+        />
       </button>
     );
   }
@@ -58,8 +61,12 @@ export function SurahCard({
       <div className="relative flex items-start justify-between">
         <SurahStar number={surah.number} size={40} tone={available ? "brand" : "gold"} />
         <span className="flex items-center gap-1 rounded-full border border-line/80 bg-canvas/80 px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.08em] text-muted">
-          {available ? <BookOpen size={9} className="text-emerald-600 dark:text-emerald-400" /> : <WifiOff size={9} className="text-gold" />}
-          {available ? `${verseTotal} ayat` : "Segera"}
+          {available ? (
+            <BookOpen size={9} className="text-emerald-600 dark:text-emerald-400" />
+          ) : (
+            <WifiOff size={9} className="text-gold" />
+          )}
+          {available ? `${verseTotal}/${surah.verseCount} ayat contoh` : "Belum tersedia"}
         </span>
       </div>
 
@@ -87,7 +94,7 @@ export function SurahCard({
         ) : (
           <span
             className={cn(
-              "flex h-6 w-6 items-center justify-center rounded-full border border-line text-faint transition-all group-hover:border-gold/50 group-hover:text-gold",
+              "flex h-6 w-6 items-center justify-center rounded-full border border-line text-faint transition-all group-hover:border-gold/50 group-hover:text-gold"
             )}
           >
             <ArrowUpRight size={12} />
@@ -106,9 +113,8 @@ export function UnavailableNotice({ surah }: { surah: SurahMeta }) {
       </div>
       <h2 className="font-serif text-xl font-semibold text-ink">{surah.name} belum ada di korpus lokal</h2>
       <p className="mx-auto mt-2 max-w-md text-[12.5px] leading-relaxed text-muted">
-        Metadata surah ini sudah tersedia, tetapi teks ayat dan terjemahan khususnya belum dibundel agar
-        perangkat tetap ringan. Fondasi data siap diisi melalui <code>src/data/verses.ts</code> atau layanan
-        sinkronisasi.
+        Metadata surah ini sudah tersedia, tetapi teksnya belum masuk korpus contoh pengembangan. Beta TAMSR
+        hanya akan menampilkan surah dari database legacy yang terjemahannya lengkap dan terverifikasi.
       </p>
       <p className="mt-3 text-[11px] font-medium text-gold">
         {surah.verseCount} ayat · {surah.revelation} · Juz sesuai mushaf

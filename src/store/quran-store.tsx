@@ -5,6 +5,8 @@ import {
   useEffect,
   useMemo,
   useReducer,
+  useRef,
+  useState,
   type ReactNode,
 } from "react";
 import {
@@ -16,13 +18,8 @@ import {
   saveState,
 } from "@/services/storage";
 import { verseKey } from "@/data/verses";
-import type {
-  Bookmark,
-  PersistedState,
-  PersonalNote,
-  ReadingPreferences,
-  ThemeMode,
-} from "@/types/quran";
+import { calculateSurahProgress } from "@/services/progress";
+import type { Bookmark, PersistedState, PersonalNote, ReadingPreferences, ThemeMode } from "@/types/quran";
 
 type Action =
   | { type: "pref"; key: keyof ReadingPreferences; value: ReadingPreferences[keyof ReadingPreferences] }
@@ -53,10 +50,7 @@ function reducer(state: PersistedState, action: Action): PersistedState {
           ? state.bookmarks.filter(
               (bookmark) => !(bookmark.surah === action.surah && bookmark.verse === action.verse)
             )
-          : [
-              { surah: action.surah, verse: action.verse, createdAt: Date.now() },
-              ...state.bookmarks,
-            ],
+          : [{ surah: action.surah, verse: action.verse, createdAt: Date.now() }, ...state.bookmarks],
       };
     }
 
@@ -69,9 +63,7 @@ function reducer(state: PersistedState, action: Action): PersistedState {
       };
 
     case "save-note": {
-      const existing = state.notes.find(
-        (note) => note.surah === action.surah && note.verse === action.verse
-      );
+      const existing = state.notes.find((note) => note.surah === action.surah && note.verse === action.verse);
       const text = action.text.trim();
       if (!text) {
         return {
@@ -163,7 +155,9 @@ export interface QuranStore {
   resetAll: () => void;
   dailyCount: number;
   streak: number;
-  surahProgress: (surah: number, available: number) => number;
+  surahProgress: (surah: number) => number;
+  storageError: boolean;
+  dismissStorageError: () => void;
 }
 
 const QuranContext = createContext<QuranStore | null>(null);
@@ -186,11 +180,26 @@ function computeStreak(days: string[]): number {
 
 export function QuranProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, undefined, loadState);
+  const [storageError, setStorageError] = useState(false);
+  const storageErrorDismissed = useRef(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => saveState(state), 180);
+    const timer = window.setTimeout(() => {
+      const saved = saveState(state);
+      if (saved) {
+        storageErrorDismissed.current = false;
+        setStorageError(false);
+      } else if (!storageErrorDismissed.current) {
+        setStorageError(true);
+      }
+    }, 180);
     return () => window.clearTimeout(timer);
   }, [state]);
+
+  const dismissStorageError = useCallback(() => {
+    storageErrorDismissed.current = true;
+    setStorageError(false);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -258,17 +267,12 @@ export function QuranProvider({ children }: { children: ReactNode }) {
     dispatch({ type: "reset" });
   }, []);
 
-  const dailyCount =
-    state.dailyLog.date === isoDate() ? state.dailyLog.verseKeys.length : 0;
+  const dailyCount = state.dailyLog.date === isoDate() ? state.dailyLog.verseKeys.length : 0;
 
   const streak = useMemo(() => computeStreak(state.readingDays), [state.readingDays]);
 
   const surahProgress = useCallback(
-    (surah: number, available: number) => {
-      if (available === 0) return 0;
-      const read = state.readVerses.filter((key) => key.startsWith(`${surah}:`)).length;
-      return Math.min(100, Math.round((read / available) * 100));
-    },
+    (surah: number) => calculateSurahProgress(state.readVerses, surah),
     [state.readVerses]
   );
 
@@ -294,6 +298,8 @@ export function QuranProvider({ children }: { children: ReactNode }) {
       dailyCount,
       streak,
       surahProgress,
+      storageError,
+      dismissStorageError,
     }),
     [
       state,
@@ -313,6 +319,8 @@ export function QuranProvider({ children }: { children: ReactNode }) {
       dailyCount,
       streak,
       surahProgress,
+      storageError,
+      dismissStorageError,
     ]
   );
 

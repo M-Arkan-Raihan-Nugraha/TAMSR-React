@@ -29,9 +29,7 @@ function TranslationBody({ text }: { text: string }) {
   const parts = text.split(/(\{\d+\})/g);
   return (
     <p className="text-pretty font-serif leading-[1.85] text-ink/90">
-      {parts.map((part, index) =>
-        /^\{\d+\}$/.test(part) ? null : <span key={index}>{part}</span>
-      )}
+      {parts.map((part, index) => (/^\{\d+\}$/.test(part) ? null : <span key={index}>{part}</span>))}
     </p>
   );
 }
@@ -49,8 +47,7 @@ export function VerseCard({
   showFootnotes: boolean;
   focusMode?: boolean;
 }) {
-  const { preferences, isBookmarked, toggleBookmark, getNote, saveNote, markRead, setLastRead } =
-    useQuran();
+  const { preferences, isBookmarked, toggleBookmark, getNote, saveNote, markRead, setLastRead } = useQuran();
   const { showToast } = useToast();
   const cardRef = useRef<HTMLElement | null>(null);
   const [notesOpen, setNotesOpen] = useState(false);
@@ -91,7 +88,7 @@ export function VerseCard({
   };
 
   const handleCopy = async () => {
-    const payload = `${verse.arabic}\n\n${plainTranslation(verse.translation)}\n\n— ${surahName} ${verse.number} · Terjemahan Khusus Bayan`;
+    const payload = `${verse.arabic}\n\n${plainTranslation(verse.translation)}\n\n— ${surahName} ${verse.number} · korpus contoh pengembangan (belum final)`;
     try {
       await navigator.clipboard.writeText(payload);
       setCopied(true);
@@ -179,7 +176,10 @@ export function VerseCard({
           "arabic-sheet relative rounded-xl px-1 text-ink sm:px-2",
           preferences.arabicFont === "naskh" ? "font-naskh" : "font-arabic"
         )}
-        style={{ fontSize: `${preferences.arabicSize}px`, lineHeight: Math.max(2.05, preferences.lineHeight + 0.2) }}
+        style={{
+          fontSize: `${preferences.arabicSize}px`,
+          lineHeight: Math.max(2.05, preferences.lineHeight + 0.2),
+        }}
       >
         {verse.arabic}{" "}
         <span
@@ -195,7 +195,7 @@ export function VerseCard({
           <div className="mb-2 flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-[0.14em] text-gold">
               <span className="h-1 w-1 rounded-full bg-gold" />
-              Terjemahan Khusus
+              Terjemahan (korpus contoh)
             </span>
             {personal ? (
               <span className="ml-auto inline-flex items-center gap-1 text-[9.5px] text-brand">
@@ -329,7 +329,7 @@ export function VerseCard({
           <span>
             {surahName} · {verse.number}
           </span>
-          <span className="hidden sm:inline">Terjemahan Khusus Bayan</span>
+          <span className="hidden sm:inline">korpus contoh pengembangan (belum final)</span>
         </div>
       )}
     </article>

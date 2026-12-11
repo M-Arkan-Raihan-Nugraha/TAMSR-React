@@ -2,9 +2,7 @@ import { useEffect, useState } from "react";
 import { isStandalone, promptInstall, subscribeInstallability } from "@/services/pwa";
 
 export function useOnlineStatus(): boolean {
-  const [online, setOnline] = useState(() =>
-    typeof navigator === "undefined" ? true : navigator.onLine
-  );
+  const [online, setOnline] = useState(() => (typeof navigator === "undefined" ? true : navigator.onLine));
 
   useEffect(() => {
     const goOnline = () => setOnline(true);

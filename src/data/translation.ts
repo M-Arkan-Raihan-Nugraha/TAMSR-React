@@ -1,30 +1,31 @@
 /**
- * The custom translation edition ("Terjemahan Khusus — Edisi Bayan").
+ * Status terjemahan yang sedang dibundel.
  *
- * The legacy Android APK carried its own house translation. Its characteristics
- * are documented here so the Indonesian wording in `data/verses*.ts` stays
- * consistent and is easy to replace or extend during the remake.
+ * Teks di `data/verses*.ts` adalah korpus contoh pengembangan, bukan
+ * terjemahan TAMSR final. Sumber finalnya adalah database APK legacy setelah
+ * dibersihkan, dilengkapi, dan diverifikasi oleh Kan/keluarga.
  */
 
 export const TRANSLATION_EDITION = {
-  name: "Terjemahan Khusus",
-  edition: "Bayan",
-  version: "1.0.0",
-  provenance: "Migrasi edisi khusus APK Android lama",
-  updated: "Februari 2026",
+  name: "Terjemahan TAMSR",
+  edition: "Korpus contoh belum final",
+  version: "0.1.0",
+  provenance:
+    "Korpus contoh pengembangan; sumber final TAMSR adalah database APK legacy setelah pembersihan dan verifikasi",
+  updated: "Desember 2026",
   tagline:
     "Terjemahan Indonesia yang komunikatif, kontekstual, dan setia pada makna — dirancang untuk pembaca modern tanpa kehilangan nuansa mushaf.",
   notes:
-    "Setiap ayat dapat memiliki catatan kaki bernomor. Catatan bukan tafsir lengkap, melainkan jembatan agar pilihan kata dalam edisi khusus dapat dipahami.",
+    "Setiap ayat dapat memiliki catatan kaki bernomor. Catatan bukan tafsir lengkap, melainkan jembatan agar pilihan kata dalam korpus contoh dapat dipahami.",
   /**
    * ISI KARAKTERISTIK TERJEMAHAN KHUSUS — sesuaikan daftar ini dengan edisi
    * resmi terjemahan lama. Halaman /terjemahan membaca daftar ini secara langsung.
    */
   characteristics: [
-    "Terjemahan rumah dari APK Android lama dimigrasikan ke data modular, bukan ditempel di komponen.",
-    "Teks Arab mengikuti mushaf standar Indonesia; terjemahan Indonesia memakai gaya komunikatif edisi Bayan.",
+    "Korpus contoh saat ini hanya untuk pengembangan antarmuka dan belum boleh disebut terjemahan TAMSR final.",
+    "Teks Arab final akan dicocokkan dengan mushaf standar Indonesia; teks legacy APK disimpan sebagai pembanding.",
     "Pilihan kata yang berpotensi memicu salah paham diberi catatan kaki bernomor.",
-    "Istilah teknis dipertahankan dengan glosarium agar konsisten di seluruh surah.",
+    "Beta hanya akan memakai surah dari database legacy yang terjemahannya lengkap dan terverifikasi.",
     "Setiap ayat dapat memiliki lebih dari satu catatan tanpa mengubah struktur data.",
   ],
   /**
@@ -84,7 +85,7 @@ export const TRANSLATION_PRINCIPLES: TranslationPrinciple[] = [
     number: "05",
     title: "Dua makna, satu kejujuran",
     summary:
-      "Bila sebuah kata memiliki lebih dari satu pembacaan makna, edisi khusus memilih satu untuk badan ayat dan menyebut alternatifnya di catatan.",
+      "Bila sebuah kata memiliki lebih dari satu pembacaan makna, korpus contoh memilih satu untuk badan ayat dan menyebut alternatifnya di catatan.",
     example: "Mālik (Pemilik) / Malik (Raja) pada Al-Fatihah 4",
   },
   {
@@ -121,7 +122,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     term: "Kafir",
     arabic: "كَافِر",
     translation: "menolak iman",
-    body: "Edisi khusus menghindari pemberian cap yang kasar. Konteks ayat menentukan apakah kata ini berarti menolak, menyembunyikan, atau tidak bersyukur.",
+    body: "Korpus contoh menghindari pemberian cap yang kasar. Konteks ayat menentukan apakah kata ini berarti menolak, menyembunyikan, atau tidak bersyukur.",
   },
   {
     term: "Salat",
@@ -178,7 +179,7 @@ export const TRANSLATION_COMPARISONS: TranslationComparison[] = [
     generic: "Maka sesungguhnya bersama kesulitan itu ada kemudahan.",
     khusus: "Sungguh, bersama kesulitan ada kemudahan.",
     reason:
-      "Edisi khusus membuang kata “itu” agar kalimat mengalir dan menegaskan bahwa kemudahan menyertai, bukan sekadar berada di sekitar kesulitan.",
+      "Korpus contoh membuang kata “itu” agar kalimat mengalir dan menegaskan bahwa kemudahan menyertai, bukan sekadar berada di sekitar kesulitan.",
   },
   {
     reference: "Al-Fatihah 5",
@@ -207,8 +208,8 @@ export interface MigrationNote {
 
 export const MIGRATION_NOTES: MigrationNote[] = [
   {
-    title: "Isi terjemahan khusus berada di satu tempat",
-    body: "Seluruh teks edisi Bayan tinggal di src/data/verses-short.ts dan src/data/verses-long.ts. Ganti teks pada properti translation; struktur, catatan kaki, dan penyimpanan tidak perlu disentuh.",
+    title: "Isi korpus contoh berada di satu tempat",
+    body: "Seluruh teks korpus contoh tinggal di src/data/verses-short.ts dan src/data/verses-long.ts. Ganti teks pada properti translation; struktur, catatan kaki, dan penyimpanan tidak perlu disentuh.",
   },
   {
     title: "Catatan kaki terikat pada penanda ayat",
@@ -220,13 +221,13 @@ export const MIGRATION_NOTES: MigrationNote[] = [
   },
   {
     title: "Preferensi pembaca tidak hilang",
-    body: "Tema, ukuran huruf, bookmark, catatan pribadi, dan progres bacaan disimpan dengan versi (bayan-quran-state-v1) sehingga migrasi skema dapat dilakukan dengan aman.",
+    body: "Tema, ukuran huruf, bookmark, catatan pribadi, dan progres bacaan disimpan dengan versi (tamsr-quran-state-v1) sehingga migrasi skema dapat dilakukan dengan aman.",
   },
 ];
 
 export const PROJECT_STRUCTURE = [
   { folder: "src/types", role: "Tipe domain: surah, ayat, preferensi, state" },
-  { folder: "src/data", role: "Metadata 114 surah, korpus terjemahan khusus, glosarium" },
+  { folder: "src/data", role: "Metadata 114 surah, korpus contoh pengembangan, glosarium" },
   { folder: "src/services", role: "localStorage, ekspor-impor data, PWA, pencarian" },
   { folder: "src/store", role: "Provider reaktif + reducer preferensi & koleksi" },
   { folder: "src/hooks", role: "Routing hash, status koneksi, shortcut papan tombol" },

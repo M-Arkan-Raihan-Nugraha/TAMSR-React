@@ -1,4 +1,13 @@
-import { ArrowRight, BookOpen, CheckCircle2, Fingerprint, GitBranch, Languages, Library, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Fingerprint,
+  GitBranch,
+  Languages,
+  Library,
+  Sparkles,
+} from "lucide-react";
 import { Badge, OrnamentDivider, SectionHeading } from "@/components/ui/primitives";
 import {
   GLOSSARY,
@@ -16,14 +25,20 @@ export function TranslationPage() {
   return (
     <div className="space-y-7 lg:space-y-10">
       <header className="relative overflow-hidden rounded-2xl border border-line bg-surface">
-        <div className="pattern-arabesque absolute inset-0 opacity-[0.3] dark:opacity-10" aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-br from-surface via-surface/95 to-gold-soft/30" aria-hidden="true" />
+        <div
+          className="pattern-arabesque absolute inset-0 opacity-[0.3] dark:opacity-10"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-br from-surface via-surface/95 to-gold-soft/30"
+          aria-hidden="true"
+        />
         <div className="relative p-6 sm:p-8 lg:p-10">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone="gold">
               <Sparkles size={10} /> {TRANSLATION_EDITION.name}
             </Badge>
-            <Badge tone="brand">Edisi {TRANSLATION_EDITION.edition}</Badge>
+            <Badge tone="brand">{TRANSLATION_EDITION.edition}</Badge>
             <Badge tone="outline">v{TRANSLATION_EDITION.version}</Badge>
           </div>
           <div className="mt-5 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
@@ -31,7 +46,9 @@ export function TranslationPage() {
               <h1 className="max-w-2xl font-serif text-[30px] font-semibold leading-[1.15] tracking-tight text-ink sm:text-[38px]">
                 Terjemahan yang menemanimu memahami, bukan sekadar membaca.
               </h1>
-              <p className="mt-3 max-w-2xl text-[13px] leading-relaxed text-muted">{TRANSLATION_EDITION.tagline}</p>
+              <p className="mt-3 max-w-2xl text-[13px] leading-relaxed text-muted">
+                {TRANSLATION_EDITION.tagline}
+              </p>
               <div className="mt-5 flex flex-wrap gap-2.5">
                 <button
                   type="button"
@@ -50,10 +67,14 @@ export function TranslationPage() {
               </div>
             </div>
             <div className="text-left md:text-right">
-              <div dir="rtl" lang="ar" className="font-arabic text-[56px] leading-none text-gold sm:text-[72px]">
-                البَيَان
+              <div
+                dir="rtl"
+                lang="ar"
+                className="font-arabic text-[56px] leading-none text-gold sm:text-[72px]"
+              >
+                القرآن
               </div>
-              <p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-faint">al-bayān · penjelasan</p>
+              <p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-faint">Al-Qur'an</p>
             </div>
           </div>
 
@@ -77,7 +98,7 @@ export function TranslationPage() {
         <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
           <div className="flex items-center gap-2">
             <Fingerprint size={15} className="text-gold" />
-            <h2 className="font-serif text-[19px] font-semibold text-ink">Karakteristik edisi khusus</h2>
+            <h2 className="font-serif text-[19px] font-semibold text-ink">Karakteristik dan status korpus</h2>
           </div>
           <p className="mt-2 text-[12px] leading-relaxed text-muted">{TRANSLATION_EDITION.notes}</p>
           <OrnamentDivider className="my-5" />
@@ -91,7 +112,7 @@ export function TranslationPage() {
           </ul>
           <div className="mt-5 rounded-xl border border-line/80 bg-canvas/60 p-3.5">
             <div className="text-[9.5px] font-bold uppercase tracking-[0.16em] text-gold">
-              Catatan editorial khusus
+              Catatan editorial korpus contoh
             </div>
             <dl className="mt-2 grid gap-1.5 sm:grid-cols-2">
               {TRANSLATION_EDITION.editorialNotes.map((note) => (
@@ -102,8 +123,9 @@ export function TranslationPage() {
               ))}
             </dl>
             <p className="mt-2.5 text-[9.5px] leading-relaxed text-faint">
-              Ubah daftar ini di <code className="rounded bg-sunken px-1 font-mono">src/data/translation.ts</code> —
-              halaman akan mengikuti otomatis.
+              Ubah daftar ini di{" "}
+              <code className="rounded bg-sunken px-1 font-mono">src/data/translation.ts</code> — halaman akan
+              mengikuti otomatis.
             </p>
           </div>
         </div>
@@ -111,11 +133,11 @@ export function TranslationPage() {
         <div className="rounded-2xl border border-gold/25 bg-gold-soft/35 p-5 sm:p-6">
           <Badge tone="gold">Asal-usul</Badge>
           <h2 className="mt-3 font-serif text-[19px] font-semibold leading-snug text-ink">
-            Diwarisi dari edisi khusus, dirapikan untuk layar hari ini.
+            Sumber finalnya database legacy, bukan teks contoh ini.
           </h2>
           <p className="mt-2 text-[12px] leading-relaxed text-muted">
-            {TRANSLATION_EDITION.provenance}. Struktur proyek ini memisahkan teks terjemahan dari UI agar
-            edisi lama dapat dibandingkan, dikoreksi, dan diperluas tanpa menyentuh komponen baca.
+            {TRANSLATION_EDITION.provenance}. Kekosongan terjemahan tidak diisi teks umum atau buatan AI; beta
+            hanya memakai surah yang lengkap dan terverifikasi.
           </p>
           <div className="mt-4 space-y-2 rounded-xl border border-gold/20 bg-surface/60 p-3.5">
             <div className="flex items-center justify-between text-[10.5px]">
@@ -132,8 +154,8 @@ export function TranslationPage() {
             </div>
           </div>
           <p className="mt-3 text-[10.5px] leading-relaxed text-muted">
-            Catatan: teks Arab dan terjemahan pada fondasi ini adalah korpus contoh terkurasi. Sebelum
-            dipublikasikan, lakukan verifikasi terhadap mushaf rujukan.
+            Catatan: teks Arab dan terjemahan pada fondasi ini adalah korpus contoh pengembangan. Jangan
+            mengutipnya sebagai terjemahan TAMSR final.
           </p>
         </div>
       </section>
@@ -142,7 +164,7 @@ export function TranslationPage() {
         <SectionHeading
           eyebrow="Pedoman redaksi"
           title="Tujuh prinsip penerjemahan"
-          description="Aturan ini menjaga agar edisi khusus tetap konsisten ketika korpus diperluas ke seluruh 114 surah."
+          description="Prinsip contoh ini bukan pengganti peninjauan Kan/keluarga atas korpus TAMSR final."
         />
         <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {TRANSLATION_PRINCIPLES.map((principle) => (
@@ -168,13 +190,16 @@ export function TranslationPage() {
         <SectionHeading
           eyebrow="Perbandingan"
           title="Satu makna, dua cara mengucapkannya"
-          description="Contoh bagaimana edisi Bayan memilih kata dan menaruh alasan di catatan, bukan di badan ayat."
+          description="Contoh bagaimana korpus contoh memilih kata dan menaruh alasan di catatan, bukan di badan ayat."
         />
         <div className="mt-4 space-y-3">
           {TRANSLATION_COMPARISONS.map((comparison) => {
             const meta = getSurahMeta(comparison.surah);
             return (
-              <article key={comparison.reference} className="overflow-hidden rounded-xl border border-line bg-surface">
+              <article
+                key={comparison.reference}
+                className="overflow-hidden rounded-xl border border-line bg-surface"
+              >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-canvas/50 px-4 py-2.5">
                   <span className="text-[11px] font-semibold text-ink">{comparison.reference}</span>
                   <button
@@ -187,12 +212,16 @@ export function TranslationPage() {
                 </div>
                 <div className="grid gap-0 sm:grid-cols-2">
                   <div className="border-b border-line px-4 py-3.5 sm:border-b-0 sm:border-r">
-                    <div className="text-[9px] font-bold uppercase tracking-[0.14em] text-faint">Terjemahan umum</div>
-                    <p className="mt-1.5 font-serif text-[12px] leading-relaxed text-muted">{comparison.generic}</p>
+                    <div className="text-[9px] font-bold uppercase tracking-[0.14em] text-faint">
+                      Terjemahan umum
+                    </div>
+                    <p className="mt-1.5 font-serif text-[12px] leading-relaxed text-muted">
+                      {comparison.generic}
+                    </p>
                   </div>
                   <div className="bg-gold-soft/20 px-4 py-3.5">
                     <div className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-gold">
-                      <Sparkles size={9} /> Edisi Bayan
+                      <Sparkles size={9} /> Korpus contoh
                     </div>
                     <p className="mt-1.5 font-serif text-[12px] font-medium leading-relaxed text-ink">
                       {comparison.khusus}
@@ -205,7 +234,9 @@ export function TranslationPage() {
                     <span className="font-semibold text-ink">Alasan: </span>
                     {comparison.reason}
                   </span>
-                  {meta ? <span className="ml-auto hidden shrink-0 text-faint sm:inline">{meta.name}</span> : null}
+                  {meta ? (
+                    <span className="ml-auto hidden shrink-0 text-faint sm:inline">{meta.name}</span>
+                  ) : null}
                 </div>
               </article>
             );
@@ -225,7 +256,9 @@ export function TranslationPage() {
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <h3 className="text-[12.5px] font-semibold text-ink">{entry.term}</h3>
-                  <p className="mt-0.5 text-[9.5px] uppercase tracking-[0.1em] text-gold">“{entry.translation}”</p>
+                  <p className="mt-0.5 text-[9.5px] uppercase tracking-[0.1em] text-gold">
+                    “{entry.translation}”
+                  </p>
                 </div>
                 <span dir="rtl" lang="ar" className="font-arabic text-[24px] leading-none text-ink/70">
                   {entry.arabic}
@@ -263,7 +296,9 @@ export function TranslationPage() {
                     {note.marker}
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[11px] font-semibold text-ink group-hover:text-brand">{note.title}</span>
+                    <span className="block text-[11px] font-semibold text-ink group-hover:text-brand">
+                      {note.title}
+                    </span>
                     <span className="mt-0.5 line-clamp-2 block text-[10.5px] leading-relaxed text-muted">
                       {note.body}
                     </span>
@@ -303,7 +338,10 @@ export function TranslationPage() {
         </div>
         <div className="mt-4 grid gap-2 sm:grid-cols-2">
           {PROJECT_STRUCTURE.map((item) => (
-            <div key={item.folder} className="flex items-start gap-2.5 rounded-lg border border-line/70 bg-surface px-3 py-2">
+            <div
+              key={item.folder}
+              className="flex items-start gap-2.5 rounded-lg border border-line/70 bg-surface px-3 py-2"
+            >
               <code className="shrink-0 rounded bg-sunken px-1.5 py-0.5 font-mono text-[9.5px] font-semibold text-brand">
                 {item.folder}
               </code>
@@ -315,8 +353,9 @@ export function TranslationPage() {
           <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-gold">Titik kustomisasi</div>
           <p className="mt-1.5 text-[11px] leading-relaxed text-muted">
             Karakteristik terjemahan yang belum ditetapkan dapat ditambahkan di{" "}
-            <code className="rounded bg-sunken px-1 font-mono text-[10px]">src/data/translation.ts</code> dan pada
-            badan terjemahan di <code className="rounded bg-sunken px-1 font-mono text-[10px]">src/data/verses*.ts</code>.
+            <code className="rounded bg-sunken px-1 font-mono text-[10px]">src/data/translation.ts</code> dan
+            pada badan terjemahan di{" "}
+            <code className="rounded bg-sunken px-1 font-mono text-[10px]">src/data/verses*.ts</code>.
             Prinsip, glosarium, dan contoh perbandingan pada halaman ini akan otomatis mengikuti.
           </p>
         </div>

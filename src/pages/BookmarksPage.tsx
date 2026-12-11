@@ -33,7 +33,9 @@ export function BookmarksPage() {
           <div className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
             <span className="h-px w-6 bg-gold/50" /> Koleksi pribadi
           </div>
-          <h1 className="font-serif text-[28px] font-semibold tracking-tight text-ink sm:text-[32px]">Bookmark</h1>
+          <h1 className="font-serif text-[28px] font-semibold tracking-tight text-ink sm:text-[32px]">
+            Bookmark
+          </h1>
           <p className="mt-1.5 max-w-xl text-[12.5px] leading-relaxed text-muted">
             Ayat-ayat yang kamu simpan untuk kembali dibaca. Semuanya tersimpan lokal di perangkat ini.
           </p>
@@ -56,7 +58,10 @@ export function BookmarksPage() {
 
       {bookmarks.length > 0 ? (
         <div className="relative">
-          <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-faint" />
+          <Search
+            size={15}
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-faint"
+          />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -119,11 +124,17 @@ export function BookmarksPage() {
                         {meta?.name ?? `Surah ${bookmark.surah}`} · Ayat {bookmark.verse}
                       </button>
                       <span className="text-[9.5px] text-faint">{meta?.revelation}</span>
-                      <span className="ml-auto text-[9.5px] text-faint">{relativeTime(bookmark.createdAt)}</span>
+                      <span className="ml-auto text-[9.5px] text-faint">
+                        {relativeTime(bookmark.createdAt)}
+                      </span>
                     </div>
                     {verse ? (
                       <>
-                        <p dir="rtl" lang="ar" className="arabic mt-2 line-clamp-1 text-[21px] leading-[1.9] text-ink">
+                        <p
+                          dir="rtl"
+                          lang="ar"
+                          className="arabic mt-2 line-clamp-1 text-[21px] leading-[1.9] text-ink"
+                        >
                           {verse.arabic}
                         </p>
                         <p className="mt-1.5 line-clamp-2 font-serif text-[12.5px] leading-relaxed text-muted">

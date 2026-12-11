@@ -6,26 +6,27 @@
     <meta name="theme-color" content="#0C3B33" />
     <meta
       name="description"
-      content="Bayan — Al-Qur'an dan Terjemahan Khusus. Ruang baca yang tenang dengan tiga tema, ukuran huruf terpisah, bookmark, catatan, dan akses offline."
+      content="TAMSR — Terjemahan Alquran Menurut Sunnah Rasul. Ruang baca yang tenang dengan tiga tema, ukuran huruf terpisah, bookmark, catatan, dan akses offline."
     />
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Bayan" />
-    <meta name="application-name" content="Bayan" />
-    <meta property="og:title" content="Bayan — Al-Qur'an & Terjemahan Khusus" />
+    <meta name="apple-mobile-web-app-title" content="TAMSR" />
+    <meta name="application-name" content="TAMSR" />
+    <meta property="og:title" content="TAMSR — Terjemahan Alquran Menurut Sunnah Rasul" />
     <meta
       property="og:description"
-      content="Ruang baca Al-Qur'an dan Terjemahan Khusus edisi Bayan. Tiga tema, ukuran huruf terpisah, bookmark, catatan, dan akses offline."
+      content="Ruang baca Al-Qur'an dan korpus contoh pengembangan. Tiga tema, ukuran huruf terpisah, bookmark, catatan, dan akses offline."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="icons/icon-512.png" />
     <link rel="manifest" href="manifest.webmanifest" />
     <script>
       try {
-        var raw = localStorage.getItem("bayan-quran-state-v1");
+        var raw =
+          localStorage.getItem("tamsr-quran-state-v1") || localStorage.getItem("bayan-quran-state-v1");
         if (raw) {
           var saved = JSON.parse(raw);
           var theme = saved && saved.preferences && saved.preferences.theme;
@@ -43,7 +44,7 @@
       href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Scheherazade+New:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <title>Bayan — Al-Qur'an & Terjemahan Khusus</title>
+    <title>TAMSR — Terjemahan Alquran Menurut Sunnah Rasul</title>
   </head>
   <body>
     <div id="root"></div>

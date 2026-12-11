@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { ArrowUp, WifiOff } from "lucide-react";
+import { AlertTriangle, ArrowUp, WifiOff, X } from "lucide-react";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Topbar } from "@/components/layout/Topbar";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { SearchDialog } from "@/components/ui/SearchDialog";
 import { useHotkey, useOnlineStatus, useScrolled } from "@/hooks/use-pwa";
+import { useQuran } from "@/store/quran-store";
 import type { Route } from "@/types/quran";
 import { cn } from "@/utils/cn";
 
@@ -12,6 +13,7 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
   const [searchOpen, setSearchOpen] = useState(false);
   const online = useOnlineStatus();
   const scrolled = useScrolled(700);
+  const { storageError, dismissStorageError } = useQuran();
   const openSearch = useCallback(() => setSearchOpen(true), []);
   const closeSearch = useCallback(() => setSearchOpen(false), []);
 
@@ -37,6 +39,29 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
       <div className="flex min-h-dvh flex-col lg:pl-[266px]">
         <Topbar route={route} onOpenSearch={openSearch} />
 
+        {storageError ? (
+          <div className="border-b border-red-300/60 bg-red-50 px-4 py-2 dark:bg-red-950/40 sm:px-6 lg:px-9">
+            <div
+              role="alert"
+              className="mx-auto flex max-w-[1260px] items-center gap-2 text-[11px] font-medium text-red-900 dark:text-red-100"
+            >
+              <AlertTriangle size={13} className="shrink-0" />
+              <span className="flex-1">
+                Data tidak dapat disimpan di perangkat ini. Bookmark, catatan, dan posisi baca mungkin hilang
+                setelah halaman ditutup. Periksa ruang penyimpanan atau pengaturan browser.
+              </span>
+              <button
+                type="button"
+                onClick={dismissStorageError}
+                aria-label="Tutup peringatan penyimpanan"
+                className="rounded p-1 hover:bg-red-100 dark:hover:bg-red-900/50"
+              >
+                <X size={13} />
+              </button>
+            </div>
+          </div>
+        ) : null}
+
         {!online ? (
           <div className="border-b border-gold/25 bg-gold-soft/70 px-4 py-2 sm:px-6 lg:px-9">
             <div className="mx-auto flex max-w-[1260px] items-center gap-2 text-[11px] font-medium text-ink">
@@ -54,7 +79,7 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
         </main>
 
         <footer className="mx-auto hidden w-full max-w-[1260px] items-center justify-between px-9 pb-8 text-[10.5px] text-faint lg:flex no-print">
-          <span>Bayan · Fondasi remake aplikasi Qur'an & Terjemahan Khusus</span>
+          <span>TAMSR · Terjemahan Alquran Menurut Sunnah Rasul</span>
           <span>Data tersimpan lokal di perangkatmu · 1447 H</span>
         </footer>
       </div>
@@ -72,7 +97,7 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
       </button>
 
       <BottomNav route={route} />
-      <SearchDialog open={searchOpen} onClose={closeSearch} />
+      <SearchDialog key={searchOpen ? "open" : "closed"} open={searchOpen} onClose={closeSearch} />
     </div>
   );
 }

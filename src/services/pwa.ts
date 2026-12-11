@@ -10,7 +10,7 @@ export function registerServiceWorker() {
       .register("sw.js", { scope: "./" })
       .then((registration) => registration.update().catch(() => undefined))
       .catch((error) => {
-        console.info("[bayan] Service worker tidak terdaftar:", error?.message ?? error);
+        console.info("[tamsr] Service worker tidak terdaftar:", error?.message ?? error);
       });
   };
 
