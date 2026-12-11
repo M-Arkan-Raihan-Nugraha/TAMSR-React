@@ -1,9 +1,10 @@
+import { CORPUS_STATS, SURAH_CORPUS_STATUS, type SurahCorpusStatus } from "@/data/corpus-index";
 import type { Revelation, SurahMeta } from "@/types/quran";
 
 /**
  * Metadata for all 114 surah. Names, ayah counts and revelation places follow
- * the Indonesian standard mushaf. Verse bodies live in `data/verses*.ts` so the
- * local corpus can be extended or swapped for an API/IndexedDB source later.
+ * the Indonesian standard mushaf. Verse bodies are generated per surah under
+ * `public/data/corpus/` by `scripts/import-corpus.ts` and loaded on demand.
  */
 type SurahSeed = [number, string, string, string, number, Revelation];
 
@@ -141,19 +142,19 @@ export function getSurahMeta(number: number): SurahMeta | undefined {
   return INDEX.get(number);
 }
 
-/** Surah numbers with locally bundled verse text (works fully offline). */
-export const OFFLINE_SURAH_NUMBERS = [
-  1, 2, 18, 36, 55, 67, 93, 94, 95, 97, 99, 103, 108, 109, 110, 112, 113, 114,
-];
-
-export const OFFLINE_SURAH_COUNT = OFFLINE_SURAH_NUMBERS.length;
+/** Surah yang tersedia pada korpus beta (diturunkan dari data impor nyata). */
+export const BETA_SURAH_COUNT = CORPUS_STATS.betaSurahs;
 
 export function isSurahAvailable(number: number): boolean {
-  return OFFLINE_SURAH_NUMBERS.includes(number);
+  return SURAH_CORPUS_STATUS[number] === "beta";
 }
 
-/** Curated order for the home page cards. */
-export const FEATURED_SURAH_NUMBERS = [1, 36, 18, 55, 67, 112];
+export function getSurahCorpusStatus(number: number): SurahCorpusStatus {
+  return SURAH_CORPUS_STATUS[number] ?? "incomplete";
+}
+
+/** Curated order for the home page cards; semuanya tersedia di beta. */
+export const FEATURED_SURAH_NUMBERS = [1, 36, 18, 67, 112, 93];
 
 export function formatSurahLabel(number: number): string {
   return `${String(number).padStart(3, "0")}`;

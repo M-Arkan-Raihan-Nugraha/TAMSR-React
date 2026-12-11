@@ -1,0 +1,1300 @@
+{
+  "corpusVersion": "tamsr-legacy-2026-12-11.1",
+  "generatedFrom": {
+    "apk": "docs/main.apk",
+    "apkSha256": "69683a3fa2c39a334bdd6de5c866c15ba4d917ac2de8364c816810e29a5e34e2",
+    "database": "assets/Hery.sqlite",
+    "databaseSha256": "3627ee07925606e5d50b9ec4dd96b1adfdde5bf60c6361a4fab0aa8fc70f2637",
+    "databaseBytes": 3735552
+  },
+  "sources": {
+    "arabic": {
+      "code": "legacy-apk",
+      "description": "Teks Arab legacy dari database APK lama; belum dicocokkan dengan mushaf standar Indonesia."
+    },
+    "translation": {
+      "code": "legacy-apk",
+      "description": "Terjemahan TAMSR dari database APK lama milik Arkan/keluarga/yayasan."
+    }
+  },
+  "license": {
+    "content": "CC BY 4.0",
+    "attribution": "Arkan",
+    "note": "Terjemahan dan catatan kaki TAMSR; atribusi kepada Arkan."
+  },
+  "verificationStatus": "unverified",
+  "verificationNote": "Korpus beta belum terverifikasi. Peninjauan teks Arab, terjemahan, dan catatan kaki menjadi tanggung jawab Kan/keluarga.",
+  "cleaning": {
+    "identicalDuplicatesRemoved": [
+      {
+        "surah": 1,
+        "verse": 5
+      },
+      {
+        "surah": 4,
+        "verse": 56
+      },
+      {
+        "surah": 4,
+        "verse": 105
+      },
+      {
+        "surah": 7,
+        "verse": 33
+      },
+      {
+        "surah": 80,
+        "verse": 24
+      },
+      {
+        "surah": 91,
+        "verse": 5
+      }
+    ],
+    "movedRow": {
+      "from": {
+        "surah": 29,
+        "verse": 22
+      },
+      "to": {
+        "surah": 20,
+        "verse": 22
+      },
+      "surahName": "Thahaa"
+    },
+    "emptyFootnoteFkNormalized": [
+      {
+        "surah": 6,
+        "verse": 109
+      },
+      {
+        "surah": 6,
+        "verse": 110
+      },
+      {
+        "surah": 6,
+        "verse": 111
+      },
+      {
+        "surah": 23,
+        "verse": 1
+      },
+      {
+        "surah": 32,
+        "verse": 1
+      },
+      {
+        "surah": 40,
+        "verse": 1
+      },
+      {
+        "surah": 40,
+        "verse": 27
+      },
+      {
+        "surah": 45,
+        "verse": 15
+      }
+    ],
+    "missingFootnoteRefs": [
+      {
+        "surah": 7,
+        "verse": 135,
+        "footnoteId": 463
+      }
+    ],
+    "emptyFootnoteEntries": [
+      {
+        "id": 220,
+        "marker": "110"
+      },
+      {
+        "id": 260,
+        "marker": "176"
+      }
+    ],
+    "duplicateFootnoteMarkers": [
+      {
+        "id": 636,
+        "marker": "94"
+      },
+      {
+        "id": 815,
+        "marker": "26"
+      },
+      {
+        "id": 1071,
+        "marker": "36"
+      },
+      {
+        "id": 1681,
+        "marker": "14a"
+      }
+    ]
+  },
+  "stats": {
+    "metadataSurahs": 114,
+    "metadataVerses": 6236,
+    "sourceVerseRows": 6242,
+    "cleanedVerseRefs": 6236,
+    "emptyTranslationRows": 1833,
+    "emptyTranslationRefs": 1831,
+    "structuralCandidateSurahs": 79,
+    "structuralCandidateVerses": 4169,
+    "betaSurahs": 78,
+    "betaVerses": 3963,
+    "heldSurahs": 1,
+    "incompleteSurahs": 35,
+    "betaFootnoteGroups": 2199,
+    "betaFootnoteEntries": 3310,
+    "betaEmptyFootnoteEntries": 2
+  },
+  "betaSurahs": [
+    1,
+    2,
+    3,
+    6,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    31,
+    32,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    45,
+    46,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114
+  ],
+  "heldSurahs": [
+    7
+  ],
+  "incompleteSurahs": [
+    4,
+    5,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    22,
+    24,
+    30,
+    33,
+    44,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66
+  ],
+  "surahs": [
+    {
+      "number": 1,
+      "legacyName": "Al-Fatihah",
+      "verseCount": 7,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-001.json",
+      "checksum": "3657154189a04cd5a68869fdcb0521f22fc073d5563f125483f2461b1ea1dff0"
+    },
+    {
+      "number": 2,
+      "legacyName": "Al-Baqarah",
+      "verseCount": 286,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-002.json",
+      "checksum": "206f1011e13e09f3ad3c0a6e1414cf0173a6d03d5a08a29e66051f1690b0a2c9"
+    },
+    {
+      "number": 3,
+      "legacyName": "Ali Imran",
+      "verseCount": 200,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-003.json",
+      "checksum": "8ed6c6b0a6235eed0939f4151bd56bdf4364f99791b6e234c8a0c838a7fce932"
+    },
+    {
+      "number": 4,
+      "legacyName": "An-Nisa",
+      "verseCount": 176,
+      "status": "incomplete",
+      "emptyTranslations": 164,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 5,
+      "legacyName": "Al-Maidah",
+      "verseCount": 120,
+      "status": "incomplete",
+      "emptyTranslations": 113,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 6,
+      "legacyName": "Al-Anam",
+      "verseCount": 165,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-006.json",
+      "checksum": "f6ae546feac1c5a58e3b3bf0c0a10d996c409c10535d5c29a053e13d62c6cc0e"
+    },
+    {
+      "number": 7,
+      "legacyName": "Al-A’raf",
+      "verseCount": 206,
+      "status": "held-footnote",
+      "emptyTranslations": 0,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 8,
+      "legacyName": "Al-Anfal",
+      "verseCount": 75,
+      "status": "incomplete",
+      "emptyTranslations": 71,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 9,
+      "legacyName": "At-Taubah",
+      "verseCount": 129,
+      "status": "incomplete",
+      "emptyTranslations": 116,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 10,
+      "legacyName": "Yunus",
+      "verseCount": 109,
+      "status": "incomplete",
+      "emptyTranslations": 106,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 11,
+      "legacyName": "Hud",
+      "verseCount": 123,
+      "status": "incomplete",
+      "emptyTranslations": 121,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 12,
+      "legacyName": "Yusuf",
+      "verseCount": 111,
+      "status": "incomplete",
+      "emptyTranslations": 109,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 13,
+      "legacyName": "Ar-Ra’d",
+      "verseCount": 43,
+      "status": "incomplete",
+      "emptyTranslations": 43,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 14,
+      "legacyName": "Ibrahim",
+      "verseCount": 52,
+      "status": "incomplete",
+      "emptyTranslations": 41,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 15,
+      "legacyName": "Al-Hijr",
+      "verseCount": 99,
+      "status": "incomplete",
+      "emptyTranslations": 91,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 16,
+      "legacyName": "An-Nahl",
+      "verseCount": 128,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-016.json",
+      "checksum": "d853edc6b5ecd22dde601ff30282acec728a135b7bc6fbd547954b5b3232b297"
+    },
+    {
+      "number": 17,
+      "legacyName": "Al-Isra",
+      "verseCount": 111,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-017.json",
+      "checksum": "079025d66e863b8758f17a59e082984104a7ff0470a0adff61bc0f7ef356082f"
+    },
+    {
+      "number": 18,
+      "legacyName": "Al-Kahf",
+      "verseCount": 110,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-018.json",
+      "checksum": "a045815e4aa48ec06dd7b259af5ebb033dfddff2b19577c35461408f2a9d122c"
+    },
+    {
+      "number": 19,
+      "legacyName": "Maryam",
+      "verseCount": 98,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-019.json",
+      "checksum": "8921827f6f8c2bf316e283212a1e8a8d0aff39dd8a9023325a621d7eaf0c16e0"
+    },
+    {
+      "number": 20,
+      "legacyName": "Ta Ha",
+      "verseCount": 135,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-020.json",
+      "checksum": "bfa7cf6268d70f9fafcb2bee0ef921476832bef2ec5bbbd70a0ce5e7ce406589"
+    },
+    {
+      "number": 21,
+      "legacyName": "Al-Anbiya",
+      "verseCount": 112,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-021.json",
+      "checksum": "044d71a3b6bde1db036e3ec81ce8c5541d92ad0ac161b177360310f29106c179"
+    },
+    {
+      "number": 22,
+      "legacyName": "Al-Hajj",
+      "verseCount": 78,
+      "status": "incomplete",
+      "emptyTranslations": 77,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 23,
+      "legacyName": "Al-Mu’minun",
+      "verseCount": 118,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-023.json",
+      "checksum": "873b89af0b441c3cc0ae78357fbad7bc7f171aa82d0322647dcb528b839cb117"
+    },
+    {
+      "number": 24,
+      "legacyName": "An-Nur",
+      "verseCount": 64,
+      "status": "incomplete",
+      "emptyTranslations": 60,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 25,
+      "legacyName": "Al-Furqan",
+      "verseCount": 77,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-025.json",
+      "checksum": "959013bd0e5db33364ac73decc805363ba9d6f6623665e0ec57431a8f157175b"
+    },
+    {
+      "number": 26,
+      "legacyName": "Asy-Syuara",
+      "verseCount": 227,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-026.json",
+      "checksum": "db0f68c4ae2dee322d413ccba558b24e86910279705ac5e10af8e2c01abd0dc1"
+    },
+    {
+      "number": 27,
+      "legacyName": "An-Naml",
+      "verseCount": 93,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-027.json",
+      "checksum": "7b12cf48d3d6cdf6f1993defaa63a07b3702f8742555912325183b7490459cd7"
+    },
+    {
+      "number": 28,
+      "legacyName": "Al-Qasas",
+      "verseCount": 88,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-028.json",
+      "checksum": "7a63e4a4b98dcab2fafd376ddebb87f410f19ee1f95004cca0525928d4043057"
+    },
+    {
+      "number": 29,
+      "legacyName": "Al-Ankabut",
+      "verseCount": 69,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-029.json",
+      "checksum": "ae38e9de414b50c797a56bfa1e13c25c5d378e508cddc27d96c6317a2c37a91c"
+    },
+    {
+      "number": 30,
+      "legacyName": "Ar-Rum",
+      "verseCount": 60,
+      "status": "incomplete",
+      "emptyTranslations": 53,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 31,
+      "legacyName": "Luqman",
+      "verseCount": 34,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-031.json",
+      "checksum": "78ce82c48134b6b367d41ca5d04501ac601c398c4ea553964fac76f590bfc697"
+    },
+    {
+      "number": 32,
+      "legacyName": "As-Sajdah",
+      "verseCount": 30,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-032.json",
+      "checksum": "c392783b0980a1216831a6d21b003f62ae9e6d8bc987a8590da0e778a2e59a98"
+    },
+    {
+      "number": 33,
+      "legacyName": "Al-Ahzab",
+      "verseCount": 73,
+      "status": "incomplete",
+      "emptyTranslations": 69,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 34,
+      "legacyName": "Saba’",
+      "verseCount": 54,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-034.json",
+      "checksum": "8094017a795d704a44158ee0e3082ec39faff469d0b6e9cda7aee43226d46635"
+    },
+    {
+      "number": 35,
+      "legacyName": "Fatir",
+      "verseCount": 45,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-035.json",
+      "checksum": "aca636028c3b57198cfc7ed00269060c08fe547dffe2c69aaeb87c7f2a98a97a"
+    },
+    {
+      "number": 36,
+      "legacyName": "Ya Sin",
+      "verseCount": 83,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-036.json",
+      "checksum": "1e14a58dc98978a7b2b2a8677a38a04a79d38e0cae854749ea9af676a96efa1f"
+    },
+    {
+      "number": 37,
+      "legacyName": "As-Saffat",
+      "verseCount": 182,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-037.json",
+      "checksum": "eeb8a3a9776632c8b6eec473881aff5925641e7488cb7c70a00059dc08d89c74"
+    },
+    {
+      "number": 38,
+      "legacyName": "Sad",
+      "verseCount": 88,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-038.json",
+      "checksum": "4d759018824c3e918f196cae8385d277123512f23927a29260dfc574bc9fd7ac"
+    },
+    {
+      "number": 39,
+      "legacyName": "Az-Zumar",
+      "verseCount": 75,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-039.json",
+      "checksum": "4e166759feba1e1e0003b43a989a5e9bd21934948488dc612876f3d0e6216ab3"
+    },
+    {
+      "number": 40,
+      "legacyName": "Al-Mu’min",
+      "verseCount": 85,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-040.json",
+      "checksum": "d5f9a1f199f75fc25f4f740eabb8b32de3a90b43aace3a59bf4ec31f1b1c1395"
+    },
+    {
+      "number": 41,
+      "legacyName": "Fussilat",
+      "verseCount": 54,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-041.json",
+      "checksum": "525f5cf16c542f3aef57d7ce2b5d2aac4f7959b0a0803bcf7b505a1eea3de76c"
+    },
+    {
+      "number": 42,
+      "legacyName": "Asy-Syura",
+      "verseCount": 53,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-042.json",
+      "checksum": "1673934671ffd512e65b4bc47ac788da4e61572dc4e56e140f969e434c14fb10"
+    },
+    {
+      "number": 43,
+      "legacyName": "Az-Zukhruf",
+      "verseCount": 89,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-043.json",
+      "checksum": "d8c0bfd129898991aba4604451560922f27967c474b63be43da9ed6ba3b2ec29"
+    },
+    {
+      "number": 44,
+      "legacyName": "Ad-Dukhan",
+      "verseCount": 59,
+      "status": "incomplete",
+      "emptyTranslations": 1,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 45,
+      "legacyName": "Al-Jasiyah",
+      "verseCount": 37,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-045.json",
+      "checksum": "35f279e78ba05bfa61dcdda9350157c398272ac4e51a3d3a8e958b506c80a66e"
+    },
+    {
+      "number": 46,
+      "legacyName": "Al-Ahqaf",
+      "verseCount": 35,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-046.json",
+      "checksum": "aab1ed8cbd3a7a2bfe19c3cce619eff28255a02487687ec150273a754dafb4bc"
+    },
+    {
+      "number": 47,
+      "legacyName": "Muhammad",
+      "verseCount": 38,
+      "status": "incomplete",
+      "emptyTranslations": 38,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 48,
+      "legacyName": "Al-Fath",
+      "verseCount": 29,
+      "status": "incomplete",
+      "emptyTranslations": 28,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 49,
+      "legacyName": "Al-Hujurat",
+      "verseCount": 18,
+      "status": "incomplete",
+      "emptyTranslations": 11,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 50,
+      "legacyName": "Qaf",
+      "verseCount": 45,
+      "status": "incomplete",
+      "emptyTranslations": 45,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 51,
+      "legacyName": "Az-Zariyat",
+      "verseCount": 60,
+      "status": "incomplete",
+      "emptyTranslations": 59,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 52,
+      "legacyName": "At-Tur",
+      "verseCount": 49,
+      "status": "incomplete",
+      "emptyTranslations": 49,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 53,
+      "legacyName": "An-Najm",
+      "verseCount": 62,
+      "status": "incomplete",
+      "emptyTranslations": 44,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 54,
+      "legacyName": "Al-Qamar",
+      "verseCount": 55,
+      "status": "incomplete",
+      "emptyTranslations": 54,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 55,
+      "legacyName": "Ar-Rahman",
+      "verseCount": 78,
+      "status": "incomplete",
+      "emptyTranslations": 49,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 56,
+      "legacyName": "Al-Waqi’ah",
+      "verseCount": 96,
+      "status": "incomplete",
+      "emptyTranslations": 61,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 57,
+      "legacyName": "Al-Hadid",
+      "verseCount": 29,
+      "status": "incomplete",
+      "emptyTranslations": 29,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 58,
+      "legacyName": "Al-Mujadilah",
+      "verseCount": 22,
+      "status": "incomplete",
+      "emptyTranslations": 22,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 59,
+      "legacyName": "Al-Hasyr",
+      "verseCount": 24,
+      "status": "incomplete",
+      "emptyTranslations": 20,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 60,
+      "legacyName": "Al-Mumtahanah",
+      "verseCount": 13,
+      "status": "incomplete",
+      "emptyTranslations": 13,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 61,
+      "legacyName": "As-Saff",
+      "verseCount": 14,
+      "status": "incomplete",
+      "emptyTranslations": 13,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 62,
+      "legacyName": "Al-Jumu’ah",
+      "verseCount": 11,
+      "status": "incomplete",
+      "emptyTranslations": 9,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 63,
+      "legacyName": "Al-Munafiqun",
+      "verseCount": 11,
+      "status": "incomplete",
+      "emptyTranslations": 11,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 64,
+      "legacyName": "At-Tagabun",
+      "verseCount": 18,
+      "status": "incomplete",
+      "emptyTranslations": 17,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 65,
+      "legacyName": "At-Talaq",
+      "verseCount": 12,
+      "status": "incomplete",
+      "emptyTranslations": 12,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 66,
+      "legacyName": "At-Tahrim",
+      "verseCount": 12,
+      "status": "incomplete",
+      "emptyTranslations": 12,
+      "file": null,
+      "checksum": null
+    },
+    {
+      "number": 67,
+      "legacyName": "Al-Mulk",
+      "verseCount": 30,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-067.json",
+      "checksum": "4fb8d57debdbfecfb235801e65de2505f5987c6108fe47f86517705e235a0539"
+    },
+    {
+      "number": 68,
+      "legacyName": "Al-Qalam",
+      "verseCount": 52,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-068.json",
+      "checksum": "d1a6a5f1589a668c4392a95d27f37403bb6bf3c23447f322b32af849da7259f5"
+    },
+    {
+      "number": 69,
+      "legacyName": "Al-Haqqah",
+      "verseCount": 52,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-069.json",
+      "checksum": "a269bd55ea69d22d3b82275d58620c785cf9ab40f7100fe8d231fcc604c79d5b"
+    },
+    {
+      "number": 70,
+      "legacyName": "Al-Ma’arij",
+      "verseCount": 44,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-070.json",
+      "checksum": "89a1f6c301af52dc69479a06110954d53c8371c17913c0a0db76e24330fc544f"
+    },
+    {
+      "number": 71,
+      "legacyName": "Nuh",
+      "verseCount": 28,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-071.json",
+      "checksum": "ef191244aaeb96a035143533ae6419d2a41644f0bfae4f854dcb7d2753d9342e"
+    },
+    {
+      "number": 72,
+      "legacyName": "Al-Jinn",
+      "verseCount": 28,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-072.json",
+      "checksum": "fe016a87197e3ca4d7277f902b88deec17edfc117c4fe2f957b07713ea48404b"
+    },
+    {
+      "number": 73,
+      "legacyName": "Al-Muzzammil",
+      "verseCount": 20,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-073.json",
+      "checksum": "7abdc2214d51ee74f97890091e5213ae8f6d62591aba8131f9afe590e8ed034d"
+    },
+    {
+      "number": 74,
+      "legacyName": "Al-Muddassir",
+      "verseCount": 56,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-074.json",
+      "checksum": "90dd81f7ae30c2452fda5610ae00c3835e56e9be825d8474b283b6ad2134a90c"
+    },
+    {
+      "number": 75,
+      "legacyName": "Al-Qiyamah",
+      "verseCount": 40,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-075.json",
+      "checksum": "4288aeed84bc38bdde6a8d9080fdd67643c2bb4861585732ce85c8e25fadc956"
+    },
+    {
+      "number": 76,
+      "legacyName": "Al-Insan",
+      "verseCount": 31,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-076.json",
+      "checksum": "60945cb1297dc40a50732b7008abe798bdc3de08890afc29a721e77b1e04a52b"
+    },
+    {
+      "number": 77,
+      "legacyName": "Al-Mursalat",
+      "verseCount": 50,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-077.json",
+      "checksum": "5c5e8f24d7ddef11b22705d3591d0c2e2e7817d2236b23db923bad2d4bb56e51"
+    },
+    {
+      "number": 78,
+      "legacyName": "An-Naba’",
+      "verseCount": 40,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-078.json",
+      "checksum": "f50f19ded4bb7e72a59ada9ad4d53a823c682e34f1e6c1e5f09076430db2a0cf"
+    },
+    {
+      "number": 79,
+      "legacyName": "An-Nazi’at",
+      "verseCount": 46,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-079.json",
+      "checksum": "b7f457d0458ea612c1fc097fe09cba73f6ed74e05812c636a75421880ccf4b49"
+    },
+    {
+      "number": 80,
+      "legacyName": "Abasa",
+      "verseCount": 42,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-080.json",
+      "checksum": "0aa7fa3d500f47c017163a83b227275e3e49e1026401c9725c59d54fc855fa97"
+    },
+    {
+      "number": 81,
+      "legacyName": "At-Takwir",
+      "verseCount": 29,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-081.json",
+      "checksum": "cc9a4dc515faedb6fd71b43956b96a20ab29c0793b0f1c14c71593e11d9670bd"
+    },
+    {
+      "number": 82,
+      "legacyName": "Al-Infitar",
+      "verseCount": 19,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-082.json",
+      "checksum": "76beaecda49f40eea973710ae2661653c419a391d52f26b044accf2d31488d88"
+    },
+    {
+      "number": 83,
+      "legacyName": "Al-Tatfif",
+      "verseCount": 36,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-083.json",
+      "checksum": "799db7b4a8def992a6d1b8e042508b15c307b2af9470e8e58a8af82c8e317731"
+    },
+    {
+      "number": 84,
+      "legacyName": "Al-Insyiqaq",
+      "verseCount": 25,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-084.json",
+      "checksum": "7e511fc18fef3a88e9a4f55a8cac8e5aa88005a7d612a96d0ee3d495abe34a2c"
+    },
+    {
+      "number": 85,
+      "legacyName": "Al-Buruj",
+      "verseCount": 22,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-085.json",
+      "checksum": "32b4b493e71ba1271fee1481ad97232c53fb6386f51c3eeb5ab75644a5850d16"
+    },
+    {
+      "number": 86,
+      "legacyName": "At-Tariq",
+      "verseCount": 17,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-086.json",
+      "checksum": "43871da83f325480e3c357bf427ddb6d6ca20f0f51a08376932550b8579a8f6d"
+    },
+    {
+      "number": 87,
+      "legacyName": "Al-A’la",
+      "verseCount": 19,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-087.json",
+      "checksum": "6ca644bb93b1940744ed82d0b4e5baa63951075ef6bb3e3bd9490bff356493dd"
+    },
+    {
+      "number": 88,
+      "legacyName": "Al-Gasyiyah",
+      "verseCount": 26,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-088.json",
+      "checksum": "192cbd447c64bf45fb3925e0bf19d1ccbb6248a33da2b806944b98ed396f3041"
+    },
+    {
+      "number": 89,
+      "legacyName": "Al-Fajr",
+      "verseCount": 30,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-089.json",
+      "checksum": "50494d2d185b42eb069efb435e821c7475c945ecd58a03d2accf1be66729f2bf"
+    },
+    {
+      "number": 90,
+      "legacyName": "Al-Balad",
+      "verseCount": 20,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-090.json",
+      "checksum": "43832c8d6a0cba4709caeb7ab60ed27876a97ae23dba05dfcbdec7d975173da9"
+    },
+    {
+      "number": 91,
+      "legacyName": "Asy-Syams",
+      "verseCount": 15,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-091.json",
+      "checksum": "a871f4b8ce55c52ae716360ffc0bf47c04f4f24c295810c4d11f89ab2f3cb762"
+    },
+    {
+      "number": 92,
+      "legacyName": "Al-Lail",
+      "verseCount": 21,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-092.json",
+      "checksum": "b6427bb59195790d5dc70ba88860dd8e9e58b66ef151a23efa9b47554a688fd6"
+    },
+    {
+      "number": 93,
+      "legacyName": "Ad-Duha",
+      "verseCount": 11,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-093.json",
+      "checksum": "c9c3b89a102960cd38a5a4f922af04ef2f064b3f031a95f9169a107d6f6811f9"
+    },
+    {
+      "number": 94,
+      "legacyName": "Al-Insyirah",
+      "verseCount": 8,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-094.json",
+      "checksum": "06a54b330e4f4a6fdbeca3eb72aa1a0f161025367087cc98fd7410f371e24afc"
+    },
+    {
+      "number": 95,
+      "legacyName": "At-Tin",
+      "verseCount": 8,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-095.json",
+      "checksum": "a97d15fd4fb51ea6290da133ddda53c7ab77e147c651ca456333ef86c2a04301"
+    },
+    {
+      "number": 96,
+      "legacyName": "Surat Al-Alaq",
+      "verseCount": 19,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-096.json",
+      "checksum": "5e4d214b5e617e2b23005117ffbf0cb3a246828f738977cb220f59093e1c6fdc"
+    },
+    {
+      "number": 97,
+      "legacyName": "Al-Qadr",
+      "verseCount": 5,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-097.json",
+      "checksum": "9e2593a0101aad5ad9637e2288eec315b72f07041d142ad147a4012032f72217"
+    },
+    {
+      "number": 98,
+      "legacyName": "Al-Bayyinah",
+      "verseCount": 8,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-098.json",
+      "checksum": "b92ce8724c1701c6725f8a9aaac190560774fc9b01a490f8077caf6ac0fbbd1a"
+    },
+    {
+      "number": 99,
+      "legacyName": "Az-Zalzalah",
+      "verseCount": 8,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-099.json",
+      "checksum": "8ddd387a5084ea1ac85dc85a289afda6b673e9219142ab1d739e1f0773a21e76"
+    },
+    {
+      "number": 100,
+      "legacyName": "Al-Adiyat",
+      "verseCount": 11,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-100.json",
+      "checksum": "a33012468b0c5669804c205c5de0072e1af14e7e9f8e272acc30ac027575ffe4"
+    },
+    {
+      "number": 101,
+      "legacyName": "Al-Qariah",
+      "verseCount": 11,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-101.json",
+      "checksum": "b717343e619ec1af6887c7fa452b0d3ae2e4119d89834b2bfd6f7d1e573c91cb"
+    },
+    {
+      "number": 102,
+      "legacyName": "At-Takasur",
+      "verseCount": 8,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-102.json",
+      "checksum": "717cd4661f5a6ab1dbe7e6a52fd1b84a6802f00f424985d85c59857b7f18129d"
+    },
+    {
+      "number": 103,
+      "legacyName": "Al-Asr",
+      "verseCount": 3,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-103.json",
+      "checksum": "e8ba12bd1c6a1049f33321ba69586bba87785969f353623ab2e4352f4ee4e8dd"
+    },
+    {
+      "number": 104,
+      "legacyName": "Al-Humazah",
+      "verseCount": 9,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-104.json",
+      "checksum": "207d0a0650e9bfe034952e552cbcec780a8a82b7a22ee028bcf1455b77fc29ab"
+    },
+    {
+      "number": 105,
+      "legacyName": "Al-Fil",
+      "verseCount": 5,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-105.json",
+      "checksum": "821772e9408bace28550c7433607062526ecc69314b97273fa9d3d7065e3a4a4"
+    },
+    {
+      "number": 106,
+      "legacyName": "Quraisy",
+      "verseCount": 4,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-106.json",
+      "checksum": "faa79bedc182600cbd5b24ececc4baf8a41f4c067978bc5659a3d0560139e8e7"
+    },
+    {
+      "number": 107,
+      "legacyName": "Al-Ma’un",
+      "verseCount": 7,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-107.json",
+      "checksum": "cdbb031795289ebc6b63a110a5908562e45b37babfc6c192f1f0d6ac7f4bde4d"
+    },
+    {
+      "number": 108,
+      "legacyName": "Al-Kausar",
+      "verseCount": 3,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-108.json",
+      "checksum": "0027eb1a61106f07faf4463c70809ca503500c3f3d3c108da6ec5cab88d78f42"
+    },
+    {
+      "number": 109,
+      "legacyName": "Al-Kafirun",
+      "verseCount": 6,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-109.json",
+      "checksum": "658d1f5d723d11ad581dd95b7d756e00248a4ba15b3cbd45df3e7b6aef3140a4"
+    },
+    {
+      "number": 110,
+      "legacyName": "An-Nasr",
+      "verseCount": 3,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-110.json",
+      "checksum": "3468b2c6abf05b7013100cc7ace8393050888b6fe5a0a5e7ae4546f9e1fe0319"
+    },
+    {
+      "number": 111,
+      "legacyName": "Al-Lahab",
+      "verseCount": 5,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-111.json",
+      "checksum": "e77d6aa575ab594fb2422cab1eec994c20397b9401172854c7517339c366feda"
+    },
+    {
+      "number": 112,
+      "legacyName": "Al-Ikhlas",
+      "verseCount": 4,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-112.json",
+      "checksum": "4d2e1032f6f83e0bac28817d8a4b7361929c86124216c67415839f6b23a8e6c9"
+    },
+    {
+      "number": 113,
+      "legacyName": "Al-Falaq",
+      "verseCount": 5,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-113.json",
+      "checksum": "711e64a9191c9f907f8cf2b5ee42a1b4a60dfbe104a15faaaa458dc5187fe4be"
+    },
+    {
+      "number": 114,
+      "legacyName": "An-Nas",
+      "verseCount": 6,
+      "status": "beta",
+      "emptyTranslations": 0,
+      "file": "surah-114.json",
+      "checksum": "507a6e92747bd6747b6a7c306e994f0774f28b83db91634ecc87ebb41abc21a8"
+    }
+  ]
+}

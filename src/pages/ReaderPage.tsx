@@ -23,21 +23,20 @@ import { ReadingSettings } from "@/components/quran/ReadingSettings";
 import { Drawer } from "@/components/ui/overlays";
 import { Badge, OrnamentDivider, ProgressRing, SurahStar } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/Toast";
-import { getSurahMeta } from "@/data/surahs";
-import {
-  getFootnotesForSurah,
-  getSurahContent,
-  getSuggestedNext,
-  getSuggestedPrevious,
-  isPartialSurah,
-} from "@/data/verses";
+import { CORPUS_STATS } from "@/data/corpus-index";
+import { getSurahMeta, isSurahAvailable } from "@/data/surahs";
+import { getSuggestedNext, getSuggestedPrevious, type FootnoteEntry } from "@/data/verses";
+import { useSurahVerses } from "@/services/corpus";
 import { navigate } from "@/hooks/use-hash-route";
 import { useQuran } from "@/store/quran-store";
 import { cn } from "@/utils/cn";
 
 export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; verseNumber?: number }) {
   const meta = getSurahMeta(surahNumber);
-  const content = getSurahContent(surahNumber);
+  const available = isSurahAvailable(surahNumber);
+  const loaded = useSurahVerses(surahNumber);
+  const verses = useMemo(() => (loaded.status === "ready" ? loaded.data : []), [loaded]);
+  const content = available && loaded.status === "ready" ? { verses } : null;
   const { preferences, setPreference, state, bookmarks, notes, markRead, setLastRead, surahProgress } =
     useQuran();
   const { showToast } = useToast();
@@ -46,7 +45,13 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
   const lastReadRef = useRef<number | null>(null);
 
   const progress = surahProgress(surahNumber);
-  const footnotes = useMemo(() => getFootnotesForSurah(surahNumber), [surahNumber]);
+  const footnotes = useMemo<FootnoteEntry[]>(
+    () =>
+      verses.flatMap((verse) =>
+        verse.notes.map((note) => ({ surah: verse.surah, verse: verse.number, ...note }))
+      ),
+    [verses]
+  );
   const surahBookmarks = bookmarks.filter((bookmark) => bookmark.surah === surahNumber);
   const surahNotes = notes.filter((note) => note.surah === surahNumber);
   const previous = getSuggestedPrevious(surahNumber);
@@ -178,6 +183,33 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
     </div>
   );
 
+  if (available && loaded.status !== "ready") {
+    return (
+      <div>
+        {topBar}
+        <div role="status" className="rounded-2xl border border-line bg-surface p-10 text-center">
+          <h1 className="font-serif text-2xl font-semibold text-ink">
+            {loaded.status === "error" ? "Surah gagal dimuat" : `Memuat ${meta.name}…`}
+          </h1>
+          <p className="mx-auto mt-2 max-w-md text-[14.5px] leading-relaxed text-muted">
+            {loaded.status === "error"
+              ? "Data surah beta tidak dapat dimuat. Periksa koneksi internet, lalu coba lagi. Surah yang pernah dibuka tetap dapat dibaca tanpa internet."
+              : "Data ayat surah ini dimuat terpisah agar aplikasi tetap ringan."}
+          </p>
+          {loaded.status === "error" ? (
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="touch-target-lg mt-5 inline-flex items-center rounded-lg bg-brand px-5 text-[15px] font-semibold text-brand-ink"
+            >
+              Coba lagi
+            </button>
+          ) : null}
+        </div>
+      </div>
+    );
+  }
+
   if (!content) {
     return (
       <div>
@@ -242,7 +274,7 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone="gold">Surah ke-{meta.number}</Badge>
                 <Badge tone="outline">{meta.revelation}</Badge>
-                <Badge tone="brand">{content.verses.length} ayat tersedia</Badge>
+                <Badge tone="brand">{content.verses.length} ayat · beta</Badge>
               </div>
               <h1 className="mt-2.5 font-serif text-[28px] font-semibold leading-none tracking-tight text-ink sm:text-[30px]">
                 {meta.name}
@@ -282,16 +314,14 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
         </div>
       ) : null}
 
-      {isPartialSurah(surahNumber) ? (
-        <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-gold/30 bg-gold-soft/40 px-3.5 py-3">
-          <WifiOff size={14} className="mt-0.5 shrink-0 text-gold" />
-          <p className="text-[13.5px] leading-relaxed text-ink/85">
-            <span className="font-semibold">Korpus contoh:</span> tersedia ayat {content.verses[0]?.number}–
-            {content.verses[content.verses.length - 1]?.number} dari total {meta.verseCount} ayat. Ini belum
-            terjemahan TAMSR final; beta menunggu surah legacy yang lengkap dan terverifikasi.
-          </p>
-        </div>
-      ) : null}
+      <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-gold/30 bg-gold-soft/40 px-3.5 py-3">
+        <WifiOff size={14} className="mt-0.5 shrink-0 text-gold" />
+        <p className="text-[13.5px] leading-relaxed text-ink/85">
+          <span className="font-semibold">Korpus beta:</span> surah ini termasuk {CORPUS_STATS.betaSurahs}{" "}
+          surah yang terjemahannya lengkap dari database legacy. Teks Arab dan terjemahan masih{" "}
+          <span className="font-semibold">belum terverifikasi</span> dan menunggu peninjauan Kan/keluarga.
+        </p>
+      </div>
 
       <div className="no-print sticky top-[72px] z-20 mb-5 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-surface/95 px-3 py-2 shadow-sm backdrop-blur-md lg:top-[80px]">
         <div className="flex items-center gap-1.5">
@@ -489,7 +519,7 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
             <div className="rounded-2xl border border-line bg-surface p-4">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.14em] text-faint">
-                  <Sparkles size={11} className="text-gold" /> Catatan korpus contoh
+                  <Sparkles size={11} className="text-gold" /> Catatan kaki TAMSR
                 </span>
                 <span className="font-mono text-[13px] text-gold">{footnoteCount}</span>
               </div>
@@ -497,26 +527,26 @@ export function ReaderPage({ surahNumber, verseNumber }: { surahNumber: number; 
                 <div className="mt-3 space-y-2">
                   {footnotes.slice(0, 4).map((note) => (
                     <button
-                      key={`${note.surah}-${note.verse}-${note.marker}`}
+                      key={`${note.surah}-${note.verse}-${note.groupId}-${note.marker}`}
                       type="button"
                       onClick={() => jumpToVerse(note.verse)}
                       className="group min-h-12 w-full rounded-lg border border-transparent px-2 py-2 text-left transition-colors hover:border-line hover:bg-canvas/70"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[13px] font-semibold text-ink group-hover:text-brand">
-                          {note.title}
+                          Catatan {note.marker}
                         </span>
                         <span className="shrink-0 font-mono text-[13px] text-gold">:{note.verse}</span>
                       </div>
                       <p className="mt-0.5 line-clamp-2 text-[13px] leading-relaxed text-muted">
-                        {note.body}
+                        {note.body.trim() || "Belum tersedia di sumber legacy."}
                       </p>
                     </button>
                   ))}
                 </div>
               ) : (
                 <p className="mt-3 text-[13px] leading-relaxed text-muted">
-                  Surah ini belum memiliki catatan pada korpus contoh.
+                  Surah ini tidak memiliki catatan kaki pada korpus beta.
                 </p>
               )}
               <button

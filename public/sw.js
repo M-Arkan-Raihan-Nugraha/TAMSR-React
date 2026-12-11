@@ -1,9 +1,10 @@
-/* TAMSR — offline shell service worker.
- * The production build is a single file, so caching the shell is enough
- * for the reading experience to work without a network connection.
+/* TAMSR — service worker.
+ * Shell aplikasi di-precache; data korpus beta per surah (data/corpus/*.json)
+ * disimpan saat pertama dimuat agar surah yang pernah dibuka, indeks
+ * pencarian, dan catatan kaki tetap tersedia tanpa internet.
  */
-const CACHE = "tamsr-shell-v2";
-const FONT_CACHE = "tamsr-fonts-v2";
+const CACHE = "tamsr-shell-v3";
+const FONT_CACHE = "tamsr-fonts-v3";
 const SHELL = [
   "./",
   "./index.html",

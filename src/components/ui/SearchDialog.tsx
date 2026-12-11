@@ -1,6 +1,8 @@
-import { useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, BookOpen, CornerDownLeft, Search, Sparkles, X } from "lucide-react";
-import { searchQuran } from "@/services/search";
+import { CORPUS_STATS } from "@/data/corpus-index";
+import { loadSearchIndex } from "@/services/corpus";
+import { buildSearchRecords, searchQuran, type VerseSearchRecord } from "@/services/search";
 import { useOverlayBehaviour } from "@/components/ui/use-overlay";
 import { SURAHS } from "@/data/surahs";
 import { navigate } from "@/hooks/use-hash-route";
@@ -9,7 +11,7 @@ import { cn } from "@/utils/cn";
 const SUGGESTIONS = [
   { label: "Al-Fatihah", surah: 1 },
   { label: "Al-Kahf", surah: 18 },
-  { label: "Ar-Rahman", surah: 55 },
+  { label: "Ya-Sin", surah: 36 },
   { label: "Al-Mulk", surah: 67 },
   { label: "Ad-Duha", surah: 93 },
 ];
@@ -21,7 +23,27 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
   const dialogRef = useOverlayBehaviour(open, onClose);
   const titleId = useId();
 
-  const results = useMemo(() => searchQuran(query, 9), [query]);
+  const [records, setRecords] = useState<VerseSearchRecord[]>([]);
+  const [indexState, setIndexState] = useState<"loading" | "ready" | "error">("loading");
+
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    loadSearchIndex()
+      .then((index) => {
+        if (cancelled) return;
+        setRecords(buildSearchRecords(index));
+        setIndexState("ready");
+      })
+      .catch(() => {
+        if (!cancelled) setIndexState("error");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open]);
+
+  const results = useMemo(() => searchQuran(query, records, 9), [query, records]);
 
   const updateQuery = (value: string) => {
     setQuery(value);
@@ -128,17 +150,21 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                 ))}
               </div>
               <div className="mt-5 rounded-xl border border-line bg-canvas/60 p-3.5 text-[14px] leading-relaxed text-muted">
-                <span className="font-semibold text-ink">Pencarian di perangkat ini.</span> Indeks mencakup
-                seluruh metadata surah dan ayat yang tersimpan di perangkat. Coba “kesulitan”, “rahmat”, atau
-                كرم.
+                <span className="font-semibold text-ink">Pencarian korpus beta.</span> Indeks mencakup nama
+                114 surah dan isi {CORPUS_STATS.betaSurahs} surah beta yang terjemahannya lengkap. Surah yang
+                belum lengkap belum ikut dicari isinya.
               </div>
+            </div>
+          ) : indexState === "loading" ? (
+            <div className="px-4 py-10 text-center" role="status">
+              <p className="text-[15px] font-semibold text-ink">Memuat indeks pencarian beta…</p>
             </div>
           ) : results.length === 0 ? (
             <div className="px-4 py-10 text-center">
               <p className="font-serif text-[15px] font-semibold text-ink">Belum ada hasil untuk “{query}”</p>
               <p className="mx-auto mt-1.5 max-w-sm text-[14px] leading-relaxed text-muted">
-                Coba kata lain, misalnya “sabar”, “fajar”, atau nama surah. Bacaan tanpa internet saat ini
-                mencakup 18 surah.
+                Coba kata lain atau nama surah. Pencarian isi hanya mencakup {CORPUS_STATS.betaSurahs} surah
+                beta; surah yang terjemahannya belum lengkap belum ikut dicari.
               </p>
             </div>
           ) : (
@@ -203,7 +229,13 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
           <span className="flex items-center gap-1.5">
             <CornerDownLeft size={11} /> buka
           </span>
-          <span className="hidden sm:inline">Korpus contoh · belum final</span>
+          <span className="hidden sm:inline">
+            {indexState === "loading"
+              ? "Memuat indeks beta…"
+              : indexState === "error"
+                ? "Indeks beta gagal dimuat"
+                : `Korpus beta ${CORPUS_STATS.betaSurahs} surah · belum terverifikasi`}
+          </span>
         </div>
       </div>
     </div>

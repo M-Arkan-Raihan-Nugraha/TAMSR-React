@@ -8,11 +8,13 @@ lansia, serta kejujuran status korpus.
 
 - Nama produk dan terjemahannya adalah **TAMSR saja**.
 - Database APK legacy di `docs/main.apk` adalah sumber utama terjemahan TAMSR.
-- Korpus yang saat ini dibundel adalah **contoh pengembangan**, bukan TAMSR
-  final.
+- Korpus beta saat ini berisi 78 surah lengkap dari database legacy dan
+  berstatus **belum terverifikasi**, bukan TAMSR final. Al-A'raf ditahan
+  karena catatan kaki 7:135 hilang; 35 surah belum lengkap.
 - Kekosongan terjemahan tidak boleh diisi teks umum, karangan, atau hasil AI
   lalu disebut TAMSR.
-- Beta hanya memakai surah yang terjemahannya lengkap dan terverifikasi.
+- Beta hanya memakai surah yang terjemahannya lengkap; status verifikasi
+  dinyatakan terbuka sampai peninjauan Kan/keluarga selesai.
 - Keputusan akhir peninjauan teks Arab, terjemahan, dan footnote berada pada
   Kan/keluarga.
 - Jangan menghapus `docs/main.apk`, `docs/ROADMAP.md`, atau
@@ -47,6 +49,11 @@ npm run format
 
 Jangan menonaktifkan aturan lint/test hanya agar perubahan lolos. Bila aturan
 memang perlu diubah, jelaskan alasannya di pull request.
+
+Data di `public/data/corpus/` dan `src/data/corpus-index.ts` dibangkitkan oleh
+`npm run import:corpus` dari `docs/main.apk`; jangan edit manual. Perubahan
+teks harus masuk lewat sumber legacy/pelengkapan yang disetujui Kan/keluarga,
+lalu impor ulang dan sertakan laporan perbedaan di `docs/corpus/`.
 
 ## Melaporkan kesalahan teks atau terjemahan
 

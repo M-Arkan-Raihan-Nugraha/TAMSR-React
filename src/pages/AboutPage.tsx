@@ -14,14 +14,13 @@ import { LogoMark } from "@/components/ui/Logo";
 import { Badge, OrnamentDivider } from "@/components/ui/primitives";
 import { navigate } from "@/hooks/use-hash-route";
 import { TRANSLATION_EDITION } from "@/data/translation";
-import { OFFLINE_SURAH_COUNT } from "@/data/surahs";
-import { TOTAL_AVAILABLE_VERSES } from "@/data/verses";
+import { CORPUS_STATS } from "@/data/corpus-index";
 
 const FEATURES = [
   {
     icon: Languages,
-    title: "Korpus contoh pengembangan (belum final)",
-    body: "Teks contoh untuk membangun antarmuka. Terjemahan TAMSR final berasal dari database APK legacy setelah dibersihkan dan diverifikasi.",
+    title: "Korpus beta dari database legacy (belum terverifikasi)",
+    body: `${CORPUS_STATS.betaSurahs} surah yang terjemahannya lengkap ditampilkan dari database APK lama setelah pembersihan deterministik. Peninjauan Kan/keluarga masih berjalan.`,
   },
   {
     icon: Palette,
@@ -40,8 +39,8 @@ const FEATURES = [
   },
   {
     icon: CloudOff,
-    title: "Siap tanpa internet",
-    body: `${OFFLINE_SURAH_COUNT} surah beserta ${TOTAL_AVAILABLE_VERSES} ayat dibundel lokal dan dilayani service worker untuk akses tanpa jaringan.`,
+    title: "Dibaca tanpa internet setelah dibuka",
+    body: "Data surah beta dimuat per surah agar aplikasi ringan, lalu disimpan di perangkat untuk bacaan berikutnya tanpa internet.",
   },
   {
     icon: ShieldCheck,
@@ -63,7 +62,7 @@ export function AboutPage() {
           <div className="flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <Badge tone="gold">{TRANSLATION_EDITION.edition}</Badge>
-              <Badge tone="outline">v{TRANSLATION_EDITION.version}</Badge>
+              <Badge tone="outline">{TRANSLATION_EDITION.version}</Badge>
             </div>
             <h1 className="mt-2 font-serif text-[28px] font-semibold leading-tight tracking-tight text-ink sm:text-[32px]">
               TAMSR — ruang baca yang tenang.
@@ -110,9 +109,10 @@ export function AboutPage() {
           <h2 className="font-serif text-[19px] font-semibold text-ink">Catatan migrasi dari APK lama</h2>
         </div>
         <p className="mt-2 text-[14px] leading-relaxed text-muted">
-          Database di dalam APK lama adalah sumber legacy utama TAMSR. Database itu masih harus dibersihkan,
-          dilengkapi dari sumber yang sah, dan diverifikasi. Teks contoh pada aplikasi ini tidak menggantikan
-          proses tersebut dan tidak boleh disebut terjemahan TAMSR final.
+          Database di dalam APK lama adalah sumber legacy utama TAMSR. Beta ini memakai surah yang
+          terjemahannya lengkap setelah pembersihan deterministik yang disetujui Kan. Pelengkapan surah lain
+          dan verifikasi seluruh teks masih menjadi tanggung jawab Kan/keluarga, jadi korpus beta belum boleh
+          disebut terjemahan TAMSR final.
         </p>
         <OrnamentDivider className="my-4" />
         <div className="grid gap-4 sm:grid-cols-2">
@@ -156,7 +156,8 @@ export function AboutPage() {
             <h2 className="text-[14.5px] font-semibold text-ink">Sumber & verifikasi</h2>
           </div>
           <p className="mt-2 text-[13.5px] leading-relaxed text-muted">
-            Teks Arab final dicocokkan dengan mushaf standar Indonesia. Peninjauan terjemahan, catatan kaki,
+            Teks Arab yang tampil adalah teks legacy dan belum dicocokkan dengan mushaf standar Indonesia. Isi
+            TAMSR memakai lisensi CC BY 4.0 dengan atribusi kepada Arkan. Peninjauan terjemahan, catatan kaki,
             dan pelengkapan teks menjadi tanggung jawab Kan/keluarga.
           </p>
         </div>

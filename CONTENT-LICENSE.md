@@ -28,16 +28,17 @@ database. Isi TAMSR di dalamnya mengikuti ketentuan CC BY 4.0 di atas sejauh
 isi tersebut dimiliki Arkan/keluarga/yayasan. Komponen pihak ketiga yang
 mungkin terbundel di dalam APK tetap mengikuti lisensi pemiliknya masing-masing.
 
-## Korpus contoh pengembangan
+## Korpus beta
 
-Teks yang saat ini dibundel di `src/data/verses-short.ts` dan
-`src/data/verses-long.ts` adalah **korpus contoh pengembangan**, bukan
-terjemahan TAMSR final. Jangan mengutip atau menyebarkannya sebagai TAMSR final.
+Data di `public/data/corpus/` adalah hasil impor deterministik dari database
+APK legacy (`docs/main.apk` → `assets/Hery.sqlite`): 78 surah yang
+terjemahannya lengkap, berstatus **belum terverifikasi**. Jangan mengutipnya
+sebagai terjemahan TAMSR final sebelum peninjauan Kan/keluarga selesai.
 
-Sumber final TAMSR adalah database APK legacy (`docs/main.apk` →
-`assets/Hery.sqlite`) setelah dibersihkan, dilengkapi dari sumber yang sah, dan
-diverifikasi oleh Kan/keluarga. Beta hanya memakai surah yang terjemahannya
-lengkap dan terverifikasi.
+Surah yang terjemahannya belum lengkap tidak ditampilkan di beta dan
+kekosongannya tidak diisi terjemahan umum atau buatan AI. Teks Arab yang
+tampil adalah teks legacy dan belum dicocokkan dengan mushaf standar
+Indonesia.
 
 ## Aset dan layanan pihak ketiga
 

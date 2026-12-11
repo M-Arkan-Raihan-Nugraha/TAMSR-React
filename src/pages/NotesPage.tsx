@@ -4,7 +4,9 @@ import { EmptyState, Badge } from "@/components/ui/primitives";
 import { Modal } from "@/components/ui/overlays";
 import { useToast } from "@/components/ui/Toast";
 import { getSurahMeta } from "@/data/surahs";
-import { ALL_FOOTNOTES, normalizeLatin } from "@/data/verses";
+import { CORPUS_STATS } from "@/data/corpus-index";
+import { normalizeLatin } from "@/data/verses";
+import { useFootnotesIndex } from "@/services/corpus";
 import { navigate } from "@/hooks/use-hash-route";
 import { useQuran } from "@/store/quran-store";
 import type { PersonalNote } from "@/types/quran";
@@ -33,16 +35,22 @@ export function NotesPage() {
     });
   }, [notes, query]);
 
+  const footnotesState = useFootnotesIndex(tab === "edition");
+  const allFootnotes = useMemo(
+    () => (footnotesState.status === "ready" ? footnotesState.data : []),
+    [footnotesState]
+  );
   const filteredFootnotes = useMemo(() => {
     const normalized = normalizeLatin(query);
-    if (!normalized) return ALL_FOOTNOTES;
-    return ALL_FOOTNOTES.filter((note) => {
+    if (!normalized) return allFootnotes;
+    return allFootnotes.filter((note) => {
       const meta = getSurahMeta(note.surah);
       return normalizeLatin(
-        `${note.title} ${note.body} ${meta?.name ?? ""} ${note.surah} ${note.verse}`
+        `${note.marker} ${note.body} ${meta?.name ?? ""} ${note.surah} ${note.verse}`
       ).includes(normalized);
     });
-  }, [query]);
+  }, [allFootnotes, query]);
+  const visibleFootnotes = filteredFootnotes.slice(0, 100);
 
   const openEditor = (note: PersonalNote) => {
     setEditing(note);
@@ -67,8 +75,7 @@ export function NotesPage() {
             Catatan
           </h1>
           <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-muted">
-            Ruang untuk renungan pribadi dan catatan pilihan kata dari korpus contoh pengembangan (belum
-            final).
+            Ruang untuk renungan pribadi dan catatan kaki legacy TAMSR pada korpus beta (belum terverifikasi).
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -76,7 +83,7 @@ export function NotesPage() {
             <NotebookPen size={10} /> {notes.length} pribadi
           </Badge>
           <Badge tone="gold">
-            <Sparkles size={10} /> {ALL_FOOTNOTES.length} catatan edisi
+            <Sparkles size={10} /> {CORPUS_STATS.betaFootnoteEntries} catatan kaki beta
           </Badge>
         </div>
       </header>
@@ -85,7 +92,7 @@ export function NotesPage() {
         <div className="flex rounded-lg border border-line bg-surface p-1">
           {[
             { id: "personal" as Tab, label: "Catatan pribadiku", icon: NotebookPen },
-            { id: "edition" as Tab, label: "Catatan korpus contoh", icon: Languages },
+            { id: "edition" as Tab, label: "Catatan kaki TAMSR", icon: Languages },
           ].map(({ id, label, icon: Icon }) => (
             <button
               key={id}
@@ -201,22 +208,25 @@ export function NotesPage() {
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gold/25 bg-gold-soft/35 px-4 py-3">
             <p className="text-[13.5px] leading-relaxed text-ink/85">
-              {filteredFootnotes.length} catatan kaki membantu memahami pilihan kata korpus contoh. Ketuk
-              untuk membaca dalam konteks ayat.
+              {footnotesState.status === "loading"
+                ? "Memuat catatan kaki korpus beta…"
+                : footnotesState.status === "error"
+                  ? "Catatan kaki gagal dimuat. Periksa koneksi lalu coba lagi."
+                  : `${filteredFootnotes.length} catatan kaki korpus beta${filteredFootnotes.length > visibleFootnotes.length ? `; menampilkan ${visibleFootnotes.length} pertama, gunakan pencarian untuk mempersempit` : ""}. Ketuk untuk membaca dalam konteks ayat.`}
             </p>
             <button
               type="button"
               onClick={() => navigate("/terjemahan")}
               className="shrink-0 text-[13px] font-semibold text-gold hover:opacity-75"
             >
-              Prinsip edisi →
+              Status terjemahan →
             </button>
           </div>
-          {filteredFootnotes.map((note) => {
+          {visibleFootnotes.map((note) => {
             const meta = getSurahMeta(note.surah);
             return (
               <button
-                key={`${note.surah}-${note.verse}-${note.marker}`}
+                key={`${note.surah}-${note.verse}-${note.groupId}-${note.marker}`}
                 type="button"
                 onClick={() => navigate(`/baca/${note.surah}/${note.verse}`)}
                 className="flex w-full items-start gap-3 rounded-xl border border-line bg-surface p-4 text-left transition-colors hover:border-gold/40"
@@ -226,17 +236,19 @@ export function NotesPage() {
                 </span>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[14px] font-semibold text-ink">{note.title}</span>
+                    <span className="text-[14px] font-semibold text-ink">Catatan {note.marker}</span>
                     <span className="rounded-full bg-sunken px-1.5 py-0.5 text-[13px] font-medium text-muted">
                       {meta?.name} : {note.verse}
                     </span>
                   </div>
-                  <p className="mt-1 text-[14px] leading-relaxed text-muted">{note.body}</p>
+                  <p className="mt-1 text-[14px] leading-relaxed text-muted">
+                    {note.body.trim() || "Catatan kaki ini belum tersedia di sumber legacy."}
+                  </p>
                 </div>
               </button>
             );
           })}
-          {filteredFootnotes.length === 0 ? (
+          {footnotesState.status === "ready" && filteredFootnotes.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-line py-14 text-center">
               <p className="font-serif text-lg font-semibold text-ink">Tidak ada catatan yang cocok</p>
               <p className="mt-1 text-[14px] text-muted">Coba istilah lain seperti “takwa” atau “rahmat”.</p>

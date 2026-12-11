@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   BookMarked,
@@ -14,8 +14,11 @@ import {
 import { Badge, ProgressRing, SectionHeading, SurahStar } from "@/components/ui/primitives";
 import { SurahCard } from "@/components/quran/SurahCard";
 import { useToast } from "@/components/ui/Toast";
-import { FEATURED_SURAH_NUMBERS, getSurahMeta, OFFLINE_SURAH_COUNT } from "@/data/surahs";
-import { getDailyVerse, plainTranslation, TOTAL_AVAILABLE_VERSES } from "@/data/verses";
+import { CORPUS_STATS } from "@/data/corpus-index";
+import { FEATURED_SURAH_NUMBERS, getSurahMeta } from "@/data/surahs";
+import { getDailyVerseRef, plainTranslation } from "@/data/verses";
+import { loadVerse } from "@/services/corpus";
+import type { Verse } from "@/types/quran";
 import { navigate } from "@/hooks/use-hash-route";
 import { useQuran } from "@/store/quran-store";
 import { formatGregorian, formatHijri, greeting, relativeTime } from "@/utils/date";
@@ -24,7 +27,19 @@ export function HomePage() {
   const { state, preferences, bookmarks, notes, dailyCount, streak, isBookmarked, toggleBookmark } =
     useQuran();
   const { showToast } = useToast();
-  const dailyVerse = useMemo(() => getDailyVerse(), []);
+  const dailyRef = useMemo(() => getDailyVerseRef(), []);
+  const [dailyVerse, setDailyVerse] = useState<Verse | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    loadVerse(dailyRef.surah, dailyRef.verse)
+      .then((verse) => {
+        if (!cancelled) setDailyVerse(verse ?? null);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [dailyRef]);
 
   const continueSurah = state.lastRead?.surah ?? 1;
   const continueVerse = state.lastRead?.verse ?? 1;
@@ -36,8 +51,8 @@ export function HomePage() {
     )
   );
   const targetPercent = Math.min(100, Math.round((dailyCount / preferences.dailyTarget) * 100));
-  const savedDaily = isBookmarked(dailyVerse.surah, dailyVerse.number);
-  const dailyMeta = getSurahMeta(dailyVerse.surah);
+  const savedDaily = isBookmarked(dailyRef.surah, dailyRef.verse);
+  const dailyMeta = getSurahMeta(dailyRef.surah);
 
   return (
     <div className="space-y-6 lg:space-y-8">
@@ -51,8 +66,9 @@ export function HomePage() {
             Tenangkan hati, mulai dari satu ayat.
           </h1>
           <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted">
-            TAMSR (Terjemahan Alquran Menurut Sunnah Rasul) sedang dibangun ulang untuk pembaca 40+ dan
-            lansia. Korpus yang tampil saat ini masih contoh pengembangan, belum terjemahan TAMSR final.
+            TAMSR (Terjemahan Alquran Menurut Sunnah Rasul) untuk pembaca 40+ dan lansia. Beta ini menampilkan{" "}
+            {CORPUS_STATS.betaSurahs} surah yang terjemahannya lengkap dari database legacy; statusnya masih
+            belum terverifikasi.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -212,8 +228,8 @@ export function HomePage() {
                 <Languages size={12} />
               </span>
               <p className="text-[13px] leading-snug text-muted">
-                <span className="font-semibold text-ink">{OFFLINE_SURAH_COUNT} surah</span> ·{" "}
-                {TOTAL_AVAILABLE_VERSES} ayat korpus contoh tersedia di perangkat
+                <span className="font-semibold text-ink">{CORPUS_STATS.betaSurahs} surah beta</span> ·{" "}
+                {CORPUS_STATS.betaVerses} ayat terjemahan lengkap
               </p>
             </div>
           </div>
@@ -232,7 +248,7 @@ export function HomePage() {
             <button
               type="button"
               onClick={() => {
-                toggleBookmark(dailyVerse.surah, dailyVerse.number);
+                toggleBookmark(dailyRef.surah, dailyRef.verse);
                 showToast(
                   savedDaily ? "Ayat dihapus dari simpanan." : "Ayat hari ini disimpan.",
                   savedDaily ? "info" : "success"
@@ -251,20 +267,22 @@ export function HomePage() {
           </div>
 
           <p dir="rtl" lang="ar" className="arabic mt-4 text-[clamp(24px,4vw,32px)] leading-[2] text-ink">
-            {dailyVerse.arabic}
+            {dailyVerse?.arabic ?? "…"}
           </p>
           <div className="mt-4 flex gap-3">
             <span className="mt-1 h-8 w-[2px] shrink-0 rounded-full bg-gold/50" />
             <div>
               <p className="font-serif text-[13.5px] leading-[1.85] text-ink/90">
-                {plainTranslation(dailyVerse.translation)}
+                {dailyVerse
+                  ? plainTranslation(dailyVerse.translation)
+                  : "Memuat ayat hari ini dari korpus beta…"}
               </p>
               <button
                 type="button"
-                onClick={() => navigate(`/baca/${dailyVerse.surah}/${dailyVerse.number}`)}
+                onClick={() => navigate(`/baca/${dailyRef.surah}/${dailyRef.verse}`)}
                 className="touch-target mt-2 inline-flex items-center gap-1.5 rounded-lg px-2 text-[15px] font-semibold text-brand transition-opacity hover:opacity-75"
               >
-                {dailyMeta?.name} · Ayat {dailyVerse.number}
+                {dailyMeta?.name} · Ayat {dailyRef.verse}
                 <ArrowRight size={12} />
               </button>
             </div>
@@ -283,14 +301,15 @@ export function HomePage() {
             Menuju terjemahan TAMSR yang terverifikasi.
           </h3>
           <p className="mt-2 text-[14px] leading-relaxed text-muted">
-            Database APK legacy adalah sumber utama TAMSR. Beta hanya memakai surah yang lengkap setelah
-            dibersihkan dan diverifikasi; teks contoh saat ini tidak mengisi kekosongan terjemahan.
+            Database APK legacy adalah sumber utama TAMSR. Beta menampilkan surah yang terjemahannya lengkap
+            setelah pembersihan deterministik; peninjauan Kan/keluarga masih berjalan dan kekosongan tidak
+            diisi terjemahan umum atau buatan AI.
           </p>
           <ul className="mt-4 space-y-2">
             {[
-              "Makna kontekstual di [kurung siku]",
-              "Catatan kaki bernomor",
-              "Glosarium istilah konsisten",
+              "Catatan kaki legacy bernomor",
+              "Surah belum lengkap tidak ditampilkan",
+              "Status belum terverifikasi dinyatakan terbuka",
             ].map((item) => (
               <li key={item} className="flex items-center gap-2 text-[13.5px] text-ink/80">
                 <span className="h-1 w-1 rounded-full bg-gold" />
@@ -312,7 +331,7 @@ export function HomePage() {
         <SectionHeading
           eyebrow="Pilihan redaksi"
           title="Surah untuk menemani harimu"
-          description="Contoh surah yang saat ini dibundel untuk pengembangan; sebagian masih potongan awal."
+          description="Surah pilihan yang tersedia lengkap pada korpus beta."
           action={
             <button
               type="button"

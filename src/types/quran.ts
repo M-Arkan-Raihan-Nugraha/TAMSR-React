@@ -13,10 +13,15 @@ export interface SurahMeta {
   revelation: Revelation;
 }
 
-/** A footnote authored for the custom translation edition. */
+/**
+ * Catatan kaki legacy TAMSR. Satu ayat menunjuk satu grup (`groupId`) yang
+ * dapat berisi beberapa catatan bernomor; nomor legacy dapat berbentuk "83a"
+ * dan dipertahankan apa adanya. `body` kosong berarti entri legacy kosong dan
+ * harus ditampilkan sebagai belum tersedia, bukan dikarang.
+ */
 export interface TranslationNote {
-  marker: number;
-  title: string;
+  groupId: number;
+  marker: string;
   body: string;
 }
 
@@ -24,9 +29,15 @@ export interface Verse {
   surah: number;
   number: number;
   arabic: string;
-  /** Custom Indonesian translation. `{n}` marks a footnote from `notes`. */
+  /** Terjemahan TAMSR legacy; penanda catatan kaki berbentuk `-12)` di dalam teks. */
   translation: string;
-  notes?: TranslationNote[];
+  footnoteGroupId: number | null;
+  notes: TranslationNote[];
+  arabicSource: string;
+  translationSource: string;
+  corpusVersion: string;
+  verificationStatus: string;
+  checksum: string;
 }
 
 export interface SurahContent extends SurahMeta {

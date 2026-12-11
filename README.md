@@ -7,23 +7,25 @@ dan posisi baca yang mudah dilanjutkan.
 
 ## Status saat ini
 
-Project ini masih berada pada tahap **stabilisasi fondasi (Fase 1)** dan belum
-siap disebut rilis TAMSR lengkap.
+Project ini berada pada tahap **beta korpus (Fase 3)** dan belum siap disebut
+rilis TAMSR lengkap.
 
 - Metadata 114 surah tersedia.
-- Korpus yang dibundel saat ini hanya **contoh pengembangan**: 18 surah,
-  146 ayat, dan 42 catatan kaki. Sebagian surah panjang hanya berisi potongan
-  awal.
-- Teks contoh tersebut **bukan terjemahan TAMSR final** dan tidak boleh
-  dikutip sebagai TAMSR final.
-- Sumber final TAMSR adalah database APK legacy di `docs/main.apk`
-  (`assets/Hery.sqlite`). Database itu masih harus dibersihkan, dilengkapi dari
-  sumber yang sah, dan diverifikasi oleh Kan/keluarga.
-- Beta hanya akan memakai surah yang terjemahannya lengkap dan terverifikasi.
-  Kekosongan tidak diisi terjemahan umum atau buatan AI.
+- Korpus beta berisi **78 surah, 3.963 ayat, dan 3.310 catatan kaki** dari
+  database APK legacy (`docs/main.apk` → `assets/Hery.sqlite`) setelah
+  pembersihan deterministik yang disetujui Kan. Statusnya **belum
+  terverifikasi** dan tidak boleh dikutip sebagai TAMSR final.
+- Dari 79 surah yang terjemahannya terisi penuh, Al-A'raf ditahan dari beta
+  karena satu grup catatan kaki (ayat 135) hilang dari sumber.
+- 35 surah belum lengkap; antrean pelengkapannya 1.831 referensi ayat.
+  Kekosongan tidak diisi terjemahan umum atau buatan AI, dan surah tersebut
+  tidak ditampilkan sebagai bacaan beta.
+- Teks Arab yang tampil adalah teks legacy dan belum dicocokkan dengan mushaf
+  standar Indonesia. Peninjauan dan pelengkapan menjadi tanggung jawab
+  Kan/keluarga.
 - Murottal dan TTS terjemahan belum diimplementasikan. Rencana audio memakai
   AlQuran Cloud / Islamic Network dengan qari Mishary Rashid Alafasy pada fase
-  audio, bukan Fase 1.
+  audio.
 
 Keputusan produk/data tercatat di [`docs/DECISIONS.md`](docs/DECISIONS.md),
 kebutuhan produk di [`docs/PRD.md`](docs/PRD.md), dan rencana pengerjaan di
@@ -41,8 +43,22 @@ npm run build     # typecheck + build produksi + pemeriksaan bundle
 npm run preview   # uji hasil build
 ```
 
-Build produksi saat ini berupa satu `dist/index.html` (single file), ditambah
-aset publik seperti manifest, ikon, gambar, dan service worker.
+Build produksi berupa satu `dist/index.html` (single file) untuk shell
+aplikasi, ditambah aset publik. Data korpus beta berada di
+`public/data/corpus/` sebagai JSON per surah yang dimuat saat surah dibuka
+(bukan dibundel ke shell), beserta indeks pencarian dan catatan kaki yang
+dimuat saat dibutuhkan. Surah yang pernah dibuka disimpan service worker
+untuk bacaan tanpa internet berikutnya.
+
+Untuk membangkitkan ulang data korpus dari APK legacy:
+
+```bash
+npm run import:corpus
+```
+
+Script memverifikasi checksum APK/database, hanya menerapkan pembersihan
+deterministik yang disetujui, dan gagal keras bila pola sumber berubah dari
+audit. Laporan impor ada di `docs/corpus/`.
 
 ## Quality gate
 
@@ -56,7 +72,7 @@ Perintah tersebut menjalankan:
 2. `npm run format:check` — Prettier;
 3. `npm run typecheck` — TypeScript tanpa emit;
 4. `npm run test` — unit test Vitest;
-5. `npm run validate:data` — validasi metadata dan struktur korpus contoh;
+5. `npm run validate:data` — validasi metadata, korpus beta, checksum, dan statistik turunan;
 6. `npm run build` — typecheck, Vite build, dan pemeriksaan ukuran bundle.
 
 Untuk memformat file yang tercakup Prettier:
@@ -69,28 +85,30 @@ Project ini tidak memakai CI; quality gate dijalankan lokal sebelum commit atau 
 
 ## Fitur fondasi yang sudah ada
 
-- Daftar metadata 114 surah dan halaman baca untuk korpus contoh yang
-  dibundel.
+- Daftar metadata 114 surah; 78 surah beta dapat dibaca, surah lain ditandai
+  terjemahannya belum lengkap atau ditahan.
 - Tiga tema baca: Terang, Sepia, dan Gelap.
 - Ukuran huruf Arab dan terjemahan yang dapat diatur terpisah.
 - Bookmark, catatan pribadi, progres, posisi terakhir baca, target harian, dan
   pencarian lokal.
 - Ekspor/impor cadangan JSON dengan validasi ketat dan batas ukuran 1 MB.
-- Fondasi PWA/offline untuk shell dan korpus contoh yang dibundel.
+- Data korpus per surah yang dimuat saat dibutuhkan dan disimpan untuk
+  bacaan tanpa internet berikutnya.
 - Migrasi aman data lokal dari kunci lama `bayan-quran-state-v1` ke
   `tamsr-quran-state-v1`; kunci lama hanya dihapus setelah penulisan baru
   berhasil.
 
 Fitur tersebut belum berarti korpus atau pengalaman MVP sudah lengkap.
-Aksesibilitas lansia, pipeline korpus final, audio, performa/PWA, dan pencarian
-skala penuh dikerjakan pada fase berikutnya sesuai roadmap.
+Korpus beta belum terverifikasi dan belum lengkap 114 surah. Audio,
+performa/PWA lanjutan, dan pencarian skala penuh dikerjakan pada fase
+berikutnya sesuai roadmap.
 
 ## Struktur folder
 
 ```text
 src/
 ├── types/          Tipe domain surah, ayat, preferensi, dan state
-├── data/           Metadata 114 surah dan korpus contoh pengembangan
+├── data/           Metadata 114 surah dan ringkasan korpus turunan
 ├── services/       Penyimpanan, backup, progres, pencarian, dan PWA
 ├── store/          QuranProvider untuk preferensi dan koleksi lokal
 ├── hooks/          Routing hash dan status PWA
@@ -98,7 +116,8 @@ src/
 ├── pages/          Beranda, indeks surah, reader, bookmark, catatan, dll.
 └── utils/          Utilitas kecil
 
-scripts/            Validasi korpus dan pemeriksaan bundle
+scripts/            Impor korpus legacy, validasi korpus, pemeriksaan bundle
+public/data/corpus/ Data korpus beta per surah + indeks (hasil impor)
 docs/               PRD, roadmap, keputusan, dan APK legacy
 ```
 

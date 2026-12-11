@@ -178,24 +178,41 @@ Setiap ayat minimal memiliki:
 
 ### Tugas
 
-- [ ] Buat format data korpus yang terpisah dari komponen UI.
-- [ ] Buat script impor/konversi dari sumber resmi ke format aplikasi.
-- [ ] Impor metadata 114 surah dan 6.236 ayat.
-- [ ] Cocokkan jumlah ayat setiap surah dengan metadata.
-- [ ] Validasi tidak ada ayat hilang, ganda, kosong, atau di luar urutan.
-- [ ] Validasi setiap penanda catatan kaki memiliki catatan yang sesuai.
-- [ ] Pisahkan statistik turunan dari data manual agar tidak mudah tidak sinkron.
-- [ ] Turunkan daftar surah tersedia dari data nyata, bukan daftar manual terpisah.
-- [ ] Buat laporan perbedaan bila korpus diperbarui.
-- [ ] Buat proses koreksi: laporan pengguna, peninjauan ahli, perubahan versi, dan catatan rilis.
-- [ ] Tampilkan sumber, versi edisi, dan status verifikasi di halaman tentang/terjemahan.
+- [x] Buat format data korpus yang terpisah dari komponen UI. Data beta berupa JSON per surah di `public/data/corpus/` plus manifest, indeks pencarian, dan indeks catatan kaki; dimuat saat dibutuhkan, bukan dibundel ke shell.
+- [x] Buat script impor/konversi dari sumber resmi ke format aplikasi. `npm run import:corpus` membaca `docs/main.apk` → `assets/Hery.sqlite`, memverifikasi checksum, dan hanya menerapkan pembersihan deterministik yang disetujui Kan (buang 6 duplikat identik, pindahkan baris Thahaa 29:22 menjadi 20:22, normalisasi 8 `FOOTNOTE_FK` string kosong). Script gagal keras bila pola sumber berubah dari audit.
+- [x] Impor metadata 114 surah dan 6.236 ayat. Metadata dan seluruh referensi ayat terimpor untuk audit; yang ditampilkan di beta hanya 78 surah lengkap (3.963 ayat).
+- [x] Cocokkan jumlah ayat setiap surah dengan metadata.
+- [x] Validasi tidak ada ayat hilang, ganda, kosong, atau di luar urutan pada korpus beta; kekosongan terjemahan di luar beta tercatat sebagai antrean 1.831 referensi.
+- [x] Validasi setiap penanda catatan kaki memiliki catatan yang sesuai. Satu pengecualian nyata: grup catatan kaki 7:135 (ID 463) hilang, sehingga Al-A'raf ditahan dari beta. Dua entri catatan kaki kosong dan empat grup bernomor duplikat dipertahankan apa adanya dan ditandai/dilaporkan.
+- [x] Pisahkan statistik turunan dari data manual agar tidak mudah tidak sinkron. Statistik dibangkitkan ke `src/data/corpus-index.ts` dan manifest.
+- [x] Turunkan daftar surah tersedia dari data nyata, bukan daftar manual terpisah.
+- [x] Buat laporan perbedaan bila korpus diperbarui. Laporan impor, audit per surah, dan antrean ayat kosong ada di `docs/corpus/`; setiap impor ulang membangkitkannya kembali untuk dibandingkan.
+- [ ] Buat proses koreksi: laporan pengguna, peninjauan ahli, perubahan versi, dan catatan rilis. Panduan laporan kesalahan ada di `CONTRIBUTING.md`; proses peninjauan dan catatan rilis formal belum dibuat.
+- [x] Tampilkan sumber, versi edisi, dan status verifikasi di halaman tentang/terjemahan, termasuk lisensi isi CC BY 4.0 dan atribusi Arkan.
+
+### Status pengerjaan
+
+Pipeline korpus beta selesai lokal pada 11 Desember 2026: 79 surah kandidat
+struktural (4.169 ayat), **78 surah siap beta (3.963 ayat, 3.310 catatan
+kaki dalam 2.199 grup)**, Al-A'raf ditahan menunggu keputusan catatan kaki
+7:135, dan 35 surah belum lengkap dengan antrean 1.831 referensi. Korpus
+berstatus **belum terverifikasi**.
 
 ### Kriteria selesai
 
-- 114 surah dan 6.236 ayat tersedia.
-- Seluruh validasi korpus lolos pada quality gate lokal.
-- Setiap perubahan teks dapat ditelusuri ke sumber dan versi korpus.
-- Aplikasi tidak lagi menyebut korpus contoh sebagai edisi final.
+- [ ] 114 surah dan 6.236 ayat tersedia. Baru 78 surah tampil di beta; sisanya menunggu pelengkapan dan keputusan catatan kaki.
+- [x] Seluruh validasi korpus beta lolos pada quality gate lokal.
+- [x] Setiap perubahan teks dapat ditelusuri ke sumber dan versi korpus (`tamsr-legacy-2026-12-11.1`, checksum per ayat dan per surah).
+- [x] Aplikasi tidak lagi menyebut korpus contoh sebagai edisi final; status beta dan belum terverifikasi dinyatakan terbuka.
+
+### Sisa pekerjaan Fase 3
+
+- Pelengkapan 1.831 referensi terjemahan kosong oleh Kan/keluarga.
+- Keputusan catatan kaki hilang 7:135 → ID 463 agar Al-A'raf dapat masuk beta.
+- Peninjauan dua entri catatan kaki kosong dan empat grup bernomor duplikat.
+- Pencocokan teks Arab legacy dengan mushaf standar Indonesia; edisi/sumber digital persisnya belum dicatat, jadi laporan perbedaan belum dibuat.
+- Verifikasi teks Arab, terjemahan, dan catatan kaki oleh Kan/keluarga.
+- Proses koreksi formal dan catatan rilis per versi korpus.
 
 ### Catatan risiko
 

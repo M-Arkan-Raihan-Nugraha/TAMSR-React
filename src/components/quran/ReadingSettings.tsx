@@ -158,7 +158,7 @@ export function ReadingSettings({ compact = false }: { compact?: boolean }) {
         />
         <Toggle
           label="Catatan kaki"
-          description="Tampilkan penjelasan pilihan kata korpus contoh."
+          description="Tampilkan catatan kaki legacy TAMSR pada ayat yang memilikinya."
           checked={preferences.showFootnotes}
           onChange={(value) => setPreference("showFootnotes", value)}
         />

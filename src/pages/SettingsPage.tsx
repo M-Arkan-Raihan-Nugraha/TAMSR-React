@@ -24,7 +24,7 @@ import { useInstallPrompt, useOnlineStatus } from "@/hooks/use-pwa";
 import { navigate } from "@/hooks/use-hash-route";
 import { useQuran } from "@/store/quran-store";
 import { TRANSLATION_EDITION } from "@/data/translation";
-import { OFFLINE_SURAH_COUNT } from "@/data/surahs";
+import { CORPUS_STATS } from "@/data/corpus-index";
 import { formatGregorian, formatHijri } from "@/utils/date";
 import { cn } from "@/utils/cn";
 
@@ -179,7 +179,7 @@ export function SettingsPage() {
             />
             <Toggle
               label="Tampilkan catatan kaki"
-              description="Penjelasan pilihan kata pada korpus contoh pengembangan."
+              description="Catatan kaki legacy TAMSR pada ayat yang memilikinya."
               checked={preferences.showFootnotes}
               onChange={(value) => setPreference("showFootnotes", value)}
             />
@@ -342,7 +342,7 @@ export function SettingsPage() {
             </div>
             <h3 className="mt-2.5 text-[14.5px] font-semibold text-ink">Penyimpanan di perangkat</h3>
             <p className="mt-1 text-[13px] leading-relaxed text-muted">
-              {OFFLINE_SURAH_COUNT} surah contoh tersedia di aplikasi, beserta ayat tersimpan dan catatan
+              {CORPUS_STATS.betaSurahs} surah beta tersedia di aplikasi, beserta ayat tersimpan dan catatan
               pribadi di perangkat ini.
             </p>
             <button

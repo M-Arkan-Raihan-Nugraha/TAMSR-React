@@ -2,8 +2,8 @@ import { useMemo, useState } from "react";
 import { BookOpen, Search, SlidersHorizontal, Wifi, X } from "lucide-react";
 import { SurahCard } from "@/components/quran/SurahCard";
 import { Badge } from "@/components/ui/primitives";
-import { SURAHS, OFFLINE_SURAH_COUNT, isSurahAvailable } from "@/data/surahs";
-import { TOTAL_AVAILABLE_VERSES } from "@/data/verses";
+import { CORPUS_STATS } from "@/data/corpus-index";
+import { SURAHS, isSurahAvailable } from "@/data/surahs";
 import { normalizeLatin } from "@/data/verses";
 import { navigate } from "@/hooks/use-hash-route";
 import { useQuran } from "@/store/quran-store";
@@ -13,7 +13,7 @@ type Filter = "all" | "Makkiyah" | "Madaniyah" | "offline";
 
 const FILTERS: Array<{ id: Filter; label: string }> = [
   { id: "all", label: "Semua" },
-  { id: "offline", label: "Tersedia tanpa internet" },
+  { id: "offline", label: "Tersedia di beta" },
   { id: "Makkiyah", label: "Makkiyah" },
   { id: "Madaniyah", label: "Madaniyah" },
 ];
@@ -52,8 +52,8 @@ export function QuranIndexPage() {
               Al-Qur'an
             </h1>
             <p className="mt-1.5 max-w-xl text-[14.5px] leading-relaxed text-muted">
-              Daftar 114 surah tersedia. Teks yang ada saat ini masih contoh pengembangan dan belum merupakan
-              terjemahan TAMSR final.
+              Daftar 114 surah tersedia. {CORPUS_STATS.betaSurahs} surah yang terjemahannya lengkap dapat
+              dibaca di beta (belum terverifikasi); surah lain ditandai terjemahannya belum lengkap.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -61,9 +61,9 @@ export function QuranIndexPage() {
               <BookOpen size={10} /> {SURAHS.length} surah
             </Badge>
             <Badge tone="success">
-              <Wifi size={10} /> {OFFLINE_SURAH_COUNT} tanpa internet
+              <Wifi size={10} /> {CORPUS_STATS.betaSurahs} surah beta
             </Badge>
-            <Badge tone="outline">{TOTAL_AVAILABLE_VERSES} ayat terindeks</Badge>
+            <Badge tone="outline">{CORPUS_STATS.betaVerses} ayat beta</Badge>
           </div>
         </div>
       </header>
@@ -88,7 +88,7 @@ export function QuranIndexPage() {
       ) : null}
 
       <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
-        {[36, 18, 55, 67, 93, 112].map((number) => {
+        {[36, 18, 1, 67, 93, 112].map((number) => {
           const surah = SURAHS.find((item) => item.number === number);
           if (!surah) return null;
           return <SurahCard key={number} surah={surah} variant="compact" />;
@@ -160,8 +160,9 @@ export function QuranIndexPage() {
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-sunken/40 px-4 py-3 text-[13px] text-muted">
         <span>
-          Metadata 114 surah tersimpan penuh. Korpus contoh {OFFLINE_SURAH_COUNT} surah dibundel untuk
-          pengembangan; beta TAMSR menunggu surah legacy yang lengkap dan terverifikasi.
+          Metadata 114 surah tersedia. Korpus beta berisi {CORPUS_STATS.betaSurahs} surah lengkap dan belum
+          terverifikasi; {CORPUS_STATS.incompleteSurahs} surah belum lengkap dan Al-A'raf ditahan menunggu
+          keputusan catatan kaki.
         </span>
         <button
           type="button"

@@ -175,7 +175,7 @@ export function Sidebar({ route }: { route: Route }) {
               </div>
               <p className="mt-0.5 text-[13px] leading-relaxed text-sidebar-muted">
                 {online
-                  ? "18 surah tersimpan di perangkat. Ayat tersimpan & catatan tetap lokal."
+                  ? "78 surah beta tersedia; surah yang pernah dibuka tersimpan di perangkat."
                   : "Bacaan dari perangkat tetap tersedia. Data tidak dikirim ke mana pun."}
               </p>
             </div>
@@ -195,7 +195,7 @@ export function Sidebar({ route }: { route: Route }) {
           ) : null}
         </div>
         <div className="mt-4 flex items-center justify-between px-1 text-[13px] text-sidebar-muted">
-          <span>Korpus contoh · belum final</span>
+          <span>Korpus beta · belum terverifikasi</span>
           <span className="font-mono">1447 H</span>
         </div>
       </div>

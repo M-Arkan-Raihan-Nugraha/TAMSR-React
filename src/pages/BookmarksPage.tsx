@@ -1,9 +1,11 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, BookMarked, BookOpen, Search, Trash2, X } from "lucide-react";
 import { SurahStar, EmptyState } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/Toast";
-import { getSurahMeta } from "@/data/surahs";
-import { getVerse, normalizeLatin, plainTranslation } from "@/data/verses";
+import { getSurahMeta, isSurahAvailable } from "@/data/surahs";
+import { normalizeLatin, plainTranslation, verseKey } from "@/data/verses";
+import { loadSurahVerses } from "@/services/corpus";
+import type { Verse } from "@/types/quran";
 import { navigate } from "@/hooks/use-hash-route";
 import { useQuran } from "@/store/quran-store";
 import { relativeTime } from "@/utils/date";
@@ -12,19 +14,36 @@ export function BookmarksPage() {
   const { bookmarks, removeBookmark, state } = useQuran();
   const { showToast } = useToast();
   const [query, setQuery] = useState("");
+  const [verseMap, setVerseMap] = useState<Record<string, Verse>>({});
+
+  useEffect(() => {
+    let cancelled = false;
+    const surahs = [...new Set(bookmarks.map((bookmark) => bookmark.surah))].filter(isSurahAvailable);
+    Promise.all(surahs.map((surah) => loadSurahVerses(surah).catch(() => [])))
+      .then((groups) => {
+        if (cancelled) return;
+        const map: Record<string, Verse> = {};
+        for (const verse of groups.flat()) map[verseKey(verse.surah, verse.number)] = verse;
+        setVerseMap(map);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [bookmarks]);
 
   const filtered = useMemo(() => {
     const normalized = normalizeLatin(query);
     if (!normalized) return bookmarks;
     return bookmarks.filter((bookmark) => {
       const meta = getSurahMeta(bookmark.surah);
-      const verse = getVerse(bookmark.surah, bookmark.verse);
+      const verse = verseMap[verseKey(bookmark.surah, bookmark.verse)];
       const haystack = normalizeLatin(
         `${meta?.name ?? ""} ${meta?.meaning ?? ""} ${bookmark.surah} ${bookmark.verse} ${plainTranslation(verse?.translation ?? "")}`
       );
       return haystack.includes(normalized);
     });
-  }, [bookmarks, query]);
+  }, [bookmarks, query, verseMap]);
 
   return (
     <div className="space-y-5">
@@ -107,7 +126,7 @@ export function BookmarksPage() {
         <div className="space-y-2.5">
           {filtered.map((bookmark) => {
             const meta = getSurahMeta(bookmark.surah);
-            const verse = getVerse(bookmark.surah, bookmark.verse);
+            const verse = verseMap[verseKey(bookmark.surah, bookmark.verse)];
             return (
               <article
                 key={`${bookmark.surah}-${bookmark.verse}`}
@@ -144,7 +163,9 @@ export function BookmarksPage() {
                       </>
                     ) : (
                       <p className="mt-2 text-[14px] text-muted">
-                        Teks ayat ini belum tersedia di perangkat. Catatan simpanan tetap ada.
+                        {isSurahAvailable(bookmark.surah)
+                          ? "Memuat teks ayat dari korpus beta…"
+                          : "Surah ini belum tersedia di korpus beta. Simpanan tetap ada."}
                       </p>
                     )}
                     <div className="mt-3 flex items-center gap-1.5">

@@ -21,17 +21,12 @@ const ACTION =
   "touch-target-lg flex min-w-0 items-center justify-center gap-2 rounded-xl border border-line bg-canvas/60 px-2 text-[15px] font-semibold text-ink transition-colors hover:border-gold/50 hover:bg-sunken";
 
 /**
- * Translation body. Footnote markers remain in the data for provenance, but the
- * UI renders them as a summary row: injecting Latin marker numbers inside a
- * right-to-left paragraph disrupts the Arabic reading of the Indonesian text.
+ * Badan terjemahan. Penanda catatan kaki legacy (`-12)`) tetap ada di data
+ * untuk ketertelusuran, tetapi ditampilkan sebagai ringkasan di bawah ayat
+ * agar angka Latin tidak mengganggu bacaan.
  */
 function TranslationBody({ text }: { text: string }) {
-  const parts = text.split(/(\{\d+\})/g);
-  return (
-    <p className="text-pretty font-serif leading-[1.85] text-ink/90">
-      {parts.map((part, index) => (/^\{\d+\}$/.test(part) ? null : <span key={index}>{part}</span>))}
-    </p>
-  );
+  return <p className="text-pretty font-serif leading-[1.85] text-ink/90">{plainTranslation(text)}</p>;
 }
 
 export function VerseCard({
@@ -57,7 +52,7 @@ export function VerseCard({
 
   const saved = isBookmarked(verse.surah, verse.number);
   const personal = getNote(verse.surah, verse.number);
-  const notes = verse.notes ?? [];
+  const notes = verse.notes;
   const readRef = useRef(false);
 
   useEffect(() => {
@@ -88,7 +83,7 @@ export function VerseCard({
   };
 
   const handleCopy = async () => {
-    const payload = `${verse.arabic}\n\n${plainTranslation(verse.translation)}\n\n— ${surahName} ${verse.number} · korpus contoh pengembangan (belum final)`;
+    const payload = `${verse.arabic}\n\n${plainTranslation(verse.translation)}\n\n— ${surahName} ${verse.number} · Terjemahan TAMSR beta, belum terverifikasi · Isi CC BY 4.0, atribusi Arkan`;
     try {
       await navigator.clipboard.writeText(payload);
       setCopied(true);
@@ -151,7 +146,7 @@ export function VerseCard({
           <div className="mb-2 flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-[0.14em] text-gold">
               <span className="h-1 w-1 rounded-full bg-gold" />
-              Terjemahan (korpus contoh)
+              Terjemahan TAMSR (beta)
             </span>
             {personal ? (
               <span className="ml-auto inline-flex items-center gap-1 text-[13px] text-brand">
@@ -174,8 +169,8 @@ export function VerseCard({
               >
                 <Sparkles size={18} aria-hidden="true" className="shrink-0 text-gold" />
                 <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-ink">
-                  <span className="font-semibold text-gold">{notes.length} catatan edisi:</span>{" "}
-                  {notes.map((note) => note.title).join(" · ")}
+                  <span className="font-semibold text-gold">{notes.length} catatan kaki:</span> nomor{" "}
+                  {notes.map((note) => note.marker).join(", ")}
                 </span>
                 <ChevronDown
                   size={20}
@@ -187,14 +182,15 @@ export function VerseCard({
               {notesOpen ? (
                 <div className="mt-2 space-y-2 rounded-xl border border-gold/25 bg-gold-soft/30 p-3.5">
                   {notes.map((note, index) => (
-                    <div key={note.marker} className="flex gap-2.5">
-                      <span className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-gold/15 font-mono text-[13px] font-bold text-gold">
-                        {index + 1}
+                    <div key={`${note.groupId}-${note.marker}-${index}`} className="flex gap-2.5">
+                      <span className="mt-0.5 flex min-h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-full bg-gold/15 px-1 font-mono text-[13px] font-bold text-gold">
+                        {note.marker}
                       </span>
-                      <div>
-                        <div className="text-[13.5px] font-semibold text-ink">{note.title}</div>
-                        <p className="mt-0.5 text-[13.5px] leading-relaxed text-muted">{note.body}</p>
-                      </div>
+                      <p className="text-[13.5px] leading-relaxed text-muted">
+                        {note.body.trim()
+                          ? note.body
+                          : `Catatan kaki nomor ${note.marker} belum tersedia di sumber legacy.`}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -343,7 +339,7 @@ export function VerseCard({
           <span>
             {surahName} · {verse.number}
           </span>
-          <span className="hidden sm:inline">korpus contoh pengembangan (belum final)</span>
+          <span className="hidden sm:inline">beta · belum terverifikasi</span>
         </div>
       )}
     </article>

@@ -1,7 +1,6 @@
 import { ArrowUpRight, BookOpen, WifiOff } from "lucide-react";
 import { SurahStar } from "@/components/ui/primitives";
-import { isSurahAvailable } from "@/data/surahs";
-import { getVerses } from "@/data/verses";
+import { getSurahCorpusStatus, isSurahAvailable } from "@/data/surahs";
 import { navigate } from "@/hooks/use-hash-route";
 import type { SurahMeta } from "@/types/quran";
 import { cn } from "@/utils/cn";
@@ -16,7 +15,12 @@ export function SurahCard({
   progress?: number;
 }) {
   const available = isSurahAvailable(surah.number);
-  const verseTotal = available ? getVerses(surah.number).length : surah.verseCount;
+  const status = getSurahCorpusStatus(surah.number);
+  const statusLabel = available
+    ? "Tersedia di beta"
+    : status === "held-footnote"
+      ? "Menunggu keputusan catatan kaki"
+      : "Terjemahan belum lengkap";
 
   if (variant === "compact") {
     return (
@@ -32,12 +36,12 @@ export function SurahCard({
             {available ? (
               <span
                 className="h-1 w-1 shrink-0 rounded-full bg-emerald-500"
-                title="Tersedia tanpa internet"
+                title="Tersedia di korpus beta"
               />
             ) : null}
           </div>
           <div className="mt-0.5 truncate text-[13px] text-muted">
-            {surah.meaning} · {surah.verseCount} ayat
+            {surah.meaning} · {surah.verseCount} ayat · {statusLabel}
           </div>
         </div>
         <span className="arabic shrink-0 text-[20px] leading-none text-muted transition-colors group-hover:text-gold">
@@ -69,7 +73,7 @@ export function SurahCard({
           ) : (
             <WifiOff size={9} className="text-gold" />
           )}
-          {available ? `${verseTotal}/${surah.verseCount} ayat contoh` : "Belum tersedia"}
+          {statusLabel}
         </span>
       </div>
 
@@ -114,10 +118,16 @@ export function UnavailableNotice({ surah }: { surah: SurahMeta }) {
       <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-surface text-gold">
         <WifiOff size={20} />
       </div>
-      <h2 className="font-serif text-xl font-semibold text-ink">{surah.name} belum ada di korpus lokal</h2>
+      <h2 className="font-serif text-xl font-semibold text-ink">
+        {surah.name}{" "}
+        {getSurahCorpusStatus(surah.number) === "held-footnote"
+          ? "ditahan dari beta"
+          : "terjemahannya belum lengkap"}
+      </h2>
       <p className="mx-auto mt-2 max-w-md text-[14.5px] leading-relaxed text-muted">
-        Metadata surah ini sudah tersedia, tetapi teksnya belum masuk korpus contoh pengembangan. Beta TAMSR
-        hanya akan menampilkan surah dari database legacy yang terjemahannya lengkap dan terverifikasi.
+        {getSurahCorpusStatus(surah.number) === "held-footnote"
+          ? "Terjemahan surah ini terisi penuh di database legacy, tetapi satu grup catatan kaki (ayat 135) hilang dari sumber. Surah ini ditahan dari beta sampai Kan/keluarga memutuskan catatan kaki tersebut; isinya tidak dikarang."
+          : "Beta TAMSR hanya menampilkan surah yang terjemahannya lengkap. Surah ini belum ditampilkan agar kekosongan terjemahan tidak diisi teks umum atau buatan AI."}
       </p>
       <p className="mt-3 text-[13.5px] font-medium text-gold">
         {surah.verseCount} ayat · {surah.revelation} · Juz sesuai mushaf
